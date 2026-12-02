@@ -104,7 +104,7 @@ html body.mapp-on .mapp{display:block}
 .mapp.panel-collapsed .mapp-panel{display:none}
 .mapp-panel-body{flex:1;overflow:auto;padding:12px 16px 16px;position:relative}
 .mapp-panel-body>*+*{margin-top:12px}
-.mapp-panel .mapp-handle{display:none}
+.mapp-panel button.mapp-handle{display:none}
 .mapp-collapse{position:absolute;top:10px;right:8px;z-index:2;display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:50%;background:var(--surface-2);padding:0}
 .mapp-collapse svg{width:20px;height:20px}
 .mapp-panel-body .map-routes>.seg{margin-right:40px}

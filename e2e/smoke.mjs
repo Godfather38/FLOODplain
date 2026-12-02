@@ -183,6 +183,8 @@ try{
   await page.waitForTimeout(230);
   const drawer=await panel.boundingBox(), map=await page.locator('.safety-map').boundingBox();
   assert.ok(drawer.height>before+120 && drawer.height/map.height<=.66,'top of map stays on screen');
+  const player=await page.locator('.mapp-player').boundingBox(), controls=await page.locator('.mapp-controls').boundingBox();
+  assert.ok(controls.y>=player.y+player.height && controls.y+controls.height<=drawer.y,'map buttons stay clear of the timeline and drawer');
   assert.equal(await handle.getAttribute('aria-expanded'),'true');
   const point=await handle.boundingBox(), downY=point.y+point.height/2;
   await touch('touchStart',downY);await touch('touchMove',downY+310);await touch('touchEnd');
@@ -200,6 +202,7 @@ try{
   // The live run when it is published and fresh, otherwise a saved run: either way, one notice.
   assert.match(await page.innerText('dialog.model-ack'),/(saved run|model forecast).*turn around, don't drown\./s);
   await page.click('dialog.model-ack button');
+  assert.equal(await page.locator('[data-m-handle]').isVisible(),false,'desktop retains its side panel without a mobile handle');
   await page.waitForFunction(()=>/MST/.test(document.querySelector('[data-m-time]')?.innerText||''),null,{timeout:30000});
   assert.equal(await page.$eval('input[name=mapp-model]:checked',e=>e.value),'2d','simulated water is on by default');
   assert.match(await page.innerText('[data-m-model-hint]'),/SFINCS/);

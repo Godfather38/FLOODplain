@@ -106,6 +106,8 @@
  .mapp-timeline{height:40px}
  .mapp-tl-key{display:none}
  .mapp .mapp-controls{bottom:calc(var(--map-sheet-size,28%) + 10px)}
+ .mapp:has(.mapp-panel[data-sheet-level=large]) .mapp-controls,
+ .mapp:has(.mapp-panel.sheet-dragging) .mapp-controls{flex-direction:row;gap:6px}
  .mapp-tabs{padding:0 8px}
 }
 
