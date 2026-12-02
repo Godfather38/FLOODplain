@@ -256,6 +256,24 @@ try{
   const text=await page.innerText('#screen');assert.doesNotMatch(text,/NAVD88/);assert.doesNotMatch(text,/HAND flood model|HAND model/);
   await context.close();
  });
+ await check('mobile Trico bridge shows measured gauges separately from the model',async()=>{
+  const {context,page}=await freshPage({width:390,height:844});
+  const t=new Date(Date.now()-15*60000).toISOString();
+  const row=value=>({features:[{properties:{parameter_code:'00060',value,time:t}}]});
+  await context.route('**/exec?feed=all',route=>json(route,{
+    usgs:{series:{'09486520':row(14.3),'09486500':row(57.5)}},
+    alert:{fetched_at:new Date().toISOString(),rain:[],stream:[]},roadEvents:{events:[],fetchedAt:Date.now()},drive:[],
+  }));
+  await page.goto(origin+'/#/r/trico/sc-trico-marana');
+  const gauge=page.locator('.src').filter({hasText:'River gauges (measured)'});
+  await gauge.waitFor();
+  const summary=await gauge.locator('summary').innerText();
+  assert.match(summary,/Trico Rd: 14[.]3 cfs/);assert.match(summary,/Cortaro Rd: 57[.]5 cfs/);
+  assert.doesNotMatch(summary,/forecast expired|386 cfs/);
+  await gauge.locator('summary').click();
+  assert.match(await gauge.innerText(),/not water depth or road clearance/);
+  await context.close();
+ });
  await check('instant closure alerts are off until someone opts in',async()=>{
   const {context,page}=await freshPage();posts.length=0;
   await page.goto(origin+'/#/alerts');await page.waitForSelector('#p-on');

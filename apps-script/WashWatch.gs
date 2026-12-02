@@ -2326,6 +2326,23 @@ function bestEffortHealth_(stage, work) {
     return false;
   }
 }
+const OWNER_INPUT_MIN_MS = 15 * 6e4;
+const OWNER_INPUT_COUNTY_FUTURE_MS = 90 * 6e4;
+const OWNER_INPUT_RECOVERY_MS = 10 * 6e4;
+const OWNER_INPUT_BATCH_MS = 60 * 6e4;
+const OWNER_INPUT_MAX_GAP_MS = 10 * 6e4;
+function managedOwnerInput_(id) {
+  return id !== "compute";
+}
+function ownerInputReady_(id, s, now) {
+  var _a;
+  if (!managedOwnerInput_(id)) return (s.reason || "") !== (s.delivered || "");
+  if (!Number.isFinite(s.checked) || s.checked > now || now - s.checked > OWNER_INPUT_MAX_GAP_MS) return false;
+  if (!!s.reason === !!s.delivered) return false;
+  const required = !s.reason ? OWNER_INPUT_RECOVERY_MS : /^(rain|stream):/.test(id) && s.reason === "Future-dated observation" ? OWNER_INPUT_COUNTY_FUTURE_MS : OWNER_INPUT_MIN_MS;
+  const since = (_a = s.emailSince) != null ? _a : s.checked;
+  return s.checked - since >= required;
+}
 function saveOwnerHealth_(results, now) {
   const props = PropertiesService.getScriptProperties();
   const stored = props.getProperties(), updates = {};
@@ -2335,12 +2352,16 @@ function saveOwnerHealth_(results, now) {
     const key = "ownerHealth:" + result.id;
     const s = JSON.parse(updates[key] || stored[key] || "{}");
     if (s.checked > now) continue;
-    const fingerprint = result.reason || "";
-    if (s.reason !== fingerprint) {
-      s.since = now;
+    const isFuture = result.reason === "Missing or invalid observation time" && result.ageMinutes < 0;
+    const fingerprint = isFuture ? "Future-dated observation" : result.reason || "";
+    const managed = managedOwnerInput_(result.id);
+    if (s.reason !== fingerprint) s.since = now;
+    if (!managed ? s.reason !== fingerprint : !!s.reason !== !!fingerprint) {
       s.attempts = 0;
       s.nextTry = 0;
     }
+    if (managed && (!Number.isFinite(s.emailSince) || s.reason !== fingerprint || now - s.checked > OWNER_INPUT_MAX_GAP_MS)) s.emailSince = now;
+    if (!fingerprint && result.observedAt) s.lastValidObservation = result.observedAt;
     Object.assign(s, result, { reason: fingerprint, checked: now });
     updates[key] = JSON.stringify(s);
   }
@@ -2363,7 +2384,12 @@ function ownerHealthWatch_(now, computationFailed = false) {
   if (!claim) return false;
   let sent = false;
   try {
-    const body = ["FLOODplain expected-input check", "Checked: " + new Date(now).toISOString(), ...claim.pending.map(({ s }) => [s.reason ? "PROBLEM: " + s.id : "RECOVERED: " + s.id, "Expected: " + s.expected, "Crossings: " + s.crossings, "Result: " + (s.reason || "Expected input is valid again"), ...s.diagnostic ? ["Diagnostic: " + s.diagnostic] : [], "Since: " + new Date(s.since).toISOString(), ...s.observedAt ? ["Last observation: " + s.observedAt, "Observation age at check: " + s.ageMinutes + " minutes"] : []].join("\n")), "Action: inspect the named source or station and its timestamps; restore the feed or correct its configuration. Recovery confirms input availability, not road conditions."].join("\n\n");
+    const problems = claim.pending.filter(({ s }) => s.reason);
+    const recoveries = claim.pending.length - problems.length;
+    const future = problems.filter(({ s }) => /^(rain|stream):/.test(s.id) && s.reason === "Future-dated observation");
+    const summary = problems.length + " confirmed input problem(s); " + recoveries + " confirmed recovery(ies).";
+    const groupNote = future.length ? "County rain/stream feed: " + future.length + " future-dated report(s) rejected. Check the shared feed timestamp before assuming individual gauges failed." : null;
+    const body = ["FLOODplain expected-input check", summary, groupNote, "Checked: " + new Date(now).toISOString(), ...claim.pending.map(({ s }) => [s.reason ? "PROBLEM: " + s.id : "RECOVERED: " + s.id, "Expected: " + s.expected, "Crossings: " + s.crossings, "Result: " + (s.reason || "Expected input is valid again"), ...s.diagnostic ? ["Diagnostic: " + s.diagnostic] : [], ...s.reason && s.lastValidObservation ? ["Previous usable reading: " + s.lastValidObservation] : [], "Since: " + new Date(s.since).toISOString(), ...s.observedAt ? s.ageMinutes < 0 ? ["Source timestamp (rejected): " + s.observedAt] : ["Last observation: " + s.observedAt, "Observation age at check: " + s.ageMinutes + " minutes"] : []].join("\n")), "Action: inspect the named source or station and its timestamps; restore the feed or correct its configuration. Recovery confirms input availability, not road conditions."].filter(Boolean).join("\n\n");
     MailApp.sendEmail(Session.getEffectiveUser().getEmail(), "FLOODplain: expected input " + (claim.pending.some((p) => p.s.reason) ? "needs attention" : "recovered"), body);
     sent = true;
     return true;
@@ -2380,7 +2406,8 @@ function claimOwnerHealth_(now, computationFailed) {
   const computeFailed = JSON.parse(stored["ownerHealth:compute"] || "{}").reason;
   for (const id of JSON.parse(stored.ownerHealthIds || "[]")) {
     const key = "ownerHealth:" + id, s = JSON.parse(stored[key] || "{}");
-    if ((s.reason || "") === (s.delivered || "") || (s.attempts || 0) >= 5 || now < (s.nextTry || 0)) continue;
+    if (!ownerInputReady_(id, s, now) || (s.attempts || 0) >= 5 || now < (s.nextTry || 0)) continue;
+    if (managedOwnerInput_(id) && now < Number(stored.ownerInputLastEmail || 0) + OWNER_INPUT_BATCH_MS) continue;
     if (!s.reason && (computationFailed || now - s.checked > 5 * 6e4 || id !== "compute" && computeFailed)) continue;
     pending.push({ key, s });
   }
@@ -2393,7 +2420,7 @@ function claimOwnerHealth_(now, computationFailed) {
     updates[key] = JSON.stringify(s);
   }
   props.setProperties(updates);
-  return { token, pending };
+  return { token, pending, at: now };
 }
 function finishOwnerHealth_(claim, sent) {
   const lock = LockService.getScriptLock();
@@ -2411,7 +2438,10 @@ function finishOwnerHealth_(claim, sent) {
       current.delivered = s.reason;
       updates[key] = JSON.stringify(current);
     }
-    if (sent) props.setProperties(updates);
+    if (sent) {
+      if (claim.pending.some(({ s }) => managedOwnerInput_(s.id))) updates.ownerInputLastEmail = String(claim.at);
+      props.setProperties(updates);
+    }
     props.deleteProperty("ownerHealthDelivery");
     return true;
   } finally {

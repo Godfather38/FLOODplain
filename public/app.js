@@ -15,6 +15,7 @@ import { savedRoutes, toggleSavedRoute, checkAge, countyTime, plainAge, plainWor
 import * as cfg from './config.js?v=dev';
 import { getJson } from './network.js?v=dev';
 import { loadGaugeReadings } from './gauge-feed.js?v=dev';
+import { riverGaugeEvidence } from './river-gauge-evidence.js?v=dev';
 import { resolveScreen, routeAreaForHash } from './routing.js?v=dev';
 import { conditionsNotEstablished, groupRoutePoints } from './route-status.js?v=dev';
 import { UNDERPASSES } from './underpasses.js?v=dev';
@@ -414,12 +415,15 @@ function stretchScreen(rid, fpId) {
     <div class="list">
       ${p.checks.map((c, i) => {
         const [icon, label] = SRC[c.src] ?? ['•', c.src];
+        const measured = c.src === 'river' && c.heightComparison && fp.river
+          ? riverGaugeEvidence(c.observations, fp.river, USGS_SITES, Date.now(), STALE_MS) : null;
+        const display = measured ?? c;
         return `
         <details class="src" data-i="${i}" ${openSource === i ? 'open' : ''}>
           <summary class="row"><span class="lead-icon">${icon}</span>
-            <span class="text"><div class="t">${label}</div><div class="st"><span class="dot ${c.level}" style="display:inline-block;margin-right:6px"></span>${esc(c.why)}</div></span>
+            <span class="text"><div class="t">${measured ? 'River gauges (measured)' : label}</div><div class="st">${measured ? '' : `<span class="dot ${c.level}" style="display:inline-block;margin-right:6px"></span>`}${esc(display.why)}</div></span>
             <span class="chev">›</span></summary>
-          <div class="more"><p>${esc(c.why)}</p>${c.detail ? `<p>${esc(c.detail)}</p>` : ''}${c.src === 'hand' && data.hand?.byFp[fpId]?.status === 'supported' ? `<p><a href="#/map">See predicted water on the map</a></p>` : ''}</div>
+          <div class="more"><p>${esc(display.why)}</p>${display.detail ? `<p>${esc(display.detail)}</p>` : ''}${c.src === 'hand' && data.hand?.byFp[fpId]?.status === 'supported' ? `<p><a href="#/map">See predicted water on the map</a></p>` : ''}</div>
         </details>`;
       }).join('')}
     </div>
