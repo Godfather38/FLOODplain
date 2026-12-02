@@ -6,6 +6,7 @@ import {mountRouteTracking} from './simulation/route-tracking.js?v=dev';
 installRiskColors();
 import { imperialSourceText } from './display-units.js?v=dev';
 import {loadBridgeEvidence,bridgeRecordFor,bridgeHistory} from './simulation/bridge-evidence.js?v=dev';
+import {liveBridgeWater,loadLiveBridgePublication} from './simulation/live-bridge-water.js?v=dev';
 import {mountFloodLayers} from './simulation/map-layers.js?v=dev';
 import {mountLiveMap} from './live-map.js?v=dev';
 import {createStreetMap} from './street-map.js?v=dev';
@@ -23,7 +24,7 @@ import { shareText, shareCheck } from './share.js?v=dev';
 import { outlookHtml } from './outlook.js?v=dev';
 import {
   parseContinuous, summarizeFlow, rateFailurePoint, rateRoutes, recommend, googleMapsUrl, parseCountyClosures,
-  riskScore, routeScore, goodSigns, againstIt, routeClosures, worst, roadEventActive, roadEventTiming, roadEventLabel, driveSummary, bridgeHeightComparison, crossingLead,
+  riskScore, routeScore, goodSigns, againstIt, routeClosures, worst, roadEventActive, roadEventTiming, roadEventLabel, driveSummary, crossingLead,
 } from './logic.js?v=dev';
 
 // Error and freeze logging first, so the rest of startup is covered (diagnostics.js).
@@ -394,16 +395,53 @@ function routeScreen(rid) {
 }
 
 let bridgeEvidence=null;
+let bridgePublication = null, bridgePublicationPending = false, bridgePublicationRequestedAt = 0;
+const bridgeTime = value => new Date(value).toLocaleString('en-US', {
+  timeZone: 'America/Phoenix', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit',
+}) + ' AZ';
+
 function bridgeEvidencePlaceholder(fp){
  if(!['bridge','river'].includes(fp.kind))return '';
- const record=bridgeRecordFor(fp,bridgeEvidence?.registry),history=bridgeHistory(record);
- const height=bridgeHeightComparison(record,Date.now(),cfg.BRIDGE_POLICY),road=record?.roadwayEstimate,water=record?.modelWater;
+ const record=bridgeRecordFor(fp,bridgeEvidence?.registry),history=bridgeHistory(record),road=record?.roadwayEstimate;
+ const height=liveBridgeWater(bridgePublication,fp,record,Date.now());
  const heightHtml=road?`<dt>Estimated roadway height</dt><dd>About ${(road.elevationM/0.3048).toFixed(1)} ft (${esc(road.verticalDatum)} elevation reference). Approach samples: ${road.approachElevationsM.map(v=>(v/0.3048).toFixed(1)).join(' and ')} ft. <a href="${esc(road.source)}" target="_blank" rel="noopener noreferrer">Road profile source</a>. ${esc(imperialSourceText(road.method))}</dd>`:'<dt>Roadway height</dt><dd>No site-linked estimate available.</dd>';
- const expired=height.status==='expired';
- const unavailableHeight=expired?'No current bridge-level water-elevation forecast.':height.reason;
- const waterHtml=height.status==='estimated'?`<dt>Highest water still in the forecast</dt><dd>${(height.waterM/0.3048).toFixed(1)} ft ${esc(height.datum)} at ${esc(new Date(height.time).toLocaleString('en-US',{timeZone:'America/Phoenix'}))} Arizona time. Estimated road is ${(Math.abs(height.differenceM)/0.3048).toFixed(1)} ft ${height.differenceM>=0?'above':'below'} that modeled water surface. This compares water with the road surface. It does not measure space under the bridge.</dd><dt>Water source and period</dt><dd>SFINCS water estimate for the 328 ft model cell ${water.cellIndex} containing this bridge. Issued ${esc(water.issuedAt)}; forecast ${esc(water.validFrom)} through ${esc(water.validTo)}. ${esc(imperialSourceText(water.method))} <a href="simulation/data/current-sfincs-manifest.json">Model source</a>.</dd>`:`<dt>Water elevation comparison</dt><dd>${esc(unavailableHeight)}</dd>`;
+ const sourceHtml=height.status==='unavailable'?'':`<dt>Live SFINCS source</dt><dd>Run ${esc(height.runId)}, native point cell ${height.cell}. Issued ${esc(bridgeTime(height.issuedAt))}; forecast ${esc(bridgeTime(height.validFrom))} through ${esc(bridgeTime(height.validTo))}. <a href="${esc(height.manifestUrl)}" target="_blank" rel="noopener noreferrer">Run metadata</a> · <a href="${esc(height.pointsUrl)}" target="_blank" rel="noopener noreferrer">Point series</a>.</dd>`;
+ const waterHtml=height.status==='estimated'?`<dt>Highest modeled water still ahead at this bridge</dt><dd>${(height.waterM/0.3048).toFixed(1)} ft ${esc(height.datum)} at ${esc(bridgeTime(height.time))}. Estimated road surface is ${(Math.abs(height.differenceM)/0.3048).toFixed(1)} ft ${height.differenceM>=0?'above':'below'} that modeled water. This is not a measurement of bridge clearance or passability.</dd>${sourceHtml}`
+   :height.status==='dry'?`<dt>Water elevation comparison</dt><dd>Live SFINCS did not model a wet cell at this point in the remaining frames. This does not establish that the road is clear.</dd>${sourceHtml}`
+   :`<dt>Water elevation comparison</dt><dd>No current bridge-level water-elevation forecast. ${bridgePublicationPending?'Checking live SFINCS…':esc(height.reason)}</dd>`;
+ const channel=record?.channelReference;
+ const refs=road&&channel&&record.structureId&&channel.structureId===record.structureId&&
+   channel.verticalDatum===road.verticalDatum&&Number.isFinite(road.elevationM)&&
+   Number.isFinite(channel.elevationM)&&road.elevationM>channel.elevationM;
+ const referenceAt=fraction=>((channel.elevationM+fraction*(road.elevationM-channel.elevationM))/0.3048).toFixed(1);
+ const policy=cfg.BRIDGE_POLICY;
+ const thresholdHtml=`<dt>When model warnings change</dt><dd>${refs?
+   `For this bridge, model warning starts at ${referenceAt(policy.warningFraction)} ft (90% from channel terrain to estimated road), roadway concern at ${referenceAt(policy.roadwayFraction)} ft (100%), and the model's “likely closed” reference at ${referenceAt(policy.likelyClosedFraction)} ft (110%), all ${esc(road.verticalDatum)}. These are model-method references, not surveyed elevations or official closures. <a href="${esc(channel.source)}">Channel terrain source</a>.`:
+   'Thresholds require matched channel terrain and estimated roadway heights for the same bridge and elevation reference.'}</dd>`;
  const historyHtml=history.length?history.map(h=>`<p><a href="${esc(h.source)}" target="_blank" rel="noopener noreferrer">${esc(h.date)} report and photographs</a>: ${esc(h.summary)}</p><p>${esc(h.siteMatch||'')}</p><p>${esc(h.interpretationLimit||'')}</p>`).join(''):'No confirmed flood report is linked to this bridge. '+esc(record?.historyLimit||'This does not mean it has never flooded.');
- return `${bridgeCardEvidence(view.fpResults[fp.id])}<details class="bridge-evidence" data-bridge-evidence data-crossing-id="${esc(fp.id)}"><summary>Sources &amp; warning levels</summary><div class="bridge-evidence-body">${bridgeEvidence?.status==='unavailable'?`<p role="status">Evidence package unavailable: ${esc(bridgeEvidence.reason)}. Missing fields below are not proof of no flood history.</p>`:''}<dl>${heightHtml}${waterHtml}<dt>When the warning changes</dt><dd>${height.thresholds?`Channel elevation ${(height.channelM/0.3048).toFixed(1)} ft NAVD88; estimated road height above channel ${(height.heightAboveChannelM/0.3048).toFixed(1)} ft. Warning at ${(height.thresholds.warningM/0.3048).toFixed(1)} ft; roadway concern at ${(height.thresholds.roadwayM/0.3048).toFixed(1)} ft; likely closed — model estimate at ${(height.thresholds.likelyClosedM/0.3048).toFixed(1)} ft. ${esc(height.assessmentLabel)}. Warnings begin when water reaches 90% of the channel-to-road height; road-level concern begins at 100%, and likely closed at 110%. These are warning rules, not measured accuracy. <a href="${esc(record.channelReference.source)}">Channel terrain source</a>. ${esc(imperialSourceText(record.channelReference.method))}`:esc(expired?'Current model-based warning level unavailable.':height.assessmentLabel||height.reason)}</dd><dt>Under-bridge clearance</dt><dd>We do not have the height of the bridge underside. The road height cannot tell us the clearance beneath it.</dd><dt>Documented flooding or overtopping</dt><dd>${historyHtml}</dd></dl><p>Current readings and county barricade reports are below. River flow alone cannot tell us whether this bridge is underwater.</p>${record?`<details><summary>Evidence source</summary><p>Structure matched by its recorded coordinates; map tag, not survey confirmation. Registry ${esc(bridgeEvidence.source.sourceCommit)}. Structure evidence is separate from model coverage and current official closures.</p>${expired?`<p>Archived forecast ended ${esc(water.validTo)}. It is not current.</p>`:""}</details>`:''}</div></details>`;
+ const archive=record?.modelWater?.validTo;
+ return `<details class="bridge-evidence" data-bridge-evidence data-crossing-id="${esc(fp.id)}"><summary>Sources &amp; warning levels</summary><div class="bridge-evidence-body">${bridgeEvidence?.status==='unavailable'?`<p role="status">Evidence package unavailable: ${esc(bridgeEvidence.reason)}. Missing fields below are not proof of no flood history.</p>`:''}<dl>${heightHtml}${waterHtml}${thresholdHtml}<dt>Under-bridge clearance</dt><dd>We do not have the height of the bridge underside. The road height cannot tell us the clearance beneath it.</dd><dt>Documented flooding or overtopping</dt><dd>${historyHtml}</dd></dl><p>Current readings and county barricade reports are below. River flow alone cannot tell us whether this bridge is underwater.</p>${record?`<details><summary>Evidence source</summary><p>Structure matched by its recorded coordinates; map tag, not survey confirmation. Registry ${esc(bridgeEvidence.source.sourceCommit)}. Structure evidence is separate from model coverage and current official closures.</p>${archive?`<p>Archived forecast ended ${esc(archive)}. It is not current.</p>`:""}</details>`:''}</div></details>`;
+}
+
+function refreshLiveBridgeEvidence(fp) {
+  if (!['bridge','river'].includes(fp?.kind) || bridgePublicationPending || Date.now()-bridgePublicationRequestedAt<120000) return;
+  bridgePublicationRequestedAt = Date.now();
+  bridgePublicationPending = true;
+  loadLiveBridgePublication().then(result=>{bridgePublication=result},()=>{bridgePublication=null}).then(()=>{
+    bridgePublicationPending=false;
+    const current=where(), details=document.querySelector('[data-bridge-evidence]');
+    if (current.screen!=='stretch'||!details||details.dataset.crossingId!==current.fp) return;
+    const point=FAILURE_POINTS.find(f=>f.id===current.fp);
+    if (!point) return;
+    const open=details.open, evidenceOpen=details.querySelector('details')?.open;
+    const replacement=document.createElement('template');
+    replacement.innerHTML=bridgeEvidencePlaceholder(point);
+    const next=replacement.content.firstElementChild;
+    if (!next) return;
+    next.open=open;
+    if (evidenceOpen && next.querySelector('details')) next.querySelector('details').open=true;
+    details.replaceWith(next);
+  });
 }
 
 function gaugeEvidence(ids) {
@@ -920,6 +958,7 @@ function render() {
     if (bottom) bottom.before(tracking); else $('#screen').append(tracking);
     mountRouteTracking(tracking, { routeId: w.route, entryId: w.screen === 'stretch' ? w.fp : null, flows: data.flows, alert: data.alert, closures: data.closures });
   }
+  if (w.screen === 'stretch') refreshLiveBridgeEvidence(FAILURE_POINTS.find(fp => fp.id === w.fp));
   drawMap(w);
   liveMap.update({active:w.screen==='map',data,view});
   window.dispatchEvent(new Event('flood-screen-rendered'));

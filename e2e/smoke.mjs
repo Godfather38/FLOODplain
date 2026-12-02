@@ -280,6 +280,34 @@ try{
   assert.match(await evidence.innerText(),/Archived forecast ended 2026-11-02T12:00:00Z/);
   await context.close();
  });
+ await check('mobile Trico uses an immutable native SFINCS point in bridge details',async()=>{
+  const {context,page}=await freshPage({width:390,height:844});
+  const commit='1'.repeat(40), now=Date.now();
+  const ts=offset=>new Date(now+offset*60000).toISOString();
+  const time=[ts(-30),ts(0),ts(30),ts(60)], id='sc-trico-marana';
+  const manifest={schema:'floodplain-all-route-web/v1',live:true,builtAt:ts(-2),cases:[{
+    key:'northern',routes:['trico'],status:'complete',runId:'fixture-bridge-northern',
+    issuedAt:ts(-3),validFrom:time[0],validTo:time.at(-1),nativeCells:400000,
+    sourceManifestSha256:'a'.repeat(64),routePoints:[{id,lon:-111.27985,lat:32.45369,routes:['trico'],slot:27,nativeCell:351708}],
+    frames:time.map(time=>({time}))
+  }]};
+  const points={meaning:'Exact native values at each route point: zs = water surface NAVD88 m, depth = native volume / full cell area (m), per frame time; null = no value.',
+    cases:{northern:{times:time,points:{[id]:{slot:27,depth:[0,1,.3,.4],zs:[null,600,586.4,586.46]}}}}};
+  await context.route('**/git/ref/heads/live-all-route-web',r=>json(r,{ref:'refs/heads/live-all-route-web',object:{type:'commit',sha:commit}}));
+  await context.route('**/'+commit+'/package.json',r=>json(r,manifest));
+  await context.route('**/'+commit+'/route-points.json',r=>json(r,points));
+  await page.goto(origin+'/#/r/trico/'+id);
+  const evidence=page.locator('[data-bridge-evidence]');
+  await evidence.locator(':scope > summary').click();
+  await evidence.getByText('fixture-bridge-northern',{exact:false}).waitFor();
+  const html=await evidence.innerText();
+  assert.match(html,/14[.]4 ft above that modeled water/);
+  assert.match(html,/native point cell 351708/);
+  assert.match(html,/90%.*100%.*110%/);
+  assert.doesNotMatch(html,/2026-11-02T12:00:00Z/);
+  assert.match(await evidence.getByRole('link',{name:'Point series'}).getAttribute('href'),new RegExp(commit+'/route-points[.]json$'));
+  await context.close();
+ });
  await check('mobile Brawley lists zero flow and Sources shows all six USGS gauges with staleness',async()=>{
   const {context,page}=await freshPage({width:390,height:844});
   const now=Date.now(), row=(value,at)=>({features:[{properties:{parameter_code:'00060',value,time:new Date(at).toISOString()}}]});
