@@ -272,6 +272,32 @@ try{
   assert.doesNotMatch(summary,/forecast expired|386 cfs/);
   await gauge.locator('summary').click();
   assert.match(await gauge.innerText(),/not water depth or road clearance/);
+  const evidence=page.locator('[data-bridge-evidence]');
+  await evidence.locator(':scope > summary').click();
+  assert.match(await evidence.innerText(),/No current bridge-level water-elevation forecast/);
+  assert.doesNotMatch(await evidence.innerText(),/2026-11-02T12:00:00Z/);
+  await evidence.getByText('Evidence source',{exact:true}).click();
+  assert.match(await evidence.innerText(),/Archived forecast ended 2026-11-02T12:00:00Z/);
+  await context.close();
+ });
+ await check('mobile Brawley lists zero flow and Sources shows all six USGS gauges with staleness',async()=>{
+  const {context,page}=await freshPage({width:390,height:844});
+  const now=Date.now(), row=(value,at)=>({features:[{properties:{parameter_code:'00060',value,time:new Date(at).toISOString()}}]});
+  const series={'09487000':row(0,now-15*60000),'09486520':row(12.5,now-4*3600000),'09486500':row(57.5,now-15*60000),'09486055':row(1.23,now-60000),'09486350':row(5.1,now-60000)};
+  await context.route('**/exec?feed=all',route=>json(route,{
+    usgs:{series},alert:{fetched_at:new Date().toISOString(),rain:[],stream:[]},
+    roadEvents:{events:[],fetchedAt:Date.now()},drive:[],
+  }));
+  await page.goto(origin+'/#/r/avra/brawley-dip');
+  const gauge=page.locator('[data-usgs-readings]');
+  assert.match(await gauge.locator('[data-usgs-site="09487000"]').innerText(),/Brawley Wash near Three Points: 0 cfs at/);
+  await gauge.locator('summary').click();
+  await gauge.getByRole('link',{name:'See all USGS gauges'}).click();
+  const inventory=page.locator('[aria-label="All USGS discharge readings"]');
+  await inventory.waitFor();
+  assert.equal(await inventory.locator('[data-usgs-site]').count(),6);
+  assert.match(await inventory.locator('[data-usgs-site="09486520"]').innerText(),/Stale, last valid: 12[.]5 cfs/);
+  assert.match(await inventory.locator('[data-usgs-site="09482500"]').innerText(),/No valid reading available/);
   await context.close();
  });
  await check('instant closure alerts are off until someone opts in',async()=>{

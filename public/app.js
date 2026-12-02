@@ -15,7 +15,7 @@ import { savedRoutes, toggleSavedRoute, checkAge, countyTime, plainAge, plainWor
 import * as cfg from './config.js?v=dev';
 import { getJson } from './network.js?v=dev';
 import { loadGaugeReadings } from './gauge-feed.js?v=dev';
-import { riverGaugeEvidence } from './river-gauge-evidence.js?v=dev';
+import { crossingGaugeIds, gaugeObservations, riverGaugeEvidence } from './river-gauge-evidence.js?v=dev';
 import { resolveScreen, routeAreaForHash } from './routing.js?v=dev';
 import { conditionsNotEstablished, groupRoutePoints } from './route-status.js?v=dev';
 import { UNDERPASSES } from './underpasses.js?v=dev';
@@ -128,7 +128,7 @@ async function gather() {
   if (!Object.values(flows).some((f) => f.fresh)) errors.push(usgsBusy ? 'river gauges busy, retrying' : 'river gauges not responding');
   const service = await sharedFeed;
   reportFailures({ service: cfg.TEXT_API && !service, county: !county?.complete, rain: !alert, weather: !nws, closures: cfg.TEXT_API && !roadEvents });
-  return { now, flows, closures, alert, nws, roadEvents, drive: service?.drive ?? data?.drive ?? [], errors: [...new Set(errors)] };
+  return { now, flows, gaugeObservations: gaugeObservations(sites, flowsArr, now), closures, alert, nws, roadEvents, drive: service?.drive ?? data?.drive ?? [], errors: [...new Set(errors)] };
 }
 
 // Counts of feeds that failed on a phone, once per visit per feed. Nothing about who.
@@ -399,9 +399,30 @@ function bridgeEvidencePlaceholder(fp){
  const record=bridgeRecordFor(fp,bridgeEvidence?.registry),history=bridgeHistory(record);
  const height=bridgeHeightComparison(record,Date.now(),cfg.BRIDGE_POLICY),road=record?.roadwayEstimate,water=record?.modelWater;
  const heightHtml=road?`<dt>Estimated roadway height</dt><dd>About ${(road.elevationM/0.3048).toFixed(1)} ft (${esc(road.verticalDatum)} elevation reference). Approach samples: ${road.approachElevationsM.map(v=>(v/0.3048).toFixed(1)).join(' and ')} ft. <a href="${esc(road.source)}" target="_blank" rel="noopener noreferrer">Road profile source</a>. ${esc(imperialSourceText(road.method))}</dd>`:'<dt>Roadway height</dt><dd>No site-linked estimate available.</dd>';
- const waterHtml=height.status==='estimated'?`<dt>Highest water still in the forecast</dt><dd>${(height.waterM/0.3048).toFixed(1)} ft ${esc(height.datum)} at ${esc(new Date(height.time).toLocaleString('en-US',{timeZone:'America/Phoenix'}))} Arizona time. Estimated road is ${(Math.abs(height.differenceM)/0.3048).toFixed(1)} ft ${height.differenceM>=0?'above':'below'} that modeled water surface. This compares water with the road surface. It does not measure space under the bridge.</dd><dt>Water source and period</dt><dd>SFINCS water estimate for the 328 ft model cell ${water.cellIndex} containing this bridge. Issued ${esc(water.issuedAt)}; forecast ${esc(water.validFrom)} through ${esc(water.validTo)}. ${esc(imperialSourceText(water.method))} <a href="simulation/data/current-sfincs-manifest.json">Model source</a>.</dd>`:`<dt>Water elevation comparison</dt><dd>${esc(height.reason)}</dd>`;
+ const expired=height.status==='expired';
+ const unavailableHeight=expired?'No current bridge-level water-elevation forecast.':height.reason;
+ const waterHtml=height.status==='estimated'?`<dt>Highest water still in the forecast</dt><dd>${(height.waterM/0.3048).toFixed(1)} ft ${esc(height.datum)} at ${esc(new Date(height.time).toLocaleString('en-US',{timeZone:'America/Phoenix'}))} Arizona time. Estimated road is ${(Math.abs(height.differenceM)/0.3048).toFixed(1)} ft ${height.differenceM>=0?'above':'below'} that modeled water surface. This compares water with the road surface. It does not measure space under the bridge.</dd><dt>Water source and period</dt><dd>SFINCS water estimate for the 328 ft model cell ${water.cellIndex} containing this bridge. Issued ${esc(water.issuedAt)}; forecast ${esc(water.validFrom)} through ${esc(water.validTo)}. ${esc(imperialSourceText(water.method))} <a href="simulation/data/current-sfincs-manifest.json">Model source</a>.</dd>`:`<dt>Water elevation comparison</dt><dd>${esc(unavailableHeight)}</dd>`;
  const historyHtml=history.length?history.map(h=>`<p><a href="${esc(h.source)}" target="_blank" rel="noopener noreferrer">${esc(h.date)} report and photographs</a>: ${esc(h.summary)}</p><p>${esc(h.siteMatch||'')}</p><p>${esc(h.interpretationLimit||'')}</p>`).join(''):'No confirmed flood report is linked to this bridge. '+esc(record?.historyLimit||'This does not mean it has never flooded.');
- return `${bridgeCardEvidence(view.fpResults[fp.id])}<details class="bridge-evidence" data-bridge-evidence data-crossing-id="${esc(fp.id)}"><summary>Sources &amp; warning levels</summary><div class="bridge-evidence-body">${bridgeEvidence?.status==='unavailable'?`<p role="status">Evidence package unavailable: ${esc(bridgeEvidence.reason)}. Missing fields below are not proof of no flood history.</p>`:''}<dl>${heightHtml}${waterHtml}<dt>When the warning changes</dt><dd>${height.thresholds?`Channel elevation ${(height.channelM/0.3048).toFixed(1)} ft NAVD88; estimated road height above channel ${(height.heightAboveChannelM/0.3048).toFixed(1)} ft. Warning at ${(height.thresholds.warningM/0.3048).toFixed(1)} ft; roadway concern at ${(height.thresholds.roadwayM/0.3048).toFixed(1)} ft; likely closed — model estimate at ${(height.thresholds.likelyClosedM/0.3048).toFixed(1)} ft. ${esc(height.assessmentLabel)}. Warnings begin when water reaches 90% of the channel-to-road height; road-level concern begins at 100%, and likely closed at 110%. These are warning rules, not measured accuracy. <a href="${esc(record.channelReference.source)}">Channel terrain source</a>. ${esc(imperialSourceText(record.channelReference.method))}`:esc(height.assessmentLabel||height.reason)}</dd><dt>Under-bridge clearance</dt><dd>We do not have the height of the bridge underside. The road height cannot tell us the clearance beneath it.</dd><dt>Documented flooding or overtopping</dt><dd>${historyHtml}</dd></dl><p>Current readings and county barricade reports are below. River flow alone cannot tell us whether this bridge is underwater.</p>${record?`<details><summary>Evidence source</summary><p>Structure matched by its recorded coordinates; map tag, not survey confirmation. Registry ${esc(bridgeEvidence.source.sourceCommit)}. Structure evidence is separate from model coverage and current official closures.</p></details>`:''}</div></details>`;
+ return `${bridgeCardEvidence(view.fpResults[fp.id])}<details class="bridge-evidence" data-bridge-evidence data-crossing-id="${esc(fp.id)}"><summary>Sources &amp; warning levels</summary><div class="bridge-evidence-body">${bridgeEvidence?.status==='unavailable'?`<p role="status">Evidence package unavailable: ${esc(bridgeEvidence.reason)}. Missing fields below are not proof of no flood history.</p>`:''}<dl>${heightHtml}${waterHtml}<dt>When the warning changes</dt><dd>${height.thresholds?`Channel elevation ${(height.channelM/0.3048).toFixed(1)} ft NAVD88; estimated road height above channel ${(height.heightAboveChannelM/0.3048).toFixed(1)} ft. Warning at ${(height.thresholds.warningM/0.3048).toFixed(1)} ft; roadway concern at ${(height.thresholds.roadwayM/0.3048).toFixed(1)} ft; likely closed — model estimate at ${(height.thresholds.likelyClosedM/0.3048).toFixed(1)} ft. ${esc(height.assessmentLabel)}. Warnings begin when water reaches 90% of the channel-to-road height; road-level concern begins at 100%, and likely closed at 110%. These are warning rules, not measured accuracy. <a href="${esc(record.channelReference.source)}">Channel terrain source</a>. ${esc(imperialSourceText(record.channelReference.method))}`:esc(expired?'Current model-based warning level unavailable.':height.assessmentLabel||height.reason)}</dd><dt>Under-bridge clearance</dt><dd>We do not have the height of the bridge underside. The road height cannot tell us the clearance beneath it.</dd><dt>Documented flooding or overtopping</dt><dd>${historyHtml}</dd></dl><p>Current readings and county barricade reports are below. River flow alone cannot tell us whether this bridge is underwater.</p>${record?`<details><summary>Evidence source</summary><p>Structure matched by its recorded coordinates; map tag, not survey confirmation. Registry ${esc(bridgeEvidence.source.sourceCommit)}. Structure evidence is separate from model coverage and current official closures.</p>${expired?`<p>Archived forecast ended ${esc(water.validTo)}. It is not current.</p>`:""}</details>`:''}</div></details>`;
+}
+
+function gaugeEvidence(ids) {
+  // A saved check from before this inventory was added may still have current samples.
+  const observations = data?.gaugeObservations ?? Object.entries(data?.flows ?? {})
+    .map(([siteId, f]) => ({ siteId, time: f?.time, cfs: f?.cfs }));
+  return riverGaugeEvidence(observations, ids, USGS_SITES, Date.now(), STALE_MS);
+}
+
+function gaugeSourceCard(fp, index) {
+  const { rows, detail } = gaugeEvidence(crossingGaugeIds(fp));
+  if (!rows.length) return '';
+  return `<details class="src" data-usgs-readings ${Number.isInteger(index) ? `data-i="${index}" ${openSource === index ? "open" : ""}` : ""}>
+    <summary class="row"><span class="lead-icon" aria-hidden="true">🌊</span>
+      <span class="text"><div class="t">River gauges (measured)</div>
+        ${rows.map(r => `<div class="st" data-usgs-site="${esc(r.id)}">${esc(r.name)}: ${esc(r.value)}</div>`).join('')}
+      </span><span class="chev" aria-hidden="true">›</span></summary>
+    <div class="more"><p>${esc(detail)}</p><p><a href="#/sources">See all USGS gauges</a></p></div>
+  </details>`;
 }
 
 function stretchScreen(rid, fpId) {
@@ -414,18 +435,17 @@ function stretchScreen(rid, fpId) {
     <h3 class="section">What each source says</h3>
     <div class="list">
       ${p.checks.map((c, i) => {
+        if (c.src === 'river' && fp.river?.length) return gaugeSourceCard(fp, i);
         const [icon, label] = SRC[c.src] ?? ['•', c.src];
-        const measured = c.src === 'river' && c.heightComparison && fp.river
-          ? riverGaugeEvidence(c.observations, fp.river, USGS_SITES, Date.now(), STALE_MS) : null;
-        const display = measured ?? c;
         return `
         <details class="src" data-i="${i}" ${openSource === i ? 'open' : ''}>
           <summary class="row"><span class="lead-icon">${icon}</span>
-            <span class="text"><div class="t">${measured ? 'River gauges (measured)' : label}</div><div class="st">${measured ? '' : `<span class="dot ${c.level}" style="display:inline-block;margin-right:6px"></span>`}${esc(display.why)}</div></span>
+            <span class="text"><div class="t">${label}</div><div class="st"><span class="dot ${c.level}" style="display:inline-block;margin-right:6px"></span>${esc(c.why)}</div></span>
             <span class="chev">›</span></summary>
-          <div class="more"><p>${esc(display.why)}</p>${display.detail ? `<p>${esc(display.detail)}</p>` : ''}${c.src === 'hand' && data.hand?.byFp[fpId]?.status === 'supported' ? `<p><a href="#/map">See predicted water on the map</a></p>` : ''}</div>
+          <div class="more"><p>${esc(c.why)}</p>${c.detail ? `<p>${esc(c.detail)}</p>` : ''}${c.src === 'hand' && data.hand?.byFp[fpId]?.status === 'supported' ? `<p><a href="#/map">See predicted water on the map</a></p>` : ''}</div>
         </details>`;
       }).join('')}
+      ${p.checks.some(c => c.src === 'river' && fp.river?.length) ? '' : gaugeSourceCard(fp)}
     </div>
     ${driveBlock(fpId)}
     <a class="btn btn-text" style="margin-top:12px" href="#/report/${fpId}">Drive this one? Tell us what it's really like</a>
@@ -837,7 +857,14 @@ function privacyScreen() {
   </div>`;
 }
 function sourcesScreen() {
-  return `<div class="page"><h4>Where the readings come from</h4>
+  const { rows } = gaugeEvidence(Object.keys(USGS_SITES));
+  return `<h3 class="section">All USGS gauges</h3>
+    <div class="list" aria-label="All USGS discharge readings">${rows.map(r => `
+      <a class="row small" data-usgs-site="${esc(r.id)}" href="https://waterdata.usgs.gov/monitoring-location/USGS-${esc(r.id)}/" target="_blank" rel="noopener">
+        <span class="text"><div class="t">${esc(r.name)}</div><div class="st">${esc(r.value)}</div></span>
+        <span class="chev" aria-hidden="true">↗</span>
+      </a>`).join('')}</div>
+    <div class="page"><h4>Where the readings come from</h4>
     <p>These are regional gauges, not sensors at every crossing. Brawley Wash drains into Los Robles, but upstream flow does not tell us the water depth or arrival time at the Los Robles crossing on Trico Road.</p>
     <p>County rain is reported in inches and stream flow in cubic feet per second (cfs). A sensor may report only every 12 hours when nothing changes; an older reading does not by itself mean the sensor has failed.</p>
     <p><a href="https://www.pima.gov/about-alert-system-sensor-data" target="_blank" rel="noopener">County sensor units and reporting</a></p></div>
@@ -933,7 +960,7 @@ function wire(w) {
     view = compute(data);
     render();
   }));
-  document.querySelectorAll('details.src').forEach((d) => d.addEventListener('toggle', () => {
+  document.querySelectorAll('details.src[data-i]').forEach((d) => d.addEventListener('toggle', () => {
     const i = Number(d.dataset.i);
     if (d.open) {
       document.querySelectorAll('details.src[open]').forEach((o) => { if (o !== d) o.open = false; });
@@ -999,7 +1026,12 @@ function renderMapRoutes() {
   const fp = mapCrossing && FAILURE_POINTS.find((x) => x.id === mapCrossing);
   if (fp) {
     const routeId = fp.routes.includes(mapRoute) ? mapRoute : fp.routes.find((rid) => view.byId[rid]) ?? fp.routes[0];
-    root.innerHTML = `<div class="crossing-view">${crossingCardHtml({ fp, result: view.fpResults[fp.id], score: pointScore(view.fpResults[fp.id]), routeId, sources: SRC, sentence: LEVEL_SENTENCE })}</div>`;
+    const rated = view.fpResults[fp.id], ids = crossingGaugeIds(fp);
+    const result = ids.length ? { ...rated, checks: [
+      ...rated.checks.filter(c => c.src !== 'river'),
+      { src: 'usgs-measured', level: 'unknown', why: gaugeEvidence(ids).why },
+    ] } : rated;
+    root.innerHTML = `<div class="crossing-view">${crossingCardHtml({ fp, result, score: pointScore(rated), routeId, sources: { ...SRC, 'usgs-measured': ['🌊', 'River gauges (measured)'] }, sentence: LEVEL_SENTENCE })}</div>`;
     root.querySelector('[data-map-close]').addEventListener('click', () => { mapCrossing = null; drawMap(where()); });
     return;
   }
@@ -1125,7 +1157,7 @@ async function check() {
     data = next;
     view = nextView;
     $('#load-status').hidden = true;
-    store.set('lastCheck', { now: next.now, flows: next.flows, closures: next.closures, alert: next.alert, nws: next.nws, roadEvents: next.roadEvents, drive: next.drive, errors: [] });
+    store.set('lastCheck', { now: next.now, flows: next.flows, gaugeObservations: next.gaugeObservations, closures: next.closures, alert: next.alert, nws: next.nws, roadEvents: next.roadEvents, drive: next.drive, errors: [] });
     render();
     refreshHand();
     refreshSfincs();
