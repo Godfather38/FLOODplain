@@ -133,10 +133,12 @@ html body.mapp-on .mapp{display:block}
  .mapp-layers{top:10px;right:10px;left:10px;width:auto;max-height:calc(100% - 20px)}
  .mapp-controls{bottom:calc(30% + 12px);right:10px}
  .mapp-controls [data-m-fit-routes],.mapp-controls [data-m-fit-water]{display:none}
- .mapp-panel{top:auto;left:0;right:0;bottom:0;width:auto;height:30%;border-radius:16px 16px 0 0;transition:height .2s}
- .mapp-panel.expanded{height:82%}
- .mapp-panel .mapp-handle{display:flex;justify-content:center;align-items:center;flex:none;height:28px;width:100%;border:0;background:none;padding:0}
- .mapp-panel .mapp-handle i{width:40px;height:5px;border-radius:3px;background:var(--divider)}
+ .mapp-panel{top:auto;left:0;right:0;bottom:0;width:auto;height:var(--map-sheet-size,28%);max-height:66%;border-radius:16px 16px 0 0;transition:height .2s ease-out}
+ .mapp-panel.sheet-dragging{transition:none}
+ .mapp-panel button.mapp-handle{display:flex;flex-direction:column;justify-content:center;align-items:center;flex:none;gap:3px;height:44px;width:100%;margin:0;padding:4px 12px 3px;touch-action:none;user-select:none;cursor:ns-resize}
+ .mapp-panel .mapp-handle i{width:38px;height:4px;border-radius:3px;background:var(--muted)}
+ .mapp-panel-body{overscroll-behavior:contain;touch-action:pan-y}
+ @media (prefers-reduced-motion:reduce){.mapp-panel{transition:none}}
  .mapp-collapse,.mapp-show-panel{display:none!important}
  .mapp-panel-body{padding-top:0}
  .mapp-panel-body .map-routes>.seg{margin-right:0}

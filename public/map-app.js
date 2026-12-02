@@ -10,6 +10,7 @@ import {roadForecastText} from './road-forecast.js?v=dev';
 import {storyEvents,storyNow,storyHtml} from './sim-story.js?v=dev';
 import {toUtm} from './preview/geo3d/src/utm.js?v=dev';
 import {ROUTE_INFO} from './config.js?v=dev';
+import {mountBottomSheet} from './map-bottom-sheet.js?v=dev';
 import {createWorldLayer} from './simulation/world-layer.js?v=dev';
 import {showAcknowledgement} from './model-acknowledgement.js?v=dev';
 import {entries,onEntry,clear as clearLog,reportText,send as sendLog,crumb,record} from './diagnostics.js?v=dev';
@@ -101,10 +102,10 @@ export function mountMapApp({L,map,baseMaps,routeLayer,liveLayer,fitRoutes,targe
   <p class="mapp-note" data-m-note hidden></p>
  </div>
  <aside class="mapp-panel" data-m-panel aria-label="Routes and conditions">
-  <button type="button" class="mapp-handle" data-m-handle aria-label="Show more" aria-expanded="false"><i></i></button>
+  <button type="button" class="mapp-handle oat-map-button" data-m-handle aria-label="Expand map drawer" aria-controls="map-drawer-content" aria-expanded="false"><i aria-hidden="true"></i><span data-m-handle-label>Pull up for more</span></button>
   <button type="button" class="mapp-collapse" data-m-collapse aria-label="Hide the side panel">${I.prev}</button>
   <div class="mapp-tabs" role="tablist" aria-label="Panel">${[['scenarios','Scenarios'],['crossings','Crossings'],['routes','Routes'],['model','Model']].map(([k,v])=>`<button type="button" role="tab" data-m-tab="${k}" aria-selected="false">${v}</button>`).join('')}</div>
-  <div class="mapp-panel-body" data-m-panel-body><section data-m-pane="scenarios" hidden><h3 class="sim-h">Scenarios</h3><p class="sim-muted">Test datasets: real forecast runs and what-if storms on the same model. Load one, then press play.</p><div data-m-deck></div></section><section data-m-pane="crossings" hidden><h3 class="sim-h">Crossings</h3><div data-m-score></div></section><section data-m-pane="routes" hidden></section><section data-m-pane="model" hidden data-m-methods></section></div>
+  <div class="mapp-panel-body" id="map-drawer-content" data-m-panel-body><section data-m-pane="scenarios" hidden><h3 class="sim-h">Scenarios</h3><p class="sim-muted">Test datasets: real forecast runs and what-if storms on the same model. Load one, then press play.</p><div data-m-deck></div></section><section data-m-pane="crossings" hidden><h3 class="sim-h">Crossings</h3><div data-m-score></div></section><section data-m-pane="routes" hidden></section><section data-m-pane="model" hidden data-m-methods></section></div>
  </aside>
  <button type="button" class="mapp-fab mapp-show-panel" data-m-show-panel hidden aria-label="Show routes and conditions">${I.panel}<span>Routes</span></button>`;
  wrap.append(ui);
@@ -213,13 +214,17 @@ export function mountMapApp({L,map,baseMaps,routeLayer,liveLayer,fitRoutes,targe
  // --- panel ---
  const panel=$('[data-m-panel]');
  const phone=()=>matchMedia('(max-width: 899px)').matches;
+ const sheet=mountBottomSheet({panel,handle:$('[data-m-handle]'),root:ui,container:wrap,mobile:phone});
  // Room the floating pieces take, so a fit keeps routes and water clear of them.
  function padding(){
-  if(phone())return{paddingTopLeft:[16,130],paddingBottomRight:[64,Math.round(mapEl.clientHeight*.3)+16]};
+  if(phone()){
+   const h=mapEl.clientHeight, covered=panel.offsetHeight;
+   const top=Math.min(130,Math.max(16,h-covered-48));
+   return{paddingTopLeft:[16,top],paddingBottomRight:[64,covered+12]};
+  }
   return{paddingTopLeft:[ui.classList.contains('panel-collapsed')?24:404,76],paddingBottomRight:[76,124]};
  }
- function setSheet(expanded){panel.classList.toggle('expanded',expanded);$('[data-m-handle]').setAttribute('aria-expanded',String(expanded));$('[data-m-handle]').setAttribute('aria-label',expanded?'Show less':'Show more');}
- $('[data-m-handle]').onclick=()=>setSheet(!panel.classList.contains('expanded'));
+ const setSheet=expanded=>expanded?sheet.reveal():sheet.peek();
  const setCollapsed=c=>{ui.classList.toggle('panel-collapsed',c);$('[data-m-show-panel]').hidden=!c;};
 
  $('[data-m-collapse]').onclick=()=>setCollapsed(true);$('[data-m-show-panel]').onclick=()=>setCollapsed(false);

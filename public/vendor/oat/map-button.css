@@ -1,0 +1,24 @@
+/* Scoped ghost-button rules adapted from @knadh/oat 1.1.0 css/button.css.
+   MIT: see LICENSE. FLOODplain supplies theme tokens and interaction. */
+.mapp-panel button.oat-map-button {
+  --_hov: var(--surface-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
+  padding: .25rem .75rem;
+  font-family: inherit;
+  font-size: .8125rem;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  background-color: transparent;
+  color: var(--on);
+  border: 1px solid transparent;
+  border-radius: 10px;
+  transition: background-color .15s, border-color .15s, color .15s;
+}
+@media (hover:hover) {
+  .mapp-panel button.oat-map-button:hover:not(:disabled) { background-color: var(--_hov); }
+}
+.mapp-panel button.oat-map-button:focus-visible { outline: 2px solid var(--primary); outline-offset: -3px; }

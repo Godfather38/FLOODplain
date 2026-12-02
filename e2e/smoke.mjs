@@ -165,6 +165,34 @@ try{
   assert.deepEqual(errors,[]);
   await context.close();
  });
+ await check('mobile map drawer follows a real touch drag, snaps, and keeps the map visible',async()=>{
+  const {context,page}=await freshPage({width:390,height:844});
+  await page.goto(origin+'/#/map');await dismissNotice(page);
+  const panel=page.locator('[data-m-panel]'), handle=page.locator('[data-m-handle]');
+  await panel.waitFor({state:'visible'});
+  await handle.waitFor({state:'visible'});
+  const cdp=await context.newCDPSession(page);
+  await cdp.send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
+  const bounds=await handle.boundingBox(), before=(await panel.boundingBox()).height;
+  const x=Math.round(bounds.x+bounds.width/2), y=Math.round(bounds.y+bounds.height/2);
+  const touch=(type,at)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:at==null?[]:[{x,y:Math.round(at)}]});
+  await touch('touchStart',y);await touch('touchMove',y-90);
+  assert.ok((await panel.boundingBox()).height>before+40,'sheet moves while the finger is still down');
+  await touch('touchMove',y-305);await touch('touchEnd');
+  await page.waitForSelector('[data-m-panel][data-sheet-level=large]');
+  await page.waitForTimeout(230);
+  const drawer=await panel.boundingBox(), map=await page.locator('.safety-map').boundingBox();
+  assert.ok(drawer.height>before+120 && drawer.height/map.height<=.66,'top of map stays on screen');
+  assert.equal(await handle.getAttribute('aria-expanded'),'true');
+  const point=await handle.boundingBox(), downY=point.y+point.height/2;
+  await touch('touchStart',downY);await touch('touchMove',downY+310);await touch('touchEnd');
+  await page.waitForSelector('[data-m-panel][data-sheet-level=peek]');
+  await handle.focus();await page.keyboard.press('ArrowUp');
+  await page.waitForSelector('[data-m-panel][data-sheet-level=medium]');
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('[data-m-panel][data-sheet-level=peek]');
+  await context.close();
+ });
  await check('Map opens with simulated water, its notice once, then 3D with the 3D wording',async()=>{
   const {context,page}=await freshPage();
   await page.goto(origin+'/#/map');await ready(page);
