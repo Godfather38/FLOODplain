@@ -823,15 +823,17 @@ function validOwnerVerdicts_(all, now) {
 function expectedInputHealth_(raw, now) {
   const out = [];
   const affected = test => FAILURE_POINTS.filter(test).map(p => p.short);
-  const add = (id, expected, crossings, reason, observedAt = null) => {
+  const add = (id, expected, crossings, reason, observedAt = null, rawTimestamp = null) => {
     const t = Date.parse(observedAt);
-    out.push({id, expected, crossings: crossings.join(', ') || 'Regional context', reason, observedAt: Number.isFinite(t) ? new Date(t).toISOString() : null, ageMinutes: Number.isFinite(t) ? Math.floor((now-t)/60000) : null});
+    out.push({id, expected, crossings: crossings.join(', ') || 'Regional context', reason, observedAt: Number.isFinite(t) ? new Date(t).toISOString() : null, ageMinutes: Number.isFinite(t) ? Math.floor((now-t)/60000) : null,
+      rawTimestamp: typeof rawTimestamp === 'string' && /^[0-9TZ:.+ -]{1,40}$/i.test(rawTimestamp) ? rawTimestamp : null});
   };
   const numeric = v => v != null && String(v).trim() !== '' && Number.isFinite(Number(v)) && Number(v) >= 0;
   const reading = (valid, time, age) => {
     if (!valid) return 'Missing or malformed reading';
     const t = Date.parse(time);
-    if (!Number.isFinite(t) || t > now) return 'Missing or invalid observation time';
+    if (!Number.isFinite(t)) return 'Missing or invalid observation time';
+    if (t > now) return 'Future-dated observation';
     return now-t > age ? 'Stale reading' : '';
   };
   for (const [id, site] of Object.entries(USGS_SITES)) {
@@ -844,12 +846,14 @@ function expectedInputHealth_(raw, now) {
     const body = raw[kind];
     const ids = kind === 'rain' ? [...new Set(FAILURE_POINTS.flatMap(p => Object.values(p.rain || {}).flat()))] : [...new Set(FAILURE_POINTS.flatMap(p => p.wash?.alert || []))];
     for (const id of ids) {
-      const row = Array.isArray(body?.data) ? body.data.find(d => String(d.site) === id) : null;
+      const list = Array.isArray(body?.data) ? body.data : null;
+      const row = list?.find(d => String(d?.site) === id);
+      const timestamp = countyObservationTime(row?.last_rpt);
       const points = affected(p => kind === 'rain' ? Object.values(p.rain || {}).flat().includes(id) : (p.wash?.alert || []).includes(id));
       const windows = kind === 'rain' ? [...new Set(FAILURE_POINTS.flatMap(p => Object.entries(p.rain || {}).filter(([,ids]) => ids.includes(id)).flatMap(([rule]) => ['h6', ...Object.values(RAIN[rule]).flatMap(r => Object.keys(r))])))]: [];
       const values = kind === 'rain' ? windows.map(w => row?.rain?.[['m10','m30','h1','h3','h6','d1','d3','d7','d30'].indexOf(w)]) : [row?.flow];
-      const reason = !body ? 'Source unavailable' : !row ? 'Expected station absent' : row.UnderMaintenance ? 'Station under maintenance' : reading(values.every(numeric), row.last_rpt ? row.last_rpt+'-07:00' : null, kind === 'rain' ? 24*3600000 : STALE_MS);
-      add(kind+':'+id, (RAIN_GAUGES[id] || id)+(kind === 'rain' ? ' rain windows '+windows.join('/')+' within 24 hours' : ' stream discharge within 3 hours'), points, reason, row?.last_rpt ? row.last_rpt+'-07:00' : null);
+      const reason = !body ? 'Source unavailable' : !list ? 'Malformed station list' : !row ? 'Expected station absent' : row.UnderMaintenance ? 'Station under maintenance' : reading(values.every(numeric), timestamp, kind === 'rain' ? 24*3600000 : STALE_MS);
+      add(kind+':'+id, (RAIN_GAUGES[id] || id)+(kind === 'rain' ? ' rain windows '+windows.join('/')+' within 24 hours' : ' stream discharge within 3 hours'), points, reason, timestamp, row?.last_rpt);
     }
   }
   const county = parseCountyClosures(raw.closures);
@@ -902,6 +906,24 @@ function logOwnerDiagnostic_(stage, diagnostic) {
 function bestEffortHealth_(stage, work) {
   try { return work(); } catch (err) { logOwnerDiagnostic_(stage, ownerErrorDiagnostic_(err)); return false; }
 }
+// Owner diagnostic email policy only. The evaluator's freshness and road
+// alerts still react immediately; no future-dated observation is accepted.
+const OWNER_INPUT_MIN_MS = 15 * 60000;
+const OWNER_INPUT_COUNTY_FUTURE_MS = 90 * 60000;
+const OWNER_INPUT_RECOVERY_MS = 10 * 60000;
+const OWNER_INPUT_BATCH_MS = 60 * 60000;
+const OWNER_INPUT_MAX_GAP_MS = 10 * 60000;
+function managedOwnerInput_(id) { return id !== 'compute'; }
+function ownerInputReady_(id, s, now) {
+  if (!managedOwnerInput_(id)) return (s.reason || '') !== (s.delivered || '');
+  if (!Number.isFinite(s.checked) || s.checked > now || now-s.checked > OWNER_INPUT_MAX_GAP_MS) return false;
+  if (!!s.reason === !!s.delivered) return false;
+  const required = !s.reason ? OWNER_INPUT_RECOVERY_MS
+    : /^(rain|stream):/.test(id) && s.reason === 'Future-dated observation' ? OWNER_INPUT_COUNTY_FUTURE_MS
+    : OWNER_INPUT_MIN_MS;
+  const since = s.emailSince ?? s.checked;
+  return s.checked-since >= required;
+}
 function saveOwnerHealth_(results, now) {
   const props = PropertiesService.getScriptProperties();
   const stored = props.getProperties(), updates = {};
@@ -912,7 +934,15 @@ function saveOwnerHealth_(results, now) {
     const s = JSON.parse(updates[key] || stored[key] || '{}');
     if (s.checked > now) continue; // Do not overwrite a newer observation from another execution.
     const fingerprint = result.reason || '';
-    if (s.reason !== fingerprint) { s.since = now; s.attempts = 0; s.nextTry = 0; }
+    const managed = managedOwnerInput_(result.id);
+    if (s.reason !== fingerprint) s.since = now;
+    if (!managed ? s.reason !== fingerprint : !!s.reason !== !!fingerprint) {
+      s.attempts = 0; s.nextTry = 0;
+    }
+    // An unknown interval cannot establish continuous trouble or recovery.
+    // Switching to a different reason never opens a second incident.
+    if (managed && (!Number.isFinite(s.emailSince) || s.reason !== fingerprint || now-s.checked > OWNER_INPUT_MAX_GAP_MS)) s.emailSince = now;
+    if (!fingerprint && result.observedAt) s.lastValidObservation = result.observedAt;
     Object.assign(s, result, {reason: fingerprint, checked: now});
     updates[key] = JSON.stringify(s);
   }
@@ -931,7 +961,12 @@ function ownerHealthWatch_(now, computationFailed = false) {
   if (!claim) return false;
   let sent = false;
   try {
-    const body = ['FLOODplain expected-input check', 'Checked: '+new Date(now).toISOString(), ...claim.pending.map(({s}) => [s.reason ? 'PROBLEM: '+s.id : 'RECOVERED: '+s.id, 'Expected: '+s.expected, 'Crossings: '+s.crossings, 'Result: '+(s.reason || 'Expected input is valid again'), ...(s.diagnostic ? ['Diagnostic: '+s.diagnostic] : []), 'Since: '+new Date(s.since).toISOString(), ...(s.observedAt ? ['Last observation: '+s.observedAt, 'Observation age at check: '+s.ageMinutes+' minutes'] : [])].join('\n')), 'Action: inspect the named source or station and its timestamps; restore the feed or correct its configuration. Recovery confirms input availability, not road conditions.'].join('\n\n');
+    const problems = claim.pending.filter(({s}) => s.reason);
+    const recoveries = claim.pending.length - problems.length;
+    const future = problems.filter(({s}) => /^(rain|stream):/.test(s.id) && s.reason === 'Future-dated observation');
+    const summary = problems.length + ' confirmed input problem(s); ' + recoveries + ' confirmed recovery(ies).';
+    const groupNote = future.length ? 'County rain/stream feed: ' + future.length + ' future-dated report(s) rejected. Check the shared feed timestamp before assuming individual gauges failed.' : null;
+    const body = ['FLOODplain expected-input check', summary, groupNote, 'Checked: '+new Date(now).toISOString(), ...claim.pending.map(({s}) => [s.reason ? 'PROBLEM: '+s.id : 'RECOVERED: '+s.id, 'Expected: '+s.expected, 'Crossings: '+s.crossings, 'Result: '+(s.reason || 'Expected input is valid again'), ...(s.diagnostic ? ['Diagnostic: '+s.diagnostic] : []), ...(s.reason && s.lastValidObservation ? ['Previous usable reading: '+s.lastValidObservation] : []), ...(s.reason && s.rawTimestamp ? ['Raw county timestamp: '+s.rawTimestamp] : []), 'Since: '+new Date(s.since).toISOString(), ...(s.observedAt ? s.ageMinutes < 0 ? ['Source timestamp (rejected): '+s.observedAt] : ['Last observation: '+s.observedAt, 'Observation age at check: '+s.ageMinutes+' minutes'] : [])].join('\n')), 'Action: inspect the named source or station and its timestamps; restore the feed or correct its configuration. Recovery confirms input availability, not road conditions.'].filter(Boolean).join('\n\n');
     MailApp.sendEmail(Session.getEffectiveUser().getEmail(), 'FLOODplain: expected input '+(claim.pending.some(p => p.s.reason) ? 'needs attention' : 'recovered'), body);
     sent = true;
     return true;
@@ -948,7 +983,8 @@ function claimOwnerHealth_(now, computationFailed) {
   const computeFailed = JSON.parse(stored['ownerHealth:compute'] || '{}').reason;
   for (const id of JSON.parse(stored.ownerHealthIds || '[]')) {
     const key = 'ownerHealth:'+id, s = JSON.parse(stored[key] || '{}');
-    if ((s.reason || '') === (s.delivered || '') || (s.attempts || 0) >= 5 || now < (s.nextTry || 0)) continue;
+    if (!ownerInputReady_(id, s, now) || (s.attempts || 0) >= 5 || now < (s.nextTry || 0)) continue;
+    if (managedOwnerInput_(id) && now < Number(stored.ownerInputLastEmail || 0) + OWNER_INPUT_BATCH_MS) continue;
     if (!s.reason && (computationFailed || now-s.checked > 5*60000 || (id !== 'compute' && computeFailed))) continue;
     pending.push({key,s});
   }
@@ -961,7 +997,7 @@ function claimOwnerHealth_(now, computationFailed) {
     updates[key] = JSON.stringify(s);
   }
   props.setProperties(updates);
-  return {token, pending};
+  return {token, pending, at: now};
 }
 function finishOwnerHealth_(claim, sent) {
   const lock = LockService.getScriptLock();
@@ -978,7 +1014,10 @@ function finishOwnerHealth_(claim, sent) {
       current.delivered = s.reason;
       updates[key] = JSON.stringify(current);
     }
-    if (sent) props.setProperties(updates);
+    if (sent) {
+      if (claim.pending.some(({s}) => managedOwnerInput_(s.id))) updates.ownerInputLastEmail = String(claim.at);
+      props.setProperties(updates);
+    }
     props.deleteProperty('ownerHealthDelivery');
     return true;
   } finally { lock.releaseLock(); }

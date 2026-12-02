@@ -11,21 +11,29 @@ const WORD = { 1: 'Low', 2: 'Minor', 3: 'Moderate', 4: 'High', 5: 'Severe' };
 const RAIN_KEYS = ['m10', 'm30', 'h1', 'h3', 'h6', 'd1', 'd3', 'd7', 'd30'];
 const BOX = [-111.50, 32.05, -110.95, 32.56];
 
+// Pima's offsetless report timestamps are Arizona local. Preserve an explicit
+// offset if supplied; never append a second one or guess away a future time.
+export function countyObservationTime(value) {
+  if (typeof value !== 'string') return null;
+  const t = value.trim();
+  if (!/^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d{1,3})?)?(?:Z|[+-]\d{2}:?\d{2})?$/i.test(t)) return null;
+  return /(?:Z|[+-]\d{2}:?\d{2})$/i.test(t) ? t.replace(' ', 'T') : t.replace(' ', 'T') + '-07:00';
+}
+
 // Pima ALERT currain.php / currentstream.php "data" arrays -> the snapshot shape the rules use.
 // Same as tools/snapshot_alert.py. ALERT times are Arizona local (UTC-7, no DST).
 export function alertSnapshot(rainData, streamData, fetchedAt) {
   const inside = (d) => { const x = Number(d.longitude); const y = Number(d.latitude); return x >= BOX[0] && x <= BOX[2] && y >= BOX[1] && y <= BOX[3]; };
   const ours = (d) => inside(d) && (d.source === 'pima' || d.source === 'pinal');
-  const iso = (t) => (t ? `${t}-07:00` : null);
   const num = (v) => { if (v == null || String(v).trim() === '') return null; const n = Number(v); return Number.isFinite(n) && n > -90 ? n : null; };
   return {
     fetched_at: new Date(fetchedAt).toISOString(),
     rain: (rainData ?? []).filter(ours).map((d) => ({
-      site: d.site, name: String(d.name).trim(), lat: Number(d.latitude), lon: Number(d.longitude), last_rpt: iso(d.last_rpt),
+      site: d.site, name: String(d.name).trim(), lat: Number(d.latitude), lon: Number(d.longitude), last_rpt: countyObservationTime(d.last_rpt),
       maintenance: !!d.UnderMaintenance, in: Object.fromEntries(RAIN_KEYS.map((k, i) => [k, num((d.rain ?? [])[i])])),
     })),
     stream: (streamData ?? []).filter(ours).map((d) => ({
-      site: d.site, name: String(d.name).trim(), lat: Number(d.latitude), lon: Number(d.longitude), last_rpt: iso(d.last_rpt),
+      site: d.site, name: String(d.name).trim(), lat: Number(d.latitude), lon: Number(d.longitude), last_rpt: countyObservationTime(d.last_rpt),
       maintenance: !!d.UnderMaintenance, stage_ft: num(d.stage), flow_cfs: num(d.flow),
     })),
   };
