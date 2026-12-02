@@ -11,30 +11,69 @@ execFileSync(process.execPath,['tools/build_gas.mjs'],{env:{...process.env,GAS_O
 const SRC=readFileSync(out,'utf8'), now=Date.parse('2026-11-03T02:00:00Z');
 function setup(src=SRC){const clock={now}; const gas=makeGas(clock,src,()=>{throw Error('network');});return {clock,gas};}
 function healthy(){return {usgs:Object.fromEntries(Object.keys(USGS_SITES).map(id=>[id,{features:[{properties:{parameter_code:'00060',value:0,time:new Date(now).toISOString()}}]}])),rain:{data:Object.keys(RAIN_GAUGES).map(site=>({site,last_rpt:'2026-11-02T19:00:00',rain:Array(9).fill(0)}))},stream:{data:[{site:'6443',last_rpt:'2026-11-02T19:00:00',flow:0}]},closures:{features:[]},nws:{features:[]},tvClosures:{d:[]},tvWork:{d:{}}};}
+const MIN = 60000;
+function tickWindow(clock, minutes, cycle) {
+  for (let t = 0; t < minutes; t += 5) { clock.now += 5*MIN; cycle(); }
+}
 test('incomplete county record stays an incident until its actual status returns', () => {
-  const { gas } = setup();
+  const { gas, clock } = setup();
   const raw = healthy();
   raw.closures = JSON.parse(readFileSync(new URL('./fixtures/county-incomplete-2026-11-05.json', import.meta.url)));
-  const cycle = () => { gas.api.noteOwnerHealth_(gas.api.expectedInputHealth_(raw, now), now); gas.api.ownerHealthWatch_(now); };
-  cycle(); cycle();
+  const cycle = () => { gas.api.noteOwnerHealth_(gas.api.expectedInputHealth_(raw, clock.now), clock.now); gas.api.ownerHealthWatch_(clock.now); };
+  cycle(); tickWindow(clock, 15, cycle);
   assert.equal(gas.mails.length, 1);
   assert.match(gas.mails[0].body, /W Gates Pass Rd: missing Status/);
-  assert.doesNotMatch(gas.mails[0].body, /RECOVERED/);
-  raw.closures.features[0].attributes.Status = 'Open'; cycle();
+  raw.closures.features[0].attributes.Status = 'Open';
+  cycle(); tickWindow(clock, 10, cycle); // Stable, but wait for the email batch.
+  assert.equal(gas.mails.length, 1);
+  tickWindow(clock, 50, cycle);
   assert.equal(gas.mails.length, 2);
-  assert.match(gas.mails[1].body, /RECOVERED/);
+  assert.match(gas.mails[1].body, /RECOVERED: county/);
 });
 test('configured inventory healthy with no pavement sensor, bridge model or local gauge; empty event lists valid',()=>{const {gas}=setup();const rows=gas.api.expectedInputHealth_(healthy(),now);assert.equal(rows.length,20);assert.ok(rows.every(r=>!r.reason));gas.api.noteOwnerHealth_(rows,now);gas.api.ownerHealthWatch_(now);assert.equal(gas.mails.length,0);assert.ok(rows.find(r=>r.id==='usgs:09486500').crossings.includes('Sanders'));});
 test('partial outage, stale, malformed 200, incomplete rain, future time and empty measurements detected',()=>{const {gas}=setup();for(const mutation of [r=>r.usgs['09486500']=null,r=>r.usgs['09486500']={features:[]},r=>r.usgs['09486500'].features[0].properties.value='',r=>r.usgs['09486500'].features[0].properties.time='2026-11-01T00:00:00Z',r=>r.usgs['09486500'].features[0].properties.time='2027-01-01T00:00:00Z']){const raw=healthy();mutation(raw);const bad=gas.api.expectedInputHealth_(raw,now).filter(r=>r.reason);assert.equal(bad.length,1);assert.equal(bad[0].id,'usgs:09486500');}const raw=healthy();raw.rain.data[0].rain[4]=null;raw.stream={};raw.nws={};raw.tvWork=null;assert.equal(gas.api.expectedInputHealth_(raw,now).filter(r=>r.reason).length,4);});
-test('stable issue deduplicates, meaningful change alerts, recovery only after validated input',()=>{const {gas,clock}=setup();const raw=healthy();raw.usgs['09486500']=null;const cycle=()=>{gas.api.noteOwnerHealth_(gas.api.expectedInputHealth_(raw,clock.now),clock.now);gas.api.ownerHealthWatch_(clock.now);};cycle();cycle();assert.equal(gas.mails.length,1);assert.equal(gas.mails[0].to,'owner@example.com');assert.match(gas.mails[0].body,/Expected:.*Cortaro/);assert.match(gas.mails[0].body,/Sanders/);raw.usgs['09486500']={features:[]};cycle();assert.equal(gas.mails.length,2);cycle();assert.equal(gas.mails.length,2);raw.usgs=healthy().usgs;cycle();assert.equal(gas.mails.length,3);assert.match(gas.mails[2].body,/RECOVERED/);cycle();assert.equal(gas.mails.length,3);assert.equal(gas.fetches.length,0);});
+test('one email per ongoing incident; reason changes and momentary good readings do not re-page', () => {
+  const {gas,clock}=setup(); const raw=healthy(); raw.usgs['09486500']=null;
+  const cycle=()=>{gas.api.noteOwnerHealth_(gas.api.expectedInputHealth_(raw,clock.now),clock.now);gas.api.ownerHealthWatch_(clock.now);};
+  cycle(); tickWindow(clock, 10, cycle); assert.equal(gas.mails.length,0);
+  tickWindow(clock, 5, cycle); assert.equal(gas.mails.length,1);
+  assert.match(gas.mails[0].body,/Expected:.*Cortaro/); assert.match(gas.mails[0].body,/Sanders/);
+  raw.usgs['09486500']={features:[]}; tickWindow(clock, 20, cycle); assert.equal(gas.mails.length,1);
+  raw.usgs=healthy().usgs; cycle(); tickWindow(clock, 5, cycle);
+  raw.usgs['09486500']=null; cycle(); tickWindow(clock, 45, cycle); assert.equal(gas.mails.length,1);
+  raw.usgs=healthy().usgs; cycle(); tickWindow(clock, 10, cycle);
+  assert.equal(gas.mails.length,2); assert.match(gas.mails[1].body,/RECOVERED: usgs:09486500/);
+});
 test('send failure retries bounded at five, no false delivery, recovery without delivered problem is silent',()=>{const {gas,clock}=setup();const issue={id:'compute',reason:'Failed',expected:'Evaluation',crossings:'All'};gas.api.noteOwnerHealth_([issue],clock.now);clock.mailFailure=true;for(let i=0;i<8;i++){try{gas.api.ownerHealthWatch_(clock.now);}catch{}clock.now+=3600000;}let s=JSON.parse(gas.props.get('ownerHealth:compute'));assert.equal(s.attempts,5);assert.equal(s.delivered,undefined);clock.mailFailure=false;gas.api.ownerHealthWatch_(clock.now);assert.equal(gas.mails.length,0);gas.api.noteOwnerHealth_([{...issue,reason:''}],clock.now);gas.api.ownerHealthWatch_(clock.now);assert.equal(gas.mails.length,0);});
-test('successful retry delivers once and old successful observation cannot recover',()=>{const {gas,clock}=setup();const r={id:'x',reason:'Unavailable',expected:'Reading',crossings:'Sanders'};gas.api.noteOwnerHealth_([r],clock.now);clock.mailFailure=true;assert.throws(()=>gas.api.ownerHealthWatch_(clock.now));clock.mailFailure=false;gas.api.ownerHealthWatch_(clock.now);assert.equal(gas.mails.length,0);clock.now+=120000;gas.api.ownerHealthWatch_(clock.now);assert.equal(gas.mails.length,1);gas.api.noteOwnerHealth_([{...r,reason:''}],clock.now);clock.now+=360000;gas.api.ownerHealthWatch_(clock.now);assert.equal(gas.mails.length,1);});
+test('successful retry delivers once and old successful observation cannot recover',()=>{
+  const {gas,clock}=setup(); const r={id:'usgs:09486500',reason:'Unavailable',expected:'Reading',crossings:'Sanders'};
+  const observe=()=>gas.api.noteOwnerHealth_([r],clock.now);
+  observe(); tickWindow(clock,15,observe);
+  clock.mailFailure=true; assert.throws(()=>gas.api.ownerHealthWatch_(clock.now));
+  clock.mailFailure=false; gas.api.ownerHealthWatch_(clock.now); assert.equal(gas.mails.length,0);
+  clock.now+=2*MIN; gas.api.ownerHealthWatch_(clock.now); assert.equal(gas.mails.length,1);
+  gas.api.noteOwnerHealth_([{...r,reason:''}],clock.now); clock.now+=65*MIN;
+  gas.api.ownerHealthWatch_(clock.now); assert.equal(gas.mails.length,1);
+});
 test('compute exceptions notify without subscribers and independently of closure errors',()=>{const {gas}=setup(SRC+'\nfunction closureWatch_(){throw Error("closure");}');gas.api.tick();assert.equal(gas.mails.length,1);assert.match(gas.mails[0].body,/Assessment computation failed/);gas.api.tick();assert.equal(gas.mails.length,1);assert.equal(gas.fetches.filter(f=>f.url.includes('ntfy')).length,0);});
 
 test('all-empty/malformed 200 measurements alert, event emptiness stays healthy',()=>{const {gas}=setup();const raw=healthy();for(const id of Object.keys(raw.usgs))raw.usgs[id]={features:[]};raw.rain={data:[]};raw.stream={data:[]};const issues=gas.api.expectedInputHealth_(raw,now).filter(r=>r.reason);assert.equal(issues.length,16);assert.ok(issues.every(r=>/^(usgs|rain|stream):/.test(r.id)));});
-test('failed current computation prevents pending source recovery',()=>{const {gas}=setup();const r={id:'x',reason:'Unavailable',expected:'Reading',crossings:'Sanders'};gas.api.noteOwnerHealth_([r],now);gas.api.ownerHealthWatch_(now);gas.api.noteOwnerHealth_([{...r,reason:''},{id:'compute',reason:'Failed',expected:'Evaluation',crossings:'All'}],now);gas.api.ownerHealthWatch_(now);assert.equal(gas.mails.length,2);assert.doesNotMatch(gas.mails[1].body,/RECOVERED/);});
-test('healthy input diagnostics still send when closure monitor throws',()=>{const {gas}=setup(SRC+'\nfunction closureWatch_(){throw Error("closure");}');gas.cache.set('verdicts','{}');gas.api.noteOwnerHealth_([{id:'rain:6110',reason:'Stale reading',expected:'Rain',crossings:'Brawley'}],now);gas.api.tick();assert.equal(gas.mails.length,1);assert.match(gas.mails[0].body,/rain:6110/);});
-
+test('failed current computation prevents a confirmed source recovery',()=>{
+  const {gas,clock}=setup(), r={id:'usgs:09486500',reason:'Unavailable',expected:'Reading',crossings:'Sanders'};
+  const cycle=()=>{gas.api.noteOwnerHealth_([r],clock.now);gas.api.ownerHealthWatch_(clock.now);};
+  cycle(); tickWindow(clock,15,cycle);
+  r.reason=''; cycle(); tickWindow(clock,55,cycle);
+  clock.now+=5*MIN;
+  gas.api.noteOwnerHealth_([r,{id:'compute',reason:'Failed',expected:'Evaluation',crossings:'All'}],clock.now);
+  gas.api.ownerHealthWatch_(clock.now);
+  assert.equal(gas.mails.length,2); assert.doesNotMatch(gas.mails[1].body,/RECOVERED/);
+});
+test('confirmed input diagnostics still send when closure monitor throws',()=>{
+  const {gas,clock}=setup(SRC+'\nfunction closureWatch_(){throw Error("closure");}');
+  const measure=()=>gas.api.noteOwnerHealth_([{id:'rain:6110',reason:'Stale reading',expected:'Rain',crossings:'Brawley'}],clock.now);
+  measure();tickWindow(clock,15,measure);gas.api.tick();
+  assert.equal(gas.mails.length,1);assert.match(gas.mails[0].body,/rain:6110/);
+});
 function cachedVerdicts(){return Object.fromEntries(['avra','picture-rocks'].map(id=>[id,{at:new Date(now).toISOString(),text:'Estimate',sms:'Estimate',spoken:'Estimate',title:'Estimate',off:false,closed:[],closuresKnown:true}]));}
 function liveSetup(src = SRC) {
   const clock = { now };
@@ -125,17 +164,24 @@ test('null evaluator output cannot mark computation recovered',()=>{
 });
 test('stale observation timestamp and age appear without changing deduplication',()=>{
   const {gas,clock}=setup();const raw=healthy();raw.usgs['09486500'].features[0].properties.time='2026-11-01T00:00:00Z';
-  const cycle=()=>{gas.api.noteOwnerHealth_(gas.api.expectedInputHealth_(raw,clock.now),clock.now);gas.api.ownerHealthWatch_(clock.now);};cycle();assert.match(gas.mails[0].body,/Last observation: 2026-11-01T00:00:00.000Z/);assert.match(gas.mails[0].body,/Observation age at check: 3000 minutes/);clock.now+=60000;cycle();assert.equal(gas.mails.length,1);assert.equal(JSON.parse(gas.props.get('ownerHealth:usgs:09486500')).ageMinutes,3001);
+  const cycle=()=>{gas.api.noteOwnerHealth_(gas.api.expectedInputHealth_(raw,clock.now),clock.now);gas.api.ownerHealthWatch_(clock.now);};
+  cycle(); tickWindow(clock,15,cycle); assert.match(gas.mails[0].body,/Last observation: 2026-11-01T00:00:00.000Z/);
+  assert.match(gas.mails[0].body,/Observation age at check: 3015 minutes/);
+  clock.now+=MIN;cycle();assert.equal(gas.mails.length,1);assert.equal(JSON.parse(gas.props.get('ownerHealth:usgs:09486500')).ageMinutes,3016);
 });
 test('mail releases the shared lock and preserves interleaved newer observations',()=>{
-  const {gas,clock}=setup();const initial={id:'x',reason:'Stale',expected:'Reading',crossings:'Sanders'};gas.api.noteOwnerHealth_([initial],now);
+  const {gas,clock}=setup();const initial={id:'usgs:09486500',reason:'Stale',expected:'Reading',crossings:'Sanders'};
+  const observe=()=>gas.api.noteOwnerHealth_([initial],clock.now);
+  observe();tickWindow(clock,15,observe);const eligible=clock.now;
   clock.onMail=()=>{
-    assert.equal(gas.api.noteOwnerHealth_([{...initial,reason:'Unavailable'}],now+1), true);
-    assert.equal(gas.api.ownerHealthWatch_(now+1), false, 'the delivery lease prevents concurrent emails');
+    assert.equal(gas.api.noteOwnerHealth_([{...initial,reason:'Unavailable'}],eligible+1),true);
+    assert.equal(gas.api.ownerHealthWatch_(eligible+1),false);
   };
-  gas.api.ownerHealthWatch_(now);clock.onMail=null;
-  gas.api.noteOwnerHealth_([initial],now);
-  const state=JSON.parse(gas.props.get('ownerHealth:x'));assert.equal(state.reason,'Unavailable');assert.equal(state.delivered,'Stale');gas.api.ownerHealthWatch_(now+1);assert.equal(gas.mails.length,2);assert.match(gas.mails[1].body,/Unavailable/);
+  gas.api.ownerHealthWatch_(eligible);clock.onMail=null;
+  gas.api.noteOwnerHealth_([initial],eligible);
+  const state=JSON.parse(gas.props.get('ownerHealth:usgs:09486500'));
+  assert.equal(state.reason,'Unavailable');assert.equal(state.delivered,'Stale');
+  gas.api.ownerHealthWatch_(eligible+1);assert.equal(gas.mails.length,1);
 });
 
 function scheduled(gas) {
@@ -194,7 +240,7 @@ test('a diagnostic validator exception cannot stop the evaluator', () => {
 test('owner email runs after scheduled delivery and its failure cannot abort the tick', () => {
   const {gas, clock} = liveSetup();
   scheduled(gas);
-  gas.api.noteOwnerHealth_([{...issue, id: 'x'}], now);
+  for (const dt of [-15,-10,-5,0]) gas.api.noteOwnerHealth_([{...issue, id: 'x'}], now+dt*MIN);
   clock.onMail = () => {
     assert.equal(gas.sent.length, 1, 'text sent before owner mail');
     assert.equal(gas.fetches.filter(f => f.url.includes('ntfy.sh')).length, 1);
@@ -298,9 +344,51 @@ test('an already-handled minute still retries pending owner delivery without rep
   const {gas, clock} = liveSetup();
   scheduled(gas);
   gas.api.tick();
-  gas.api.noteOwnerHealth_([{...issue, id: 'x'}], now);
+  for (const dt of [-15,-10,-5,0]) gas.api.noteOwnerHealth_([{...issue, id: 'x'}], now+dt*MIN);
   gas.api.tick();
   assert.equal(gas.sent.length, 1);
   assert.equal(gas.mails.length, 1);
   assert.match(gas.mails[0].body, /PROBLEM: x/);
+});
+
+test('Arizona midnight rollover: nine future reports and a delayed tenth do not create alarm/recovery mail when they recover in an hour', () => {
+  const {gas,clock}=setup();
+  clock.now=Date.parse('2026-12-02T07:06:00Z');
+  const raw=healthy(), pins=raw.rain.data.filter(r=>['6110','6460','6480','6440','6420','6130','6500','6490'].includes(r.site));
+  assert.equal(pins.length,8);
+  const stamp='2026-12-02T17:00:00';
+  const setCounty=(fresh)=> {
+    for (const r of [...raw.rain.data,...raw.stream.data]) r.last_rpt=fresh;
+  };
+  setCounty('2026-12-01T23:55:00');
+  for (const r of [...pins,raw.stream.data[0]]) r.last_rpt=stamp;
+  const cycle=()=>{
+    const usgsTime=new Date(clock.now).toISOString();
+    for (const body of Object.values(raw.usgs)) body.features[0].properties.time=usgsTime;
+    const rows=gas.api.expectedInputHealth_(raw,clock.now);
+    gas.api.noteOwnerHealth_(rows,clock.now);gas.api.ownerHealthWatch_(clock.now);
+    return rows.filter(r=>r.reason);
+  };
+  assert.equal(cycle().filter(r=>r.reason==='Missing or invalid observation time' && r.ageMinutes < 0 && r.observedAt==='2026-12-03T00:00:00.000Z').length,9);
+  tickWindow(clock,20,cycle);
+  raw.rain.data.find(r=>r.site==='6520').last_rpt=stamp;
+  assert.equal(cycle().filter(r=>r.reason==='Missing or invalid observation time' && r.ageMinutes < 0).length,10);
+  tickWindow(clock,40,cycle);
+  setCounty('2026-12-02T01:00:00');
+  assert.equal(cycle().length,0);
+  tickWindow(clock,15,cycle);
+  assert.equal(gas.mails.length,0);
+});
+test('persistent shared future reports are grouped; a real missing discharge is reported sooner', () => {
+  const {gas,clock}=setup();
+  const f=(id)=>({id,reason:'Future-dated observation',expected:'Reading',crossings:'Brawley',observedAt:'2026-11-04T00:00:00.000Z',ageMinutes:-800,rawTimestamp:'2026-11-03T17:00:00'});
+  const issues=[f('rain:6110'),f('rain:6500'),{...f('stream:6443'),reason:'Expected station absent',observedAt:null,rawTimestamp:null}];
+  const cycle=()=>{gas.api.noteOwnerHealth_(issues,clock.now); gas.api.ownerHealthWatch_(clock.now);};
+  cycle(); tickWindow(clock,15,cycle);
+  assert.equal(gas.mails.length,1); assert.match(gas.mails[0].body,/PROBLEM: stream:6443/);assert.doesNotMatch(gas.mails[0].body,/PROBLEM: rain/);
+  tickWindow(clock,70,cycle); assert.equal(gas.mails.length,1);
+  tickWindow(clock,5,cycle); assert.equal(gas.mails.length,2);
+  assert.match(gas.mails[1].body,/2 future-dated reports?/);assert.match(gas.mails[1].body,/Source timestamp \(rejected\)/);
+  assert.doesNotMatch(gas.mails[1].body,/PROBLEM: stream/);
+  tickWindow(clock,120,cycle);assert.equal(gas.mails.length,2);
 });
