@@ -585,9 +585,10 @@ export function mountMapApp({L,map,baseMaps,routeLayer,liveLayer,fitRoutes,targe
   if(key===forecastPointsKey)return;forecastPointsKey=key;forecastPoints.clearLayers();
   if(forecast?.status!=='ok')return;
   for(const [id,r] of Object.entries(forecast.routes??{})){
-   if(!Number.isFinite(r.lat)||!Number.isFinite(r.lon))continue;
+   // The scorecard already carries dry/all-clear results. Keep positive water callouts only.
+   if(!Number.isFinite(r.lat)||!Number.isFinite(r.lon)||!(r.maxOver>0))continue;
    const comparison=forecastComparison(r,roadStations?.get(id));
-   const value=r.maxOver>0?(r.maxOver/.3048<.01?'<0.01':(r.maxOver/.3048).toFixed(2))+' ft':'No water over road';
+   const value=(r.maxOver/.3048<.01?'<0.01':(r.maxOver/.3048).toFixed(2))+' ft';
    const icon=L.divIcon({className:'road-forecast-pin',html:`<span data-road-comparison="${comparison.status}" class="${r.maxOver>0?'wet':'dry'}">${esc(value)}</span>`,iconSize:[0,0]});
    L.marker([r.lat,r.lon],{icon,bubblingMouseEvents:false,title:ROUTE_INFO[id]?.name??id})
     .bindPopup(`<strong>${esc(ROUTE_INFO[id]?.name??id)}</strong><br>${esc(roadForecastText(r))}<br><small>${r.time==null?'Forecast window':`Peak ${esc(clockText(r.time))}`} · issued ${esc(clockText(r.issuedAt))}</small><hr>${comparisonLines(comparison).map(esc).join('<br>')}<br><small>Same forecast used in this route’s score. Heights use NAVD88.</small>`,{className:'mapp-popup road-comparison'})

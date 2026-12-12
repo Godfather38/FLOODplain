@@ -203,7 +203,7 @@ export function createSimLayer(L,map){
   if(now.length&&!frameWait){const r=run;frameWait=Promise.all(now.map(fi=>q.ensure(fi))).then(()=>{frameWait=null;if(run===r)draw();},e=>{frameWait=null;error?.(e);});}
   if(!now.length)for(const fi of [j+1,j+2])if(fi<run.times.length)q.ensure(fi).catch(()=>{});
   if(run.def.id!==quadLabelKey){quadLabelKey=run.def.id;quadLabels.clearLayers();
-   q.pkg.cases.forEach(info=>L.marker(info.labelAt,{interactive:false,keyboard:false,icon:L.divIcon({className:'live-reading quad-label',html:`<span>${info.label.split(':')[0]} model area</span>`,iconSize:[0,0]})}).addTo(quadLabels));
+   q.pkg.cases.filter(info=>info.key!=='northern').forEach(info=>L.marker(info.labelAt,{interactive:false,keyboard:false,icon:L.divIcon({className:'live-reading quad-label',html:`<span>${info.label.split(':')[0]} model area</span>`,iconSize:[0,0]})}).addTo(quadLabels));
   }
  }
  let error=null;
