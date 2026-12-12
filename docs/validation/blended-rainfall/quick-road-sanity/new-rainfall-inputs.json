@@ -1,0 +1,1379 @@
+{
+  "rows": [
+    {
+      "event": "718272",
+      "component": "b847914 local_motion + extrapolate; radar only, no HRRR/gauge correction",
+      "issues": [
+        {
+          "issue": "2017-08-02T21:00:00+00:00",
+          "target": "2017-08-02T22:00:00+00:00",
+          "last_scan": "2017-08-02T20:56:00+00:00",
+          "gauges": {
+            "6110": {
+              "valid": true,
+              "h1": 1.1555594146491284,
+              "h3": 1.1964700016026972,
+              "h6": 1.1964700016026972,
+              "recent_hour_mm": 1.0391289086206472,
+              "forecast_hour_mm": 29.35120913208786
+            },
+            "6130": {
+              "valid": true,
+              "h1": 0.0007646303125921015,
+              "h3": 0.04853365918398318,
+              "h6": 0.04853365918398318,
+              "recent_hour_mm": 1.2133333333333334,
+              "forecast_hour_mm": 0.019421609939839376
+            },
+            "6420": {
+              "valid": true,
+              "h1": 1.6605376039646642,
+              "h3": 1.6609861148009655,
+              "h6": 1.6609861148009655,
+              "recent_hour_mm": 0.011392175242050747,
+              "forecast_hour_mm": 42.17765514070247
+            },
+            "6440": {
+              "valid": true,
+              "h1": 0.0,
+              "h3": 0.0,
+              "h6": 0.0,
+              "recent_hour_mm": 0.0,
+              "forecast_hour_mm": 0.0
+            },
+            "6460": {
+              "valid": true,
+              "h1": 0.1917618726285178,
+              "h3": 0.7325229864170968,
+              "h6": 0.7325229864170968,
+              "recent_hour_mm": 13.735332290229906,
+              "forecast_hour_mm": 4.870751564764352
+            },
+            "6480": {
+              "valid": true,
+              "h1": 0.0030743012614379115,
+              "h3": 1.1905183792572438,
+              "h6": 1.1905183792572438,
+              "recent_hour_mm": 30.16107958109347,
+              "forecast_hour_mm": 0.07808725204052294
+            },
+            "6490": {
+              "valid": true,
+              "h1": 0.0,
+              "h3": 0.0,
+              "h6": 0.0,
+              "recent_hour_mm": 0.0,
+              "forecast_hour_mm": 0.0
+            },
+            "6500": {
+              "valid": true,
+              "h1": 0.0,
+              "h3": 0.0,
+              "h6": 0.0,
+              "recent_hour_mm": 0.0,
+              "forecast_hour_mm": 0.0
+            },
+            "6520": {
+              "valid": true,
+              "h1": 6.599439690441647e-05,
+              "h3": 6.599439690441647e-05,
+              "h6": 6.599439690441647e-05,
+              "recent_hour_mm": 0.0,
+              "forecast_hour_mm": 0.0016762576813721783
+            }
+          }
+        },
+        {
+          "issue": "2017-08-02T22:00:00+00:00",
+          "target": "2017-08-02T22:00:00+00:00",
+          "last_scan": "2017-08-02T21:56:00+00:00",
+          "gauges": {
+            "6110": {
+              "valid": true,
+              "h1": 0.40783858011400925,
+              "h3": 0.443271650980151,
+              "h6": 0.443271650980151,
+              "recent_hour_mm": 10.359099934895834,
+              "forecast_hour_mm": null
+            },
+            "6130": {
+              "valid": true,
+              "h1": 0.005131218207472581,
+              "h3": 0.056312320569677304,
+              "h6": 0.056312320569677304,
+              "recent_hour_mm": 0.13033294246980354,
+              "forecast_hour_mm": null
+            },
+            "6420": {
+              "valid": true,
+              "h1": 0.009448818897637797,
+              "h3": 0.009448818897637797,
+              "h6": 0.009448818897637797,
+              "recent_hour_mm": 0.24000000000000005,
+              "forecast_hour_mm": null
+            },
+            "6440": {
+              "valid": true,
+              "h1": 0.010498687664041995,
+              "h3": 0.010498687664041995,
+              "h6": 0.010498687664041995,
+              "recent_hour_mm": 0.26666666666666666,
+              "forecast_hour_mm": null
+            },
+            "6460": {
+              "valid": true,
+              "h1": 0.9070866141732283,
+              "h3": 1.3480314960629922,
+              "h6": 1.3480314960629922,
+              "recent_hour_mm": 23.04,
+              "forecast_hour_mm": null
+            },
+            "6480": {
+              "valid": true,
+              "h1": 0.0,
+              "h3": 0.9173228346456693,
+              "h6": 0.9173228346456693,
+              "recent_hour_mm": 0.0,
+              "forecast_hour_mm": null
+            },
+            "6490": {
+              "valid": true,
+              "h1": 0.07524396500751711,
+              "h3": 0.07524396500751711,
+              "h6": 0.07524396500751711,
+              "recent_hour_mm": 1.9111967111909345,
+              "forecast_hour_mm": null
+            },
+            "6500": {
+              "valid": true,
+              "h1": 0.41677536818728095,
+              "h3": 0.41677536818728095,
+              "h6": 0.41677536818728095,
+              "recent_hour_mm": 10.586094351956936,
+              "forecast_hour_mm": null
+            },
+            "6520": {
+              "valid": true,
+              "h1": 0.045970373062298044,
+              "h3": 0.045970373062298044,
+              "h6": 0.045970373062298044,
+              "recent_hour_mm": 1.1676474757823703,
+              "forecast_hour_mm": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "event": "718399",
+      "component": "b847914 local_motion + extrapolate; radar only, no HRRR/gauge correction",
+      "issues": [
+        {
+          "issue": "2017-08-13T09:00:00+00:00",
+          "target": "2017-08-13T10:00:00+00:00",
+          "last_scan": "2017-08-13T08:56:00+00:00",
+          "gauges": {
+            "6110": {
+              "valid": false,
+              "h1": 0.09448818897637797,
+              "h3": 0.10866141732283466,
+              "h6": 0.10866141732283466,
+              "recent_hour_mm": 0.36000000000000004,
+              "forecast_hour_mm": 2.4000000000000004
+            },
+            "6130": {
+              "valid": true,
+              "h1": 0.14798683086634892,
+              "h3": 0.18984298440498049,
+              "h6": 0.18984298440498049,
+              "recent_hour_mm": 1.0631462998812413,
+              "forecast_hour_mm": 3.7588655040052625
+            },
+            "6420": {
+              "valid": true,
+              "h1": 0.0,
+              "h3": 0.0,
+              "h6": 0.0,
+              "recent_hour_mm": 0.0,
+              "forecast_hour_mm": 0.0
+            },
+            "6440": {
+              "valid": false,
+              "h1": 0.0,
+              "h3": 0.0,
+              "h6": 0.0,
+              "recent_hour_mm": 0.0,
+              "forecast_hour_mm": 0.0
+            },
+            "6460": {
+              "valid": false,
+              "h1": 0.0,
+              "h3": 0.0,
+              "h6": 0.0,
+              "recent_hour_mm": 0.0,
+              "forecast_hour_mm": 0.0
+            },
+            "6480": {
+              "valid": false,
+              "h1": 0.07480314960629919,
+              "h3": 0.0847769028871391,
+              "h6": 0.0847769028871391,
+              "recent_hour_mm": 0.25333333333333335,
+              "forecast_hour_mm": 1.8999999999999995
+            },
+            "6490": {
+              "valid": true,
+              "h1": 0.0,
+              "h3": 0.045144356955380584,
+              "h6": 0.045144356955380584,
+              "recent_hour_mm": 1.1466666666666667,
+              "forecast_hour_mm": 0.0
+            },
+            "6500": {
+              "valid": true,
+              "h1": 0.0,
+              "h3": 0.10761154855643047,
+              "h6": 0.10761154855643047,
+              "recent_hour_mm": 2.733333333333334,
+              "forecast_hour_mm": 0.0
+            },
+            "6520": {
+              "valid": true,
+              "h1": 0.015190708495888914,
+              "h3": 0.01826897106992118,
+              "h6": 0.01826897106992118,
+              "recent_hour_mm": 0.0781878693804195,
+              "forecast_hour_mm": 0.3858439957955784
+            }
+          }
+        },
+        {
+          "issue": "2017-08-13T10:00:00+00:00",
+          "target": "2017-08-13T10:00:00+00:00",
+          "last_scan": "2017-08-13T09:56:00+00:00",
+          "gauges": {
+            "6110": {
+              "valid": true,
+              "h1": 0.3488839295449719,
+              "h3": 0.36069495316701916,
+              "h6": 0.36069495316701916,
+              "recent_hour_mm": 8.861651810442286,
+              "forecast_hour_mm": null
+            },
+            "6130": {
+              "valid": true,
+              "h1": 1.4732783989872584,
+              "h3": 1.5087114698534,
+              "h6": 1.5087114698534,
+              "recent_hour_mm": 37.42127133427636,
+              "forecast_hour_mm": null
+            },
+            "6420": {
+              "valid": true,
+              "h1": 0.0,
+              "h3": 0.0,
+              "h6": 0.0,
+              "recent_hour_mm": 0.0,
+              "forecast_hour_mm": null
+            },
+            "6440": {
+              "valid": true,
+              "h1": 0.035313050422168875,
+              "h3": 0.035313050422168875,
+              "h6": 0.035313050422168875,
+              "recent_hour_mm": 0.8969514807230894,
+              "forecast_hour_mm": null
+            },
+            "6460": {
+              "valid": true,
+              "h1": 0.644814758957637,
+              "h3": 0.644814758957637,
+              "h6": 0.644814758957637,
+              "recent_hour_mm": 16.378294877523977,
+              "forecast_hour_mm": null
+            },
+            "6480": {
+              "valid": true,
+              "h1": 0.9750388638289975,
+              "h3": 1.0025979189471077,
+              "h6": 1.0025979189471077,
+              "recent_hour_mm": 24.765987141256534,
+              "forecast_hour_mm": null
+            },
+            "6490": {
+              "valid": true,
+              "h1": 1.492440919276521,
+              "h3": 1.5278739901426626,
+              "h6": 1.5278739901426626,
+              "recent_hour_mm": 37.90799934962363,
+              "forecast_hour_mm": null
+            },
+            "6500": {
+              "valid": true,
+              "h1": 0.32481803566284745,
+              "h3": 0.45867630337938287,
+              "h6": 0.45867630337938287,
+              "recent_hour_mm": 8.250378105836324,
+              "forecast_hour_mm": null
+            },
+            "6520": {
+              "valid": true,
+              "h1": 1.6136017616389282,
+              "h3": 1.617538769512944,
+              "h6": 1.617538769512944,
+              "recent_hour_mm": 40.985484745628774,
+              "forecast_hour_mm": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "event": "981231",
+      "component": "b847914 local_motion + extrapolate; radar only, no HRRR/gauge correction",
+      "issues": [
+        {
+          "issue": "2021-08-12T07:00:00+00:00",
+          "target": "2021-08-12T08:00:00+00:00",
+          "last_scan": "2021-08-12T06:56:00+00:00",
+          "gauges": {
+            "6110": {
+              "valid": true,
+              "h1": 0.7352654962005033,
+              "h3": 1.5101635080266884,
+              "h6": 1.51803752377472,
+              "recent_hour_mm": 19.682409500385102,
+              "forecast_hour_mm": 18.675743603492784
+            },
+            "6130": {
+              "valid": true,
+              "h1": 0.7803267838187246,
+              "h3": 0.8036723474131835,
+              "h6": 0.8036723474131835,
+              "recent_hour_mm": 0.5929773152992572,
+              "forecast_hour_mm": 19.820300308995602
+            },
+            "6420": {
+              "valid": true,
+              "h1": 0.061930201722360384,
+              "h3": 0.6025452787638265,
+              "h6": 0.6025452787638265,
+              "recent_hour_mm": 13.431622956853236,
+              "forecast_hour_mm": 1.5730271237479536
+            },
+            "6440": {
+              "valid": true,
+              "h1": 0.17286869139826574,
+              "h3": 0.3071733249122748,
+              "h6": 0.3071733249122748,
+              "recent_hour_mm": 3.4113376912558286,
+              "forecast_hour_mm": 4.3908647615159495
+            },
+            "6460": {
+              "valid": true,
+              "h1": 0.41710179360506283,
+              "h3": 0.5391722505463947,
+              "h6": 0.5391722505463947,
+              "recent_hour_mm": 3.1005896063098293,
+              "forecast_hour_mm": 10.594385557568595
+            },
+            "6480": {
+              "valid": true,
+              "h1": 0.14277145774877,
+              "h3": 1.3301854893691643,
+              "h6": 1.3301854893691643,
+              "recent_hour_mm": 30.16031640315801,
+              "forecast_hour_mm": 3.6263950268187584
+            },
+            "6490": {
+              "valid": true,
+              "h1": 0.45176088480170723,
+              "h3": 0.5089602874947075,
+              "h6": 0.5089602874947075,
+              "recent_hour_mm": 1.4528648284022059,
+              "forecast_hour_mm": 11.474726473963363
+            },
+            "6500": {
+              "valid": true,
+              "h1": 0.7562347286741395,
+              "h3": 0.9775094958620698,
+              "h6": 0.9775094958620698,
+              "recent_hour_mm": 5.620379086573429,
+              "forecast_hour_mm": 19.208362108323144
+            },
+            "6520": {
+              "valid": true,
+              "h1": 1.6623853834781082,
+              "h3": 1.9046505896826909,
+              "h6": 1.9046505896826909,
+              "recent_hour_mm": 5.853536237596401,
+              "forecast_hour_mm": 42.22458874034395
+            }
+          }
+        },
+        {
+          "issue": "2021-08-12T08:00:00+00:00",
+          "target": "2021-08-12T08:00:00+00:00",
+          "last_scan": "2021-08-12T07:56:00+00:00",
+          "gauges": {
+            "6110": {
+              "valid": true,
+              "h1": 0.14645669291338584,
+              "h3": 0.8826771653543307,
+              "h6": 0.8905511811023622,
+              "recent_hour_mm": 3.7199999999999998,
+              "forecast_hour_mm": null
+            },
+            "6130": {
+              "valid": true,
+              "h1": 0.0938241392921588,
+              "h3": 0.10957217078822179,
+              "h6": 0.10957217078822179,
+              "recent_hour_mm": 2.3831331380208334,
+              "forecast_hour_mm": null
+            },
+            "6420": {
+              "valid": true,
+              "h1": 0.17139107611548554,
+              "h3": 0.7658792650918635,
+              "h6": 0.7658792650918635,
+              "recent_hour_mm": 4.353333333333333,
+              "forecast_hour_mm": null
+            },
+            "6440": {
+              "valid": true,
+              "h1": 1.5952214902675894,
+              "h3": 1.7369537737321563,
+              "h6": 1.7369537737321563,
+              "recent_hour_mm": 40.51862585279677,
+              "forecast_hour_mm": null
+            },
+            "6460": {
+              "valid": true,
+              "h1": 1.0467445573781733,
+              "h3": 1.1687918014726615,
+              "h6": 1.1687918014726615,
+              "recent_hour_mm": 26.587311757405597,
+              "forecast_hour_mm": null
+            },
+            "6480": {
+              "valid": true,
+              "h1": 1.964901457058164,
+              "h3": 3.2562400397353297,
+              "h6": 3.2562400397353297,
+              "recent_hour_mm": 49.90849700927736,
+              "forecast_hour_mm": null
+            },
+            "6490": {
+              "valid": true,
+              "h1": 0.9742343567731117,
+              "h3": 1.0529745142534266,
+              "h6": 1.0529745142534266,
+              "recent_hour_mm": 24.745552662037035,
+              "forecast_hour_mm": null
+            },
+            "6500": {
+              "valid": true,
+              "h1": 1.7329187357032847,
+              "h3": 1.9652022002702139,
+              "h6": 1.9652022002702139,
+              "recent_hour_mm": 44.01613588686343,
+              "forecast_hour_mm": null
+            },
+            "6520": {
+              "valid": true,
+              "h1": 0.6313918920535325,
+              "h3": 0.8518643329984145,
+              "h6": 0.8518643329984145,
+              "recent_hour_mm": 16.037354058159725,
+              "forecast_hour_mm": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "event": "982491",
+      "component": "b847914 local_motion + extrapolate; radar only, no HRRR/gauge correction",
+      "issues": [
+        {
+          "issue": "2021-08-17T07:00:00+00:00",
+          "target": "2021-08-17T08:00:00+00:00",
+          "last_scan": "2021-08-17T06:56:00+00:00",
+          "gauges": {
+            "6110": {
+              "valid": true,
+              "h1": 0.0073068450749557605,
+              "h3": 0.14116511279149122,
+              "h6": 0.14116511279149122,
+              "recent_hour_mm": 0.0,
+              "forecast_hour_mm": 0.1855938649038763
+            },
+            "6130": {
+              "valid": true,
+              "h1": 0.0,
+              "h3": 0.4824146981627297,
+              "h6": 0.4824146981627297,
+              "recent_hour_mm": 0.9533333333333335,
+              "forecast_hour_mm": 0.0
+            },
+            "6420": {
+              "valid": true,
+              "h1": 0.0,
+              "h3": 0.0,
+              "h6": 0.0,
+              "recent_hour_mm": 0.0,
+              "forecast_hour_mm": 0.0
+            },
+            "6440": {
+              "valid": true,
+              "h1": 0.0,
+              "h3": 0.11627296587926511,
+              "h6": 0.11627296587926511,
+              "recent_hour_mm": 0.7533333333333333,
+              "forecast_hour_mm": 0.0
+            },
+            "6460": {
+              "valid": true,
+              "h1": 0.0,
+              "h3": 0.6635170603674541,
+              "h6": 0.6635170603674541,
+              "recent_hour_mm": 0.3533333333333334,
+              "forecast_hour_mm": 0.0
+            },
+            "6480": {
+              "valid": true,
+              "h1": 0.0,
+              "h3": 0.02362204724409449,
+              "h6": 0.02362204724409449,
+              "recent_hour_mm": 0.0,
+              "forecast_hour_mm": 0.0
+            },
+            "6490": {
+              "valid": true,
+              "h1": 0.244457932612145,
+              "h3": 0.3120410013730486,
+              "h6": 0.3120410013730486,
+              "recent_hour_mm": 1.5166099465269511,
+              "forecast_hour_mm": 6.2092314883484825
+            },
+            "6500": {
+              "valid": true,
+              "h1": 0.16745331588044887,
+              "h3": 0.33378323887148015,
+              "h6": 0.33378323887148015,
+              "recent_hour_mm": 2.8247800439721935,
+              "forecast_hour_mm": 4.253314223363401
+            },
+            "6520": {
+              "valid": true,
+              "h1": 0.1841930981948537,
+              "h3": 0.46750637327960953,
+              "h6": 0.46750637327960953,
+              "recent_hour_mm": 1.596157187152798,
+              "forecast_hour_mm": 4.678504694149283
+            }
+          }
+        },
+        {
+          "issue": "2021-08-17T08:00:00+00:00",
+          "target": "2021-08-17T08:00:00+00:00",
+          "last_scan": "2021-08-17T07:56:00+00:00",
+          "gauges": {
+            "6110": {
+              "valid": true,
+              "h1": 1.0397943279213853,
+              "h3": 1.173652595637921,
+              "h6": 1.173652595637921,
+              "recent_hour_mm": 26.410775929203187,
+              "forecast_hour_mm": null
+            },
+            "6130": {
+              "valid": true,
+              "h1": 0.009126332077610837,
+              "h3": 0.48944129270753217,
+              "h6": 0.48944129270753217,
+              "recent_hour_mm": 0.23180883477131525,
+              "forecast_hour_mm": null
+            },
+            "6420": {
+              "valid": true,
+              "h1": 0.41179394993152096,
+              "h3": 0.41179394993152096,
+              "h6": 0.41179394993152096,
+              "recent_hour_mm": 10.459566328260632,
+              "forecast_hour_mm": null
+            },
+            "6440": {
+              "valid": true,
+              "h1": 0.0025080084921542175,
+              "h3": 0.10880722109057943,
+              "h6": 0.10880722109057943,
+              "recent_hour_mm": 0.06370341570071712,
+              "forecast_hour_mm": null
+            },
+            "6460": {
+              "valid": true,
+              "h1": 0.10112810100480464,
+              "h3": 0.7586084159654345,
+              "h6": 0.7586084159654345,
+              "recent_hour_mm": 2.5686537655220376,
+              "forecast_hour_mm": null
+            },
+            "6480": {
+              "valid": true,
+              "h1": 0.005609739013750366,
+              "h3": 0.029231786257844863,
+              "h6": 0.029231786257844863,
+              "recent_hour_mm": 0.14248737094925928,
+              "forecast_hour_mm": null
+            },
+            "6490": {
+              "valid": true,
+              "h1": 0.19478200143194993,
+              "h3": 0.2577741274162019,
+              "h6": 0.2577741274162019,
+              "recent_hour_mm": 4.947462836371528,
+              "forecast_hour_mm": null
+            },
+            "6500": {
+              "valid": true,
+              "h1": 0.1523982615995317,
+              "h3": 0.31775259230819314,
+              "h6": 0.31775259230819314,
+              "recent_hour_mm": 3.8709158446281053,
+              "forecast_hour_mm": null
+            },
+            "6520": {
+              "valid": true,
+              "h1": 0.35898543572902714,
+              "h3": 0.6463870105321767,
+              "h6": 0.6463870105321767,
+              "recent_hour_mm": 9.118230067517288,
+              "forecast_hour_mm": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "event": "1053904",
+      "component": "b847914 local_motion + extrapolate; radar only, no HRRR/gauge correction",
+      "issues": [
+        {
+          "issue": "2022-08-19T19:00:00+00:00",
+          "target": "2022-08-19T20:00:00+00:00",
+          "last_scan": "2022-08-19T18:56:00+00:00",
+          "gauges": {
+            "6110": {
+              "valid": true,
+              "h1": 0.005819898566042571,
+              "h3": 0.005819898566042571,
+              "h6": 0.005819898566042571,
+              "recent_hour_mm": 0.0,
+              "forecast_hour_mm": 0.1478254235774813
+            },
+            "6130": {
+              "valid": true,
+              "h1": 0.0,
+              "h3": 0.0,
+              "h6": 0.0,
+              "recent_hour_mm": 0.0,
+              "forecast_hour_mm": 0.0
+            },
+            "6420": {
+              "valid": true,
+              "h1": 0.00017859646905457567,
+              "h3": 0.10072893906533373,
+              "h6": 0.10072893906533373,
+              "recent_hour_mm": 2.5539787019454905,
+              "forecast_hour_mm": 0.004536350313986221
+            },
+            "6440": {
+              "valid": true,
+              "h1": 0.0033795289352522477,
+              "h3": 0.004711645509511627,
+              "h6": 0.004711645509511627,
+              "recent_hour_mm": 0.033835760986188235,
+              "forecast_hour_mm": 0.08584003495540708
+            },
+            "6460": {
+              "valid": true,
+              "h1": 0.1408266473645523,
+              "h3": 0.23405041787033284,
+              "h6": 0.23405041787033284,
+              "recent_hour_mm": 2.2678837708468254,
+              "forecast_hour_mm": 3.5769968430596286
+            },
+            "6480": {
+              "valid": true,
+              "h1": 0.02018818042630895,
+              "h3": 0.04392765417399289,
+              "h6": 0.04392765417399289,
+              "recent_hour_mm": 0.10298263319117229,
+              "forecast_hour_mm": 0.5127797828282473
+            },
+            "6490": {
+              "valid": true,
+              "h1": 0.4967399081970328,
+              "h3": 0.502093078387143,
+              "h6": 0.502093078387143,
+              "recent_hour_mm": 0.13597052282879904,
+              "forecast_hour_mm": 12.617193668204632
+            },
+            "6500": {
+              "valid": true,
+              "h1": 0.07909561225588561,
+              "h3": 0.1090168720984053,
+              "h6": 0.1090168720984053,
+              "recent_hour_mm": 0.7600000000000001,
+              "forecast_hour_mm": 2.0090285512994943
+            },
+            "6520": {
+              "valid": true,
+              "h1": 0.0,
+              "h3": 0.0,
+              "h6": 0.0,
+              "recent_hour_mm": 0.0,
+              "forecast_hour_mm": 0.0
+            }
+          }
+        },
+        {
+          "issue": "2022-08-19T20:00:00+00:00",
+          "target": "2022-08-19T20:00:00+00:00",
+          "last_scan": "2022-08-19T19:56:00+00:00",
+          "gauges": {
+            "6110": {
+              "valid": true,
+              "h1": 0.6147234265153205,
+              "h3": 0.6147234265153205,
+              "h6": 0.6147234265153205,
+              "recent_hour_mm": 15.61397503348914,
+              "forecast_hour_mm": null
+            },
+            "6130": {
+              "valid": true,
+              "h1": 0.18009280854948548,
+              "h3": 0.18009280854948548,
+              "h6": 0.18009280854948548,
+              "recent_hour_mm": 4.574357337156931,
+              "forecast_hour_mm": null
+            },
+            "6420": {
+              "valid": true,
+              "h1": 0.0,
+              "h3": 0.10629921259842522,
+              "h6": 0.10629921259842522,
+              "recent_hour_mm": 0.0,
+              "forecast_hour_mm": null
+            },
+            "6440": {
+              "valid": true,
+              "h1": 0.014028101594073132,
+              "h3": 0.014028101594073132,
+              "h6": 0.014028101594073132,
+              "recent_hour_mm": 0.35631378048945755,
+              "forecast_hour_mm": null
+            },
+            "6460": {
+              "valid": true,
+              "h1": 0.8935232273381842,
+              "h3": 0.9801374005665308,
+              "h6": 0.9801374005665308,
+              "recent_hour_mm": 22.69548997438988,
+              "forecast_hour_mm": null
+            },
+            "6480": {
+              "valid": true,
+              "h1": 0.01667196150477937,
+              "h3": 0.03635700087485811,
+              "h6": 0.03635700087485811,
+              "recent_hour_mm": 0.423467822221396,
+              "forecast_hour_mm": null
+            },
+            "6490": {
+              "valid": true,
+              "h1": 0.2873242214804455,
+              "h3": 0.29126122935446125,
+              "h6": 0.29126122935446125,
+              "recent_hour_mm": 7.298035225603316,
+              "forecast_hour_mm": null
+            },
+            "6500": {
+              "valid": true,
+              "h1": 0.21170259144610207,
+              "h3": 0.2550096780602753,
+              "h6": 0.2550096780602753,
+              "recent_hour_mm": 5.377245822730992,
+              "forecast_hour_mm": null
+            },
+            "6520": {
+              "valid": true,
+              "h1": 0.16795033475961185,
+              "h3": 0.18763537412969059,
+              "h6": 0.18763537412969059,
+              "recent_hour_mm": 4.265938502894141,
+              "forecast_hour_mm": null
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "elapsed_seconds": 53.0541729000106,
+  "scan_receipts": [
+    {
+      "scan": "2017-08-02T20:00:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2017/08/02/mrms/ncep/PrecipRate/PrecipRate_00.00_20170802-200000.grib2.gz",
+      "available_at": 1501704167.0
+    },
+    {
+      "scan": "2017-08-02T20:08:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2017/08/02/mrms/ncep/PrecipRate/PrecipRate_00.00_20170802-200800.grib2.gz",
+      "available_at": 1501704571.0
+    },
+    {
+      "scan": "2017-08-02T20:16:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2017/08/02/mrms/ncep/PrecipRate/PrecipRate_00.00_20170802-201600.grib2.gz",
+      "available_at": 1501705060.0
+    },
+    {
+      "scan": "2017-08-02T20:24:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2017/08/02/mrms/ncep/PrecipRate/PrecipRate_00.00_20170802-202400.grib2.gz",
+      "available_at": 1501705550.0
+    },
+    {
+      "scan": "2017-08-02T20:32:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2017/08/02/mrms/ncep/PrecipRate/PrecipRate_00.00_20170802-203200.grib2.gz",
+      "available_at": 1501706027.0
+    },
+    {
+      "scan": "2017-08-02T20:40:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2017/08/02/mrms/ncep/PrecipRate/PrecipRate_00.00_20170802-204000.grib2.gz",
+      "available_at": 1501706498.0
+    },
+    {
+      "scan": "2017-08-02T20:48:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2017/08/02/mrms/ncep/PrecipRate/PrecipRate_00.00_20170802-204800.grib2.gz",
+      "available_at": 1501706990.0
+    },
+    {
+      "scan": "2017-08-02T20:56:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2017/08/02/mrms/ncep/PrecipRate/PrecipRate_00.00_20170802-205600.grib2.gz",
+      "available_at": 1501707463.0
+    },
+    {
+      "scan": "2017-08-02T21:00:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2017/08/02/mrms/ncep/PrecipRate/PrecipRate_00.00_20170802-210000.grib2.gz",
+      "available_at": 1501707758.0
+    },
+    {
+      "scan": "2017-08-02T21:08:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2017/08/02/mrms/ncep/PrecipRate/PrecipRate_00.00_20170802-210800.grib2.gz",
+      "available_at": 1501708194.0
+    },
+    {
+      "scan": "2017-08-02T21:16:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2017/08/02/mrms/ncep/PrecipRate/PrecipRate_00.00_20170802-211600.grib2.gz",
+      "available_at": 1501708674.0
+    },
+    {
+      "scan": "2017-08-02T21:24:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2017/08/02/mrms/ncep/PrecipRate/PrecipRate_00.00_20170802-212400.grib2.gz",
+      "available_at": 1501709156.0
+    },
+    {
+      "scan": "2017-08-02T21:32:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2017/08/02/mrms/ncep/PrecipRate/PrecipRate_00.00_20170802-213200.grib2.gz",
+      "available_at": 1501709638.0
+    },
+    {
+      "scan": "2017-08-02T21:40:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2017/08/02/mrms/ncep/PrecipRate/PrecipRate_00.00_20170802-214000.grib2.gz",
+      "available_at": 1501710089.0
+    },
+    {
+      "scan": "2017-08-02T21:48:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2017/08/02/mrms/ncep/PrecipRate/PrecipRate_00.00_20170802-214800.grib2.gz",
+      "available_at": 1501710593.0
+    },
+    {
+      "scan": "2017-08-02T21:56:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2017/08/02/mrms/ncep/PrecipRate/PrecipRate_00.00_20170802-215600.grib2.gz",
+      "available_at": 1501711061.0
+    },
+    {
+      "scan": "2017-08-13T08:00:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2017/08/13/mrms/ncep/PrecipRate/PrecipRate_00.00_20170813-080000.grib2.gz",
+      "available_at": 1502611428.0
+    },
+    {
+      "scan": "2017-08-13T08:08:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2017/08/13/mrms/ncep/PrecipRate/PrecipRate_00.00_20170813-080800.grib2.gz",
+      "available_at": 1502611951.0
+    },
+    {
+      "scan": "2017-08-13T08:16:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2017/08/13/mrms/ncep/PrecipRate/PrecipRate_00.00_20170813-081600.grib2.gz",
+      "available_at": 1502612258.0
+    },
+    {
+      "scan": "2017-08-13T08:24:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2017/08/13/mrms/ncep/PrecipRate/PrecipRate_00.00_20170813-082400.grib2.gz",
+      "available_at": 1502612723.0
+    },
+    {
+      "scan": "2017-08-13T08:32:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2017/08/13/mrms/ncep/PrecipRate/PrecipRate_00.00_20170813-083200.grib2.gz",
+      "available_at": 1502613208.0
+    },
+    {
+      "scan": "2017-08-13T08:40:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2017/08/13/mrms/ncep/PrecipRate/PrecipRate_00.00_20170813-084000.grib2.gz",
+      "available_at": 1502613695.0
+    },
+    {
+      "scan": "2017-08-13T08:48:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2017/08/13/mrms/ncep/PrecipRate/PrecipRate_00.00_20170813-084800.grib2.gz",
+      "available_at": 1502614165.0
+    },
+    {
+      "scan": "2017-08-13T08:56:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2017/08/13/mrms/ncep/PrecipRate/PrecipRate_00.00_20170813-085600.grib2.gz",
+      "available_at": 1502614652.0
+    },
+    {
+      "scan": "2017-08-13T09:00:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2017/08/13/mrms/ncep/PrecipRate/PrecipRate_00.00_20170813-090000.grib2.gz",
+      "available_at": 1502614970.0
+    },
+    {
+      "scan": "2017-08-13T09:08:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2017/08/13/mrms/ncep/PrecipRate/PrecipRate_00.00_20170813-090800.grib2.gz",
+      "available_at": 1502615367.0
+    },
+    {
+      "scan": "2017-08-13T09:16:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2017/08/13/mrms/ncep/PrecipRate/PrecipRate_00.00_20170813-091600.grib2.gz",
+      "available_at": 1502615847.0
+    },
+    {
+      "scan": "2017-08-13T09:24:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2017/08/13/mrms/ncep/PrecipRate/PrecipRate_00.00_20170813-092400.grib2.gz",
+      "available_at": 1502616332.0
+    },
+    {
+      "scan": "2017-08-13T09:32:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2017/08/13/mrms/ncep/PrecipRate/PrecipRate_00.00_20170813-093200.grib2.gz",
+      "available_at": 1502616804.0
+    },
+    {
+      "scan": "2017-08-13T09:40:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2017/08/13/mrms/ncep/PrecipRate/PrecipRate_00.00_20170813-094000.grib2.gz",
+      "available_at": 1502617278.0
+    },
+    {
+      "scan": "2017-08-13T09:48:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2017/08/13/mrms/ncep/PrecipRate/PrecipRate_00.00_20170813-094800.grib2.gz",
+      "available_at": 1502617784.0
+    },
+    {
+      "scan": "2017-08-13T09:56:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2017/08/13/mrms/ncep/PrecipRate/PrecipRate_00.00_20170813-095600.grib2.gz",
+      "available_at": 1502618245.0
+    },
+    {
+      "scan": "2021-08-12T06:00:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2021/08/12/mrms/ncep/PrecipRate/PrecipRate_00.00_20210812-060000.grib2.gz",
+      "available_at": 1628748171.0
+    },
+    {
+      "scan": "2021-08-12T06:08:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2021/08/12/mrms/ncep/PrecipRate/PrecipRate_00.00_20210812-060800.grib2.gz",
+      "available_at": 1628748650.0
+    },
+    {
+      "scan": "2021-08-12T06:16:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2021/08/12/mrms/ncep/PrecipRate/PrecipRate_00.00_20210812-061600.grib2.gz",
+      "available_at": 1628749125.0
+    },
+    {
+      "scan": "2021-08-12T06:24:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2021/08/12/mrms/ncep/PrecipRate/PrecipRate_00.00_20210812-062400.grib2.gz",
+      "available_at": 1628749603.0
+    },
+    {
+      "scan": "2021-08-12T06:32:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2021/08/12/mrms/ncep/PrecipRate/PrecipRate_00.00_20210812-063200.grib2.gz",
+      "available_at": 1628750123.0
+    },
+    {
+      "scan": "2021-08-12T06:40:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2021/08/12/mrms/ncep/PrecipRate/PrecipRate_00.00_20210812-064000.grib2.gz",
+      "available_at": 1628750567.0
+    },
+    {
+      "scan": "2021-08-12T06:48:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2021/08/12/mrms/ncep/PrecipRate/PrecipRate_00.00_20210812-064800.grib2.gz",
+      "available_at": 1628751053.0
+    },
+    {
+      "scan": "2021-08-12T06:56:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2021/08/12/mrms/ncep/PrecipRate/PrecipRate_00.00_20210812-065600.grib2.gz",
+      "available_at": 1628751534.0
+    },
+    {
+      "scan": "2021-08-12T07:00:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2021/08/12/mrms/ncep/PrecipRate/PrecipRate_00.00_20210812-070000.grib2.gz",
+      "available_at": 1628751791.0
+    },
+    {
+      "scan": "2021-08-12T07:08:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2021/08/12/mrms/ncep/PrecipRate/PrecipRate_00.00_20210812-070800.grib2.gz",
+      "available_at": 1628752254.0
+    },
+    {
+      "scan": "2021-08-12T07:16:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2021/08/12/mrms/ncep/PrecipRate/PrecipRate_00.00_20210812-071600.grib2.gz",
+      "available_at": 1628752738.0
+    },
+    {
+      "scan": "2021-08-12T07:24:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2021/08/12/mrms/ncep/PrecipRate/PrecipRate_00.00_20210812-072400.grib2.gz",
+      "available_at": 1628753232.0
+    },
+    {
+      "scan": "2021-08-12T07:32:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2021/08/12/mrms/ncep/PrecipRate/PrecipRate_00.00_20210812-073200.grib2.gz",
+      "available_at": 1628753688.0
+    },
+    {
+      "scan": "2021-08-12T07:40:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2021/08/12/mrms/ncep/PrecipRate/PrecipRate_00.00_20210812-074000.grib2.gz",
+      "available_at": 1628754167.0
+    },
+    {
+      "scan": "2021-08-12T07:48:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2021/08/12/mrms/ncep/PrecipRate/PrecipRate_00.00_20210812-074800.grib2.gz",
+      "available_at": 1628754662.0
+    },
+    {
+      "scan": "2021-08-12T07:56:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2021/08/12/mrms/ncep/PrecipRate/PrecipRate_00.00_20210812-075600.grib2.gz",
+      "available_at": 1628755160.0
+    },
+    {
+      "scan": "2021-08-17T06:00:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2021/08/17/mrms/ncep/PrecipRate/PrecipRate_00.00_20210817-060000.grib2.gz",
+      "available_at": 1629180172.0
+    },
+    {
+      "scan": "2021-08-17T06:08:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2021/08/17/mrms/ncep/PrecipRate/PrecipRate_00.00_20210817-060800.grib2.gz",
+      "available_at": 1629180677.0
+    },
+    {
+      "scan": "2021-08-17T06:16:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2021/08/17/mrms/ncep/PrecipRate/PrecipRate_00.00_20210817-061600.grib2.gz",
+      "available_at": 1629181133.0
+    },
+    {
+      "scan": "2021-08-17T06:24:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2021/08/17/mrms/ncep/PrecipRate/PrecipRate_00.00_20210817-062400.grib2.gz",
+      "available_at": 1629181616.0
+    },
+    {
+      "scan": "2021-08-17T06:32:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2021/08/17/mrms/ncep/PrecipRate/PrecipRate_00.00_20210817-063200.grib2.gz",
+      "available_at": 1629182106.0
+    },
+    {
+      "scan": "2021-08-17T06:40:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2021/08/17/mrms/ncep/PrecipRate/PrecipRate_00.00_20210817-064000.grib2.gz",
+      "available_at": 1629182570.0
+    },
+    {
+      "scan": "2021-08-17T06:48:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2021/08/17/mrms/ncep/PrecipRate/PrecipRate_00.00_20210817-064800.grib2.gz",
+      "available_at": 1629183056.0
+    },
+    {
+      "scan": "2021-08-17T06:56:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2021/08/17/mrms/ncep/PrecipRate/PrecipRate_00.00_20210817-065600.grib2.gz",
+      "available_at": 1629183532.0
+    },
+    {
+      "scan": "2021-08-17T07:00:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2021/08/17/mrms/ncep/PrecipRate/PrecipRate_00.00_20210817-070000.grib2.gz",
+      "available_at": 1629183789.0
+    },
+    {
+      "scan": "2021-08-17T07:08:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2021/08/17/mrms/ncep/PrecipRate/PrecipRate_00.00_20210817-070800.grib2.gz",
+      "available_at": 1629184271.0
+    },
+    {
+      "scan": "2021-08-17T07:16:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2021/08/17/mrms/ncep/PrecipRate/PrecipRate_00.00_20210817-071600.grib2.gz",
+      "available_at": 1629184749.0
+    },
+    {
+      "scan": "2021-08-17T07:24:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2021/08/17/mrms/ncep/PrecipRate/PrecipRate_00.00_20210817-072400.grib2.gz",
+      "available_at": 1629185211.0
+    },
+    {
+      "scan": "2021-08-17T07:32:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2021/08/17/mrms/ncep/PrecipRate/PrecipRate_00.00_20210817-073200.grib2.gz",
+      "available_at": 1629185691.0
+    },
+    {
+      "scan": "2021-08-17T07:40:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2021/08/17/mrms/ncep/PrecipRate/PrecipRate_00.00_20210817-074000.grib2.gz",
+      "available_at": 1629186172.0
+    },
+    {
+      "scan": "2021-08-17T07:48:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2021/08/17/mrms/ncep/PrecipRate/PrecipRate_00.00_20210817-074800.grib2.gz",
+      "available_at": 1629186644.0
+    },
+    {
+      "scan": "2021-08-17T07:56:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2021/08/17/mrms/ncep/PrecipRate/PrecipRate_00.00_20210817-075600.grib2.gz",
+      "available_at": 1629187144.0
+    },
+    {
+      "scan": "2022-08-19T18:00:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2022/08/19/mrms/ncep/PrecipRate/PrecipRate_00.00_20220819-180000.grib2.gz",
+      "available_at": 1660932170.0
+    },
+    {
+      "scan": "2022-08-19T18:08:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2022/08/19/mrms/ncep/PrecipRate/PrecipRate_00.00_20220819-180800.grib2.gz",
+      "available_at": 1660932669.0
+    },
+    {
+      "scan": "2022-08-19T18:16:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2022/08/19/mrms/ncep/PrecipRate/PrecipRate_00.00_20220819-181600.grib2.gz",
+      "available_at": 1660933128.0
+    },
+    {
+      "scan": "2022-08-19T18:24:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2022/08/19/mrms/ncep/PrecipRate/PrecipRate_00.00_20220819-182400.grib2.gz",
+      "available_at": 1660933608.0
+    },
+    {
+      "scan": "2022-08-19T18:32:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2022/08/19/mrms/ncep/PrecipRate/PrecipRate_00.00_20220819-183200.grib2.gz",
+      "available_at": 1660934088.0
+    },
+    {
+      "scan": "2022-08-19T18:40:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2022/08/19/mrms/ncep/PrecipRate/PrecipRate_00.00_20220819-184000.grib2.gz",
+      "available_at": 1660934569.0
+    },
+    {
+      "scan": "2022-08-19T18:48:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2022/08/19/mrms/ncep/PrecipRate/PrecipRate_00.00_20220819-184800.grib2.gz",
+      "available_at": 1660935049.0
+    },
+    {
+      "scan": "2022-08-19T18:56:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2022/08/19/mrms/ncep/PrecipRate/PrecipRate_00.00_20220819-185600.grib2.gz",
+      "available_at": 1660935529.0
+    },
+    {
+      "scan": "2022-08-19T19:00:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2022/08/19/mrms/ncep/PrecipRate/PrecipRate_00.00_20220819-190000.grib2.gz",
+      "available_at": 1660935770.0
+    },
+    {
+      "scan": "2022-08-19T19:08:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2022/08/19/mrms/ncep/PrecipRate/PrecipRate_00.00_20220819-190800.grib2.gz",
+      "available_at": 1660936252.0
+    },
+    {
+      "scan": "2022-08-19T19:16:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2022/08/19/mrms/ncep/PrecipRate/PrecipRate_00.00_20220819-191600.grib2.gz",
+      "available_at": 1660936727.0
+    },
+    {
+      "scan": "2022-08-19T19:24:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2022/08/19/mrms/ncep/PrecipRate/PrecipRate_00.00_20220819-192400.grib2.gz",
+      "available_at": 1660937211.0
+    },
+    {
+      "scan": "2022-08-19T19:32:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2022/08/19/mrms/ncep/PrecipRate/PrecipRate_00.00_20220819-193200.grib2.gz",
+      "available_at": 1660937692.0
+    },
+    {
+      "scan": "2022-08-19T19:40:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2022/08/19/mrms/ncep/PrecipRate/PrecipRate_00.00_20220819-194000.grib2.gz",
+      "available_at": 1660938172.0
+    },
+    {
+      "scan": "2022-08-19T19:48:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2022/08/19/mrms/ncep/PrecipRate/PrecipRate_00.00_20220819-194800.grib2.gz",
+      "available_at": 1660938652.0
+    },
+    {
+      "scan": "2022-08-19T19:56:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2022/08/19/mrms/ncep/PrecipRate/PrecipRate_00.00_20220819-195600.grib2.gz",
+      "available_at": 1660939133.0
+    }
+  ],
+  "qpe_receipts": [
+    {
+      "end": "2017-08-02T16:00:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2017/08/02/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20170802-160000.grib2.gz",
+      "available_at": 1501689735.0
+    },
+    {
+      "end": "2017-08-02T17:00:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2017/08/02/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20170802-170000.grib2.gz",
+      "available_at": 1501701252.0
+    },
+    {
+      "end": "2017-08-02T18:00:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2017/08/02/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20170802-180000.grib2.gz",
+      "available_at": 1501696957.0
+    },
+    {
+      "end": "2017-08-02T19:00:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2017/08/02/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20170802-190000.grib2.gz",
+      "available_at": 1501700560.0
+    },
+    {
+      "end": "2017-08-02T20:00:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2017/08/02/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20170802-200000.grib2.gz",
+      "available_at": 1501704163.0
+    },
+    {
+      "end": "2017-08-02T21:00:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2017/08/02/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20170802-210000.grib2.gz",
+      "available_at": 1501707754.0
+    },
+    {
+      "end": "2017-08-13T04:00:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2017/08/13/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20170813-040000.grib2.gz",
+      "available_at": 1502596987.0
+    },
+    {
+      "end": "2017-08-13T05:00:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2017/08/13/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20170813-050000.grib2.gz",
+      "available_at": 1502600570.0
+    },
+    {
+      "end": "2017-08-13T06:00:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2017/08/13/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20170813-060000.grib2.gz",
+      "available_at": 1502604173.0
+    },
+    {
+      "end": "2017-08-13T07:00:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2017/08/13/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20170813-070000.grib2.gz",
+      "available_at": 1502607773.0
+    },
+    {
+      "end": "2017-08-13T08:00:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2017/08/13/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20170813-080000.grib2.gz",
+      "available_at": 1502611462.0
+    },
+    {
+      "end": "2017-08-13T09:00:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2017/08/13/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20170813-090000.grib2.gz",
+      "available_at": 1502614965.0
+    },
+    {
+      "end": "2021-08-12T02:00:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2021/08/12/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20210812-020000.grib2.gz",
+      "available_at": 1628733785.0
+    },
+    {
+      "end": "2021-08-12T03:00:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2021/08/12/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20210812-030000.grib2.gz",
+      "available_at": 1628737372.0
+    },
+    {
+      "end": "2021-08-12T04:00:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2021/08/12/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20210812-040000.grib2.gz",
+      "available_at": 1628740977.0
+    },
+    {
+      "end": "2021-08-12T05:00:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2021/08/12/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20210812-050000.grib2.gz",
+      "available_at": 1628744580.0
+    },
+    {
+      "end": "2021-08-12T06:00:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2021/08/12/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20210812-060000.grib2.gz",
+      "available_at": 1628748171.0
+    },
+    {
+      "end": "2021-08-12T07:00:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2021/08/12/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20210812-070000.grib2.gz",
+      "available_at": 1628751791.0
+    },
+    {
+      "end": "2021-08-17T02:00:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2021/08/17/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20210817-020000.grib2.gz",
+      "available_at": 1629165839.0
+    },
+    {
+      "end": "2021-08-17T03:00:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2021/08/17/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20210817-030000.grib2.gz",
+      "available_at": 1629169385.0
+    },
+    {
+      "end": "2021-08-17T04:00:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2021/08/17/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20210817-040000.grib2.gz",
+      "available_at": 1629172974.0
+    },
+    {
+      "end": "2021-08-17T05:00:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2021/08/17/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20210817-050000.grib2.gz",
+      "available_at": 1629176569.0
+    },
+    {
+      "end": "2021-08-17T06:00:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2021/08/17/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20210817-060000.grib2.gz",
+      "available_at": 1629180172.0
+    },
+    {
+      "end": "2021-08-17T07:00:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2021/08/17/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20210817-070000.grib2.gz",
+      "available_at": 1629183789.0
+    },
+    {
+      "end": "2022-08-19T14:00:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2022/08/19/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220819-140000.grib2.gz",
+      "available_at": 1660917775.0
+    },
+    {
+      "end": "2022-08-19T15:00:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2022/08/19/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220819-150000.grib2.gz",
+      "available_at": 1660921367.0
+    },
+    {
+      "end": "2022-08-19T16:00:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2022/08/19/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220819-160000.grib2.gz",
+      "available_at": 1660924972.0
+    },
+    {
+      "end": "2022-08-19T17:00:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2022/08/19/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220819-170000.grib2.gz",
+      "available_at": 1660928585.0
+    },
+    {
+      "end": "2022-08-19T18:00:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2022/08/19/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220819-180000.grib2.gz",
+      "available_at": 1660932178.0
+    },
+    {
+      "end": "2022-08-19T19:00:00+00:00",
+      "url": "https://mtarchive.geol.iastate.edu/2022/08/19/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220819-190000.grib2.gz",
+      "available_at": 1660935770.0
+    }
+  ]
+}
