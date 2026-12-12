@@ -24,7 +24,7 @@ test('official closure suppresses model percent; simulated danger alone does not
  r.points[0].checks[0].src='sfincs';
  assert.equal(routeClosureEstimate(r,data,now).status,'estimated');
  assert.equal(routeClosureEstimate(r,data,now).today,null);
- assert.match(closureEstimateHtml(r,data,now),/today: unavailable/);
+ assert.doesNotMatch(closureEstimateHtml(r,data,now),/today/i);
 });
 test('missing input is unavailable, never a zero-percent claim',()=>{
  const html=closureEstimateHtml({id:'trico',points:[]},{},now);

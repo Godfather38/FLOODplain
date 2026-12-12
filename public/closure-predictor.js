@@ -45,14 +45,14 @@ export function closureEstimateHtml(route, data, now = Date.now()) {
   const estimate = routeClosureEstimate(route,data,now);
   const value = estimate.hour == null ? 'unavailable' : (estimate.hour*100).toFixed(0)+'%';
   const line = estimate.status === 'closed'
-    ? 'Official closure reported. Closure model: 1 hour unavailable, today unavailable.'
-    : 'Chances of closure (model): 1 hour: '+value+', today: unavailable';
+    ? 'Official closure reported. Closure model: 1 hour unavailable.'
+    : 'Chances of closure (model): 1 hour: '+value;
   return '<div class="closure-estimate" data-closure-estimate="'+estimate.status+'">'
     + '<p class="closure-estimate-line">'+line+'</p>'
     + '<details class="closure-estimate-info"><summary>About this estimate</summary><p>'
     + 'Experimental estimate of reported road status one hour ahead, using this route’s river gauges. '
     + 'It is not a calibrated chance of any closure along the whole route. Official closure reports remain separate. '
-    + 'Today is unavailable because the model was trained only for one hour.'
+
     + (estimate.status === 'unavailable' ? ' Fresh flow and an earlier reading are needed; missing data is not 0%.' : '')
     + '</p></details></div>';
 }
