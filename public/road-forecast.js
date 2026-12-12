@@ -44,7 +44,7 @@ export function roadForecast(table, manifest, water, now) {
         if (over > best.maxOver) best = { maxOver: over, time: times[k], lat, lon, deck: !!deck, roadM, waterM: z, groundM: bedM };
       }
     }
-    routes[id] = { ...best, rainfallForcing: manifest.rainfallForcing, level: levelFor(best.maxOver), cells: validCells.size, mappedCells: table.routes[id].length };
+    routes[id] = { ...best, ...(manifest.rainfallForcing != null ? { rainfallForcing: manifest.rainfallForcing } : {}), level: levelFor(best.maxOver), cells: validCells.size, mappedCells: table.routes[id].length };
   }
   return { status: 'ok', issuedAt: manifest.issuedAt, runId: manifest.runId, times, routes };
 }
@@ -135,7 +135,7 @@ export function highResolutionRoadForecast(summary, expectedCase, now) {
     }
     if (!best) { routeStatus[id] = 'No usable high-resolution road values.'; continue; }
     routes[id] = { ...best, level: levelFor(best.maxOver), cells: r.mappedStations,
-      rainfallForcing: summary.rainfallForcing, source: 'high_resolution', case: expectedCase, runId: summary.runId, issuedAt: summary.issuedAt,
+      ...(summary.rainfallForcing != null ? { rainfallForcing: summary.rainfallForcing } : {}), source: 'high_resolution', case: expectedCase, runId: summary.runId, issuedAt: summary.issuedAt,
       validTo: summary.validTo, coverage: complete ? 'complete' : 'partial', totalStations: count,
       minimumValidStations: minimumValid, stationMethod: 'native model cells and lidar road heights',
       limitations: summary.limits || '', };

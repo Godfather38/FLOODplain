@@ -414,7 +414,7 @@ function roadForecast(table, manifest, water, now) {
         if (over > best.maxOver) best = { maxOver: over, time: times[k], lat, lon, deck: !!deck, roadM, waterM: z, groundM: bedM };
       }
     }
-    routes[id] = { ...best, level: levelFor(best.maxOver), cells: validCells.size, mappedCells: table.routes[id].length };
+    routes[id] = { ...best, ...manifest.rainfallForcing != null ? { rainfallForcing: manifest.rainfallForcing } : {}, level: levelFor(best.maxOver), cells: validCells.size, mappedCells: table.routes[id].length };
   }
   return { status: "ok", issuedAt: manifest.issuedAt, runId: manifest.runId, times, routes };
 }
@@ -516,6 +516,7 @@ function highResolutionRoadForecast(summary, expectedCase, now) {
       ...best,
       level: levelFor(best.maxOver),
       cells: r.mappedStations,
+      ...summary.rainfallForcing != null ? { rainfallForcing: summary.rainfallForcing } : {},
       source: "high_resolution",
       case: expectedCase,
       runId: summary.runId,
