@@ -1,3 +1,4 @@
+import {mountObservedRadar} from './observed-radar.js?v=dev';
 // The Map tab as a maps app: the map fills the screen. Search sits at the top left and the layers
 // button at the top right. Zoom, locate and fit are at the bottom right, and the model run's time
 // runs along the bottom. Routes, crossings and live conditions are in a side panel (a bottom sheet
@@ -6,7 +7,8 @@ import {RUNS,loadRun2d,createSimLayer,onDownloads,loadHand,flowsForRun,HAND_COLO
 import {deckHtml,scoreboardHtml,routeBoardHtml,drawTimeline,timelineKeyHtml,methodsHtml} from './sim-panels.js?v=dev';
 import {predictFromGrid,predictFromAllRoute,routeStations,loadRoadLines,gridCellOf,routeAtFrame} from './simulation/route-prediction.js?v=dev';
 import {nearestRoadSample,roadComparison,forecastComparison,comparisonLines} from './simulation/road-comparison.js?v=dev';
-import {roadForecastText} from './road-forecast.js?v=dev';
+import {riskScore} from './logic.js?v=dev';
+import {roadForecastText,levelFor,roadForecastPoint} from './road-forecast.js?v=dev';
 import {storyEvents,storyNow,storyHtml} from './sim-story.js?v=dev';
 import {toUtm} from './preview/geo3d/src/utm.js?v=dev';
 import {ROUTE_INFO} from './config.js?v=dev';
@@ -73,6 +75,8 @@ export function mountMapApp({L,map,baseMaps,routeLayer,liveLayer,fitRoutes,targe
   <fieldset class="mapp-overlap" data-m-overlap hidden><legend>Where model areas overlap, draw</legend><div class="mapp-radios" role="radiogroup" aria-label="Where model areas overlap, draw"></div><p class="mapp-hint">The all-route run is three separate models. <span data-m-overlap-diff></span> One is drawn at each place: by default the area built for the nearest route. Tap the map for both. Nothing is averaged.</p></fieldset>
   <h3>Map details</h3>
   <div class="mapp-switches">${DETAILS.map(([k,t])=>`<label><span>${t}</span><input type="checkbox" role="switch" data-m-detail="${k}" checked></label>`).join('')}</div>
+  <div class="mapp-switches"><label><span>Observed radar (latest)</span><input type="checkbox" role="switch" data-m-observed-radar></label></div>
+  <p class="mapp-hint" data-m-radar-status aria-live="polite">Radar rain, not flood depth. Off.</p>
   <h3>Graphics</h3>
   <div class="mapp-radios" role="radiogroup" aria-label="Graphics">${GRAPHICS.map(([v,t])=>`<label><input type="radio" name="mapp-gfx" value="${v}"> ${t}</label>`).join('')}</div>
   <p class="mapp-hint" data-m-gfx-hint aria-live="polite"></p>
@@ -150,6 +154,7 @@ export function mountMapApp({L,map,baseMaps,routeLayer,liveLayer,fitRoutes,targe
  }
  fillSearch();
 
+ const observedRadar=mountObservedRadar(L,map,$('[data-m-observed-radar]'),$('[data-m-radar-status]'));
  // --- layers sheet ---
  const layersBtn=$('[data-m-layers]'),layersPanel=$('[data-m-layer-panel]');
  const setLayersOpen=open=>{layersPanel.hidden=!open;layersBtn.setAttribute('aria-expanded',String(open));};
@@ -275,7 +280,7 @@ export function mountMapApp({L,map,baseMaps,routeLayer,liveLayer,fitRoutes,targe
   const run=sim.run,el=$('[data-m-stat]'),hud=$('[data-m-hud]');
   const storyLine=$('[data-m-story]');
   if(!run||(st.base==='terrain'&&!in3d())){el.textContent='';hud.innerHTML='';storyLine.textContent='';statKey='';return;}
-  const h=Math.round(sim.clock),key=run.def.id+h+!!crossings+st.model;if(key===statKey)return;statKey=key;$('[data-m-model-hint]').textContent=modelStatus();
+  const h=Math.round(sim.clock),key=run.def.id+h+!!crossings+st.model;if(key===statKey)return;statKey=key;requestAnimationFrame(()=>window.dispatchEvent(new Event('map-score-frame')));$('[data-m-model-hint]').textContent=modelStatus();
   const s=run.series[h],inside=crossings?.filter(c=>c.inside)??[],over=inside.filter(c=>c.over[h]>COVER_M).length;
   el.textContent=s.wetKm2?'':'No simulated water this hour';
   storyLine.textContent=run.def.live?'':storyNow(story,crossings&&[...storyRoutes,...crossings],h,COVER_M);
@@ -302,7 +307,7 @@ export function mountMapApp({L,map,baseMaps,routeLayer,liveLayer,fitRoutes,targe
   let best=0,most=-1;run.depth.forEach((d,k)=>{let n=0;for(let i=0;i<d.length;i++)if(d[i]>=.0091)n++;if(n>most){most=n;best=k;}});return best;
  }
  async function chooseRun(id,{keepClock=false}={}){
-  const def=RUNS.find(r=>r.id===id)??RUNS[1];st.run=def.id;runSel.value=def.id;loadError=null;renderMenu();
+  const def=RUNS.find(r=>r.id===id)??RUNS[1];st.run=def.id;runSel.value=def.id;loadError=null;renderMenu();requestAnimationFrame(()=>window.dispatchEvent(new Event('map-score-frame')));
   if(in3d()){expectRun=def.id;expectAt=performance.now();world.send('set','run',def.id);}
   const ticket=loadingRun=Symbol();loadingDef=def;paintCard();if(!in3d())timeOut.textContent='Loading '+(def.card?.short??def.label);
   try{
@@ -550,6 +555,8 @@ export function mountMapApp({L,map,baseMaps,routeLayer,liveLayer,fitRoutes,targe
  paintDiag();
 
  function sync(){
+  const radarContext=location.hash==='#/map'&&!in3d()&&st.base!=='terrain'&&RUNS.find(r=>r.id===st.run)?.live;
+  observedRadar.context(!!radarContext,'Latest radar is available on the live 2D map; hidden for saved runs, terrain detail and 3D.');
   const terrainOn=st.base==='terrain'&&!in3d();
   $$('[data-m-view]').forEach(b=>{b.setAttribute('aria-checked',String(b.dataset.mView===st.view||(b.dataset.mView==='3d'&&pending3d)));b.dataset.loading=b.dataset.mView==='3d'&&pending3d?Math.round(world.state?.progress??0)+'%':'';});
   $$('[data-m-base]').forEach(b=>{b.setAttribute('aria-checked',String(b.dataset.mBase===st.base));b.disabled=in3d()&&(b.dataset.mBase==='terrain'||b.dataset.mBase==='osm');});
@@ -640,6 +647,13 @@ export function mountMapApp({L,map,baseMaps,routeLayer,liveLayer,fitRoutes,targe
  return{
   // Bring a crossing's card into view: beside the map, or up from the bottom on a phone.
   reveal(){setTab('routes');if(phone())setSheet(true);else setCollapsed(false);},
+  scoreAtFrame(id){
+   const c=crossings?.find(c=>c.fp.id===id),h=Math.round(sim.clock);
+   if(!sim.run||sim.run.def.id!==st.run||crossingsRun!==sim.run||st.base==='terrain'||!['2d','aggregate'].includes(st.model)||!c?.inside||!Number.isFinite(c.road?.m))return null;
+   const over=c.over?.[h];if(over!==-Infinity&&!Number.isFinite(over))return null;
+   const depth=Math.max(0,over);
+   return riskScore(roadForecastPoint(id,{maxOver:depth,level:levelFor(depth),time:sim.run.times[h]}));
+  },
   panelBody:body,padding,
   refreshSearch:fillSearch,
  };

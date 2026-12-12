@@ -35,7 +35,7 @@ export function depthAhead(sf, now) {
 }
 
 export function projectedScore(route, now, radar = snapshot) {
-  if (routeClosures(route).length) return {score: 5, source: 'Closure assumed to continue'};
+  if (routeClosures(route).length) return {score: null, source: 'Official closure in effect; no reopening forecast'};
   const depth = depthAhead(route.sfincs, now);
   let coverage = 0;
   // Retain live warnings. Remove the whole-run peak before scoring the target hour.
