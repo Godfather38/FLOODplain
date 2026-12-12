@@ -108,3 +108,28 @@ nav.primary-destinations a[aria-current=page] svg { background: color-mix(in srg
 .story-text b { display: block; }
 .story-state { grid-column: 2; font-size: .875rem; font-weight: 700; color: var(--muted); }
 .story-row.over .story-state { color: var(--s5); }
+
+/* Keep the two time labels aligned even when the route name wraps. */
+.route-pair {
+  display: inline-grid;
+  grid-template-columns: auto auto;
+  gap: 10px;
+  align-items: start;
+  font-size: .81rem;
+  line-height: 1.25;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  padding: 4px 0;
+}
+.route-pair > span, .route-pair [data-hour-score] {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 7px;
+}
+.route-pair small { font-size: .75rem; font-weight: 500; max-width: 6.4em; }
+.route-pair .badge { width: 40px; height: 40px; font-size: 1.1rem; }
+@media (max-width: 420px) {
+  .row:has(> .route-pair) { display: grid; grid-template-columns: 1fr auto; }
+  .row > .route-pair { grid-column: 1 / -1; justify-self: start; }
+}

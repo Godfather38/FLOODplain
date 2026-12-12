@@ -20,7 +20,7 @@ if __name__ == '__main__':
                     result = run(target-timedelta(minutes=delay), archive)
                     bins = result['points'].get(point)
                     print(json.dumps(dict(event=event, days=delta, delay=delay, point=point,
-                                          scan=result['scan'], inches=sum(bins) if bins else None)), flush=True)
+                                          scan=result['scan'], inches=sum(bins[delay//5:delay//5+12]) if bins else None)), flush=True)
                 except Exception as error:
                     print(event, delta, delay, error, file=sys.stderr)
                     raise

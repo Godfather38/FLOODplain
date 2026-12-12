@@ -1,4 +1,4 @@
-import { paintRadar, refreshRadar } from './radar.js?v=dev';
+import { projectedScore, refreshRadar } from './radar.js?v=dev';
 import { routeModelText } from './road-forecast.js?v=dev';
 import {mountDiagnostics} from './diagnostics.js?v=dev';
 import { RISK_COLORS, UNKNOWN_COLOR, installRiskColors } from './semantic-colors.js?v=dev';
@@ -303,9 +303,13 @@ const closureBanner = (routes) => {
 
 // ---------------- screens ----------------
 // One route in a list: number, name, drive time, the top thing against it, and the model line.
+const routeBadges = r => `<span class="route-pair">
+  <span title="Current rating includes the full forecast peak">Current${badge(r.score)}<small>${r.score ? WORD[Math.floor(r.score)] : 'No data'}</small></span>
+  <span>In 1 hour<span data-hour-score="${esc(r.id)}"></span></span>
+</span>`;
 const routeRow = (r) => { r = typeof r === 'string' ? view.byId[r] : r; return `
         <a class="row" href="#/r/${r.id}">
-          ${badge(r.score)}
+          ${routeBadges(r)}
           <span class="text"><div class="t">${esc(ROUTE_INFO[r.id].name)}</div><div class="st">${minutes(r)} · ${esc(topIssue(r))}</div><div class="st model-prediction">${esc(routeModelText(r))}</div>${routeBridgeEvidence(r)}</span>
           <span class="chev" aria-hidden="true">›</span>
         </a>`; };
@@ -325,7 +329,7 @@ function homeScreen() {
     ${closureBanner(rec.order)}
     <article class="hero" data-score="${best.score ?? ''}">
       <p class="overline">${overline}</p>
-      <div class="hero-top"><h2>${esc(info.name)}</h2>${badgeWithWord(best.score)}</div>
+      <div class="hero-top"><h2>${esc(info.name)}</h2>${routeBadges(best)}</div>
       <p class="meta">${minutes(best)} · ${esc(viaText(best.id))}</p>
       ${allClosed ? '' : `<div class="angel"><span class="face" aria-hidden="true">😇</span><p>${esc(angelText(best))}</p></div>`}
       ${against.length ? `<ul class="against">${against.map((a) => `<li><span class="dot ${a.level}"></span><span>${esc(a.short)}: ${esc(a.why)}</span></li>`).join('')}</ul>` : ''}
@@ -382,7 +386,7 @@ function routeScreen(rid) {
   return `
     ${closureBanner([r])}
     <article class="hero" data-score="${r.score ?? ''}">
-      <div class="hero-top"><div style="flex:1"><p class="meta" style="margin:0">${minutes(r)} · ${esc(viaText(rid))}</p></div>${badgeWithWord(r.score)}</div>
+      <div class="hero-top"><div style="flex:1"><p class="meta" style="margin:0">${minutes(r)} · ${esc(viaText(rid))}</p></div>${routeBadges(r)}</div>
       ${closed ? '' : `<div class="angel"><span class="face" aria-hidden="true">😇</span><p>${esc(angelText(r))}</p></div>`}
       <p class="meta model-prediction">${esc(routeModelText(r))}</p>
     </article>
@@ -913,12 +917,16 @@ function sourcesScreen() {
 
 // ---------------- render ----------------
 function updateRadar() {
-  if (!document.getElementById('radar-outlook')) return;
-  const w = where();
-  const routes = new Set(routeFeatures.map(f => f.properties.id));
-  const points = FAILURE_POINTS.filter(p => w.screen === 'stretch' ? p.id === w.fp :
-    w.screen === 'route' ? p.routes.includes(w.route) : p.routes.some(id => routes.has(id)));
-  paintRadar(points, cfg.RAIN.local);
+  if (!view) return;
+  const now = Date.now();
+  for (const el of document.querySelectorAll('[data-hour-score]')) {
+    const route = view.byId[el.dataset.hourScore];
+    if (!route) continue;
+    const {score, source} = projectedScore(route, now);
+    const html = badge(score) + '<small>' + esc(source) + '</small>';
+    if (el.innerHTML !== html) el.innerHTML = html;
+    el.setAttribute('aria-label', 'In 1 hour, ' + (score ?? 'unavailable') + ', ' + source);
+  }
 }
 
 function render() {
@@ -958,13 +966,9 @@ function render() {
     // Home: the rating comes first and the check time sits right under it.
     const hero = w.screen === 'home' && $('#screen .hero');
     if (hero) hero.after(status); else $('#screen').prepend(status);
-    const radar = document.createElement('aside');
-    radar.className = 'check-status';
-    radar.innerHTML = '<strong>Radar rain forecast · Experimental</strong><p id="radar-outlook"></p>';
-    status.after(radar);
-    updateRadar();
     updateCheckAge();
   }
+  updateRadar();
   wire(w);
   if (['route', 'stretch'].includes(w.screen)) {
     const tracking = document.createElement('section');
@@ -1090,6 +1094,11 @@ function renderMapRoutes() {
     return;
   }
   root.innerHTML = routeRowsHtml({ areas: AREAS, area, routes: view.rated, info: ROUTE_INFO, features: routeFeatures, crossings: FAILURE_POINTS, selected: mapRoute, issue: topIssue });
+  for (const row of root.querySelectorAll('[data-map-route]')) {
+    const r = view.byId[row.dataset.mapRoute];
+    if (r) row.querySelector('.text')?.insertAdjacentHTML('beforeend', routeBadges(r));
+  }
+  updateRadar();
   root.querySelectorAll('[data-map-area]').forEach((b) => b.addEventListener('click', () => {
     if (b.dataset.mapArea === area) return;
     mapRoute = null; useArea(b.dataset.mapArea); view = compute(data); mapCameraSet = false; render();

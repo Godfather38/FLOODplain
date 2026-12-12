@@ -14,7 +14,7 @@ class RadarTest(unittest.TestCase):
         frames = [np.roll(self.storm, dx, axis=1) for dx in (-4, -2, 0)]
         np.testing.assert_equal(shift(*frames[:2]), [0, 2])
         bins = forecast(frames, self.point, self.now)['points']['test']
-        self.assertEqual(len(bins), 12)
+        self.assertEqual(len(bins), 15)
         self.assertEqual(bins[0], 0)
         self.assertGreater(bins[6], 0.08)
 
@@ -22,7 +22,7 @@ class RadarTest(unittest.TestCase):
         self.storm.fill(0)
         self.storm[162:184, 162:184] = 25.4
         bins = forecast([self.storm]*3, self.point, self.now)['points']['test']
-        self.assertAlmostEqual(sum(bins), 1, places=5)
+        self.assertAlmostEqual(sum(bins[:12]), 1, places=5)
 
     def test_missing_or_inconsistent_motion(self):
         self.assertEqual(forecast([self.storm*0]*3, self.point, self.now)['status'], 'no-track')

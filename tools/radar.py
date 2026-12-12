@@ -80,7 +80,7 @@ def forecast(frames, points, t):
     a, b, c = frames
     one, two = shift(a, b), shift(b, c)
     valid = one is not None and two is not None and np.linalg.norm(one-two) <= 3
-    result = {'version': 1, 'scan': t.isoformat(), 'points': {}}
+    result = {'version': 2, 'scan': t.isoformat(), 'points': {}}
     if not valid:
         result['status'] = 'no-track'
         return result
@@ -90,7 +90,7 @@ def forecast(frames, points, t):
         pos = np.array([(33.995-p['lat'])*100, (p['lon']+112.995)*100])
         bins = []
         # Sample each five-minute interval at its midpoint. Average a 3x3 km neighborhood.
-        for minute in range(0, 60, 5):
+        for minute in range(0, 75, 5):
             y, x = np.rint(pos-velocity*(minute+2.5)).astype(int)
             if not (1 <= y < c.shape[0]-1 and 1 <= x < c.shape[1]-1):
                 break
@@ -98,7 +98,7 @@ def forecast(frames, points, t):
             if not np.isfinite(rate):
                 break
             bins.append(round(float(rate)/12/25.4, 6))
-        if len(bins) == 12:
+        if len(bins) == 15:
             result['points'][p['id']] = bins
     return result
 
