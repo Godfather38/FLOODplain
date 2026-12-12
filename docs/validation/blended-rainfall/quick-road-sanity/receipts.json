@@ -1,0 +1,177 @@
+[
+  {
+    "hour": "2017080216",
+    "source": "https://mtarchive.geol.iastate.edu/2017/08/02/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20170802-160000.grib2",
+    "fixture": "missing fixture downloaded"
+  },
+  {
+    "hour": "2017080217",
+    "source": "https://mtarchive.geol.iastate.edu/2017/08/02/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20170802-170000.grib2",
+    "fixture": "missing fixture downloaded"
+  },
+  {
+    "hour": "2017080218",
+    "source": "https://mtarchive.geol.iastate.edu/2017/08/02/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20170802-180000.grib2",
+    "fixture": "missing fixture downloaded"
+  },
+  {
+    "hour": "2017080219",
+    "source": "https://mtarchive.geol.iastate.edu/2017/08/02/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20170802-190000.grib2",
+    "fixture": "missing fixture downloaded"
+  },
+  {
+    "hour": "2017080220",
+    "source": "https://mtarchive.geol.iastate.edu/2017/08/02/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20170802-200000.grib2",
+    "fixture": "missing fixture downloaded"
+  },
+  {
+    "hour": "2017080221",
+    "source": "https://mtarchive.geol.iastate.edu/2017/08/02/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20170802-210000.grib2",
+    "fixture": "missing fixture downloaded"
+  },
+  {
+    "hour": "2017080222",
+    "source": "https://mtarchive.geol.iastate.edu/2017/08/02/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20170802-220000.grib2",
+    "fixture": "missing fixture downloaded"
+  },
+  {
+    "hour": "2017081304",
+    "source": "https://mtarchive.geol.iastate.edu/2017/08/13/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20170813-040000.grib2",
+    "fixture": "missing fixture downloaded"
+  },
+  {
+    "hour": "2017081305",
+    "source": "https://mtarchive.geol.iastate.edu/2017/08/13/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20170813-050000.grib2",
+    "fixture": "missing fixture downloaded"
+  },
+  {
+    "hour": "2017081306",
+    "source": "https://mtarchive.geol.iastate.edu/2017/08/13/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20170813-060000.grib2",
+    "fixture": "missing fixture downloaded"
+  },
+  {
+    "hour": "2017081307",
+    "source": "https://mtarchive.geol.iastate.edu/2017/08/13/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20170813-070000.grib2",
+    "fixture": "missing fixture downloaded"
+  },
+  {
+    "hour": "2017081308",
+    "source": "https://mtarchive.geol.iastate.edu/2017/08/13/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20170813-080000.grib2",
+    "fixture": "missing fixture downloaded"
+  },
+  {
+    "hour": "2017081309",
+    "source": "https://mtarchive.geol.iastate.edu/2017/08/13/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20170813-090000.grib2",
+    "fixture": "missing fixture downloaded"
+  },
+  {
+    "hour": "2017081310",
+    "source": "https://mtarchive.geol.iastate.edu/2017/08/13/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20170813-100000.grib2",
+    "fixture": "missing fixture downloaded"
+  },
+  {
+    "hour": "2021081202",
+    "source": "https://mtarchive.geol.iastate.edu/2021/08/12/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20210812-020000.grib2",
+    "fixture": "missing fixture downloaded"
+  },
+  {
+    "hour": "2021081203",
+    "source": "https://mtarchive.geol.iastate.edu/2021/08/12/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20210812-030000.grib2",
+    "fixture": "missing fixture downloaded"
+  },
+  {
+    "hour": "2021081204",
+    "source": "https://mtarchive.geol.iastate.edu/2021/08/12/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20210812-040000.grib2",
+    "fixture": "missing fixture downloaded"
+  },
+  {
+    "hour": "2021081205",
+    "source": "https://mtarchive.geol.iastate.edu/2021/08/12/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20210812-050000.grib2",
+    "fixture": "missing fixture downloaded"
+  },
+  {
+    "hour": "2021081206",
+    "source": "https://mtarchive.geol.iastate.edu/2021/08/12/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20210812-060000.grib2",
+    "fixture": "missing fixture downloaded"
+  },
+  {
+    "hour": "2021081207",
+    "source": "https://mtarchive.geol.iastate.edu/2021/08/12/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20210812-070000.grib2",
+    "fixture": "missing fixture downloaded"
+  },
+  {
+    "hour": "2021081208",
+    "source": "https://mtarchive.geol.iastate.edu/2021/08/12/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20210812-080000.grib2",
+    "fixture": "missing fixture downloaded"
+  },
+  {
+    "hour": "2021081702",
+    "source": "https://mtarchive.geol.iastate.edu/2021/08/17/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20210817-020000.grib2",
+    "fixture": "existing cache"
+  },
+  {
+    "hour": "2021081703",
+    "source": "https://mtarchive.geol.iastate.edu/2021/08/17/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20210817-030000.grib2",
+    "fixture": "existing cache"
+  },
+  {
+    "hour": "2021081704",
+    "source": "https://mtarchive.geol.iastate.edu/2021/08/17/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20210817-040000.grib2",
+    "fixture": "existing cache"
+  },
+  {
+    "hour": "2021081705",
+    "source": "https://mtarchive.geol.iastate.edu/2021/08/17/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20210817-050000.grib2",
+    "fixture": "existing cache"
+  },
+  {
+    "hour": "2021081706",
+    "source": "https://mtarchive.geol.iastate.edu/2021/08/17/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20210817-060000.grib2",
+    "fixture": "existing cache"
+  },
+  {
+    "hour": "2021081707",
+    "source": "https://mtarchive.geol.iastate.edu/2021/08/17/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20210817-070000.grib2",
+    "fixture": "existing cache"
+  },
+  {
+    "hour": "2021081708",
+    "source": "https://mtarchive.geol.iastate.edu/2021/08/17/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20210817-080000.grib2",
+    "fixture": "missing fixture downloaded"
+  },
+  {
+    "hour": "2022081914",
+    "source": "https://mtarchive.geol.iastate.edu/2022/08/19/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220819-140000.grib2",
+    "fixture": "existing cache"
+  },
+  {
+    "hour": "2022081915",
+    "source": "https://mtarchive.geol.iastate.edu/2022/08/19/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220819-150000.grib2",
+    "fixture": "existing cache"
+  },
+  {
+    "hour": "2022081916",
+    "source": "https://mtarchive.geol.iastate.edu/2022/08/19/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220819-160000.grib2",
+    "fixture": "existing cache"
+  },
+  {
+    "hour": "2022081917",
+    "source": "https://mtarchive.geol.iastate.edu/2022/08/19/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220819-170000.grib2",
+    "fixture": "existing cache"
+  },
+  {
+    "hour": "2022081918",
+    "source": "https://mtarchive.geol.iastate.edu/2022/08/19/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220819-180000.grib2",
+    "fixture": "existing cache"
+  },
+  {
+    "hour": "2022081919",
+    "source": "https://mtarchive.geol.iastate.edu/2022/08/19/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220819-190000.grib2",
+    "fixture": "existing cache"
+  },
+  {
+    "hour": "2022081920",
+    "source": "https://mtarchive.geol.iastate.edu/2022/08/19/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220819-200000.grib2",
+    "fixture": "missing fixture downloaded"
+  }
+]

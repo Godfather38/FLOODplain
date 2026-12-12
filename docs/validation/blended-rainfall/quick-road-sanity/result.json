@@ -1,0 +1,72 @@
+[
+  {
+    "event": "718272",
+    "id": "brawley-dip",
+    "eventHour": "2017-08-02T22:00:00.000Z",
+    "old": [
+      5,
+      5
+    ],
+    "newUnchangedRules": [
+      5,
+      5
+    ],
+    "newEndToEnd": null
+  },
+  {
+    "event": "718399",
+    "id": "pr-sandario-emigh",
+    "eventHour": "2017-08-13T10:00:00.000Z",
+    "old": [
+      1,
+      5
+    ],
+    "newUnchangedRules": [
+      1,
+      5
+    ],
+    "newEndToEnd": null
+  },
+  {
+    "event": "981231",
+    "id": "pr-kinney-javelina",
+    "eventHour": "2021-08-12T08:00:00.000Z",
+    "old": [
+      2,
+      5
+    ],
+    "newUnchangedRules": [
+      2,
+      5
+    ],
+    "newEndToEnd": null
+  },
+  {
+    "event": "982491",
+    "id": "brawley-dip",
+    "eventHour": "2021-08-17T08:00:00.000Z",
+    "old": [
+      4,
+      5
+    ],
+    "newUnchangedRules": [
+      4,
+      5
+    ],
+    "newEndToEnd": null
+  },
+  {
+    "event": "1053904",
+    "id": "pr-sandario-ina",
+    "eventHour": "2022-08-19T20:00:00.000Z",
+    "old": [
+      1,
+      5
+    ],
+    "newUnchangedRules": [
+      1,
+      5
+    ],
+    "newEndToEnd": null
+  }
+]

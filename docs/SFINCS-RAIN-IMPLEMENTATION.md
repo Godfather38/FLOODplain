@@ -1,5 +1,11 @@
 # Experimental rainfall inputs for SFINCS
 
+**Latest status:** the user canceled the long native historical batch. Both native
+A solvers and queued B/C controllers were stopped; preserve their partial outputs.
+Do not resume the pending acceptance steps below. The requested single quick
+replay is complete: see [quick results](validation/blended-rainfall/QUICK-ROAD-SANITY.md).
+Earlier pending-work descriptions below are historical context.
+
 Branch: `experiment/blended-sfincs-rainfall`, based on radar-outlook commit
 `530827e86b116740ccfd3593c28b9714cc996d2b`. Production is unchanged.
 
