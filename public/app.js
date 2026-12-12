@@ -1,3 +1,4 @@
+import { closureGaugeInputs, closureEstimateHtml } from './closure-predictor.js?v=dev';
 import { projectedScore, refreshRadar } from './radar.js?v=dev';
 import { routeModelText } from './road-forecast.js?v=dev';
 import {mountDiagnostics} from './diagnostics.js?v=dev';
@@ -130,7 +131,7 @@ async function gather() {
   if (!Object.values(flows).some((f) => f.fresh)) errors.push(usgsBusy ? 'river gauges busy, retrying' : 'river gauges not responding');
   const service = await sharedFeed;
   reportFailures({ service: cfg.TEXT_API && !service, county: !county?.complete, rain: !alert, weather: !nws, closures: cfg.TEXT_API && !roadEvents });
-  return { now, flows, gaugeObservations: gaugeObservations(sites, flowsArr, now), closures, alert, nws, roadEvents, drive: service?.drive ?? data?.drive ?? [], errors: [...new Set(errors)] };
+  return { now, flows, closureFlows: closureGaugeInputs(sites, flowsArr, now), gaugeObservations: gaugeObservations(sites, flowsArr, now), closures, alert, nws, roadEvents, drive: service?.drive ?? data?.drive ?? [], errors: [...new Set(errors)] };
 }
 
 // Counts of feeds that failed on a phone, once per visit per feed. Nothing about who.
@@ -333,6 +334,7 @@ function homeScreen() {
       <p class="meta">${minutes(best)} · ${esc(viaText(best.id))}</p>
       ${allClosed ? '' : `<div class="angel"><span class="face" aria-hidden="true">😇</span><p>${esc(angelText(best))}</p></div>`}
       ${against.length ? `<ul class="against">${against.map((a) => `<li><span class="dot ${a.level}"></span><span>${esc(a.short)}: ${esc(a.why)}</span></li>`).join('')}</ul>` : ''}
+      ${closureEstimateHtml(best, data)}
       <p class="meta model-prediction">${esc(routeModelText(best))}</p>
       ${routeBridgeEvidence(best)}
       ${outlookHtml(best.sfincs?.hours, { compact: true })}
@@ -388,6 +390,7 @@ function routeScreen(rid) {
     <article class="hero" data-score="${r.score ?? ''}">
       <div class="hero-top"><div style="flex:1"><p class="meta" style="margin:0">${minutes(r)} · ${esc(viaText(rid))}</p></div>${routeBadges(r)}</div>
       ${closed ? '' : `<div class="angel"><span class="face" aria-hidden="true">😇</span><p>${esc(angelText(r))}</p></div>`}
+      ${closureEstimateHtml(r, data)}
       <p class="meta model-prediction">${esc(routeModelText(r))}</p>
     </article>
     ${outlookHtml(r.sfincs?.hours)}
@@ -1246,7 +1249,7 @@ async function check() {
     data = next;
     view = nextView;
     $('#load-status').hidden = true;
-    store.set('lastCheck', { now: next.now, flows: next.flows, gaugeObservations: next.gaugeObservations, closures: next.closures, alert: next.alert, nws: next.nws, roadEvents: next.roadEvents, drive: next.drive, errors: [] });
+    store.set('lastCheck', { now: next.now, flows: next.flows, closureFlows: next.closureFlows, gaugeObservations: next.gaugeObservations, closures: next.closures, alert: next.alert, nws: next.nws, roadEvents: next.roadEvents, drive: next.drive, errors: [] });
     render();
     refreshHand();
     refreshSfincs();
