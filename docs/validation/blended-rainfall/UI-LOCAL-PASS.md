@@ -6,7 +6,7 @@ Already present: Current / In 1 hour on road cards; live radar forecast feed; fr
 
 Added: one default-off Observed radar (latest) switch inside the existing layer picker. Real RainViewer past-radar tiles sit below model overlays and road indicators, with no pointer capture. Source credit and composite time are shown. Individual scan times vary; the composite timestamp is not claimed as an exact radar scan time. No slider, playback, separate view or product server. Stale/missing tiles are removed. Latest radar is hidden on saved scenarios, terrain detail and 3D, independent of model time. Existing layer defaults remain unchanged.
 
-Official closures retain their current authoritative score; In 1 hour now says that no reopening forecast is available, instead of presenting an assumed future closure as a predicted score.
+Official closures keep score 5 on both cards. In 1 hour states that no reopening forecast is available.
 
 Map tab draws the complete existing route/crossing collection for both Avra Valley and Picture Rocks, regardless of area mode. Routes page still uses its existing selected-area collection and live calculations. Map crossing numbers use the selected model frame's existing road/deck comparisons and existing score thresholds; missing coverage/road elevation is unknown. Existing bridge deck samples are retained. No live score is substituted for missing historic model output. Scenario changes and frame changes refresh map markers. Map fit includes both regions.
 
