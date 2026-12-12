@@ -1,3 +1,4 @@
+import { paintRadar, refreshRadar } from './radar.js?v=dev';
 import { routeModelText } from './road-forecast.js?v=dev';
 import {mountDiagnostics} from './diagnostics.js?v=dev';
 import { RISK_COLORS, UNKNOWN_COLOR, installRiskColors } from './semantic-colors.js?v=dev';
@@ -911,6 +912,15 @@ function sourcesScreen() {
 }
 
 // ---------------- render ----------------
+function updateRadar() {
+  if (!document.getElementById('radar-outlook')) return;
+  const w = where();
+  const routes = new Set(routeFeatures.map(f => f.properties.id));
+  const points = FAILURE_POINTS.filter(p => w.screen === 'stretch' ? p.id === w.fp :
+    w.screen === 'route' ? p.routes.includes(w.route) : p.routes.some(id => routes.has(id)));
+  paintRadar(points, cfg.RAIN.local);
+}
+
 function render() {
   if (!view) return;
   const linkedArea = routeAreaForHash(location.hash, allRoutes);
@@ -948,6 +958,11 @@ function render() {
     // Home: the rating comes first and the check time sits right under it.
     const hero = w.screen === 'home' && $('#screen .hero');
     if (hero) hero.after(status); else $('#screen').prepend(status);
+    const radar = document.createElement('aside');
+    radar.className = 'check-status';
+    radar.innerHTML = '<strong>Radar rain forecast · Experimental</strong><p id="radar-outlook"></p>';
+    status.after(radar);
+    updateRadar();
     updateCheckAge();
   }
   wire(w);
@@ -1183,6 +1198,7 @@ let checking = false;
 async function check() {
   if (checking) return;
   checking = true;
+  void refreshRadar(updateRadar);
   $('#refresh').classList.add('spin');
   $('#refresh').disabled = true;
   $('#refresh').setAttribute('aria-label', 'Checking conditions');
@@ -1249,6 +1265,8 @@ async function init() {
   await check();
   setInterval(check, REFRESH_MS);
   setInterval(updateCheckAge, 30000);
+  setInterval(updateRadar, 30000);
+  document.addEventListener("visibilitychange", updateRadar);
   window.addEventListener('offline', updateCheckAge);
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden && (!data || Date.now() - data.now >= REFRESH_MS)) check();
