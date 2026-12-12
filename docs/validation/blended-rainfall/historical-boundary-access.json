@@ -1,0 +1,27 @@
+[
+  {
+    "event": "718272",
+    "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20170802/short_range/nwm.t21z.short_range.channel_rt.f001.conus.nc",
+    "status": "HTTP Error 404: Not Found"
+  },
+  {
+    "event": "718399",
+    "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20170813/short_range/nwm.t09z.short_range.channel_rt.f001.conus.nc",
+    "status": "HTTP Error 404: Not Found"
+  },
+  {
+    "event": "981231",
+    "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20210812/short_range/nwm.t07z.short_range.channel_rt.f001.conus.nc",
+    "status": "HTTP Error 404: Not Found"
+  },
+  {
+    "event": "982491",
+    "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20210817/short_range/nwm.t07z.short_range.channel_rt.f001.conus.nc",
+    "status": "HTTP Error 404: Not Found"
+  },
+  {
+    "event": "1053904",
+    "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20220819/short_range/nwm.t19z.short_range.channel_rt.f001.conus.nc",
+    "status": "HTTP Error 404: Not Found"
+  }
+]

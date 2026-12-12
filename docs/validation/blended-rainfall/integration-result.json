@@ -1,0 +1,27 @@
+{
+  "check": "real saved wet-case integration, not road forecast validation",
+  "solver_completed": true,
+  "elapsed_wall_seconds": 23.641412500001024,
+  "rainfall_total_max_error_mm": 0.00022167968748476596,
+  "final_water_surface_max_difference_m": 0.240234375,
+  "final_water_surface_mean_difference_m": 0.001408579875715077,
+  "output_frames": 757,
+  "output_interval_seconds": 300,
+  "unchanged_protected_inputs": [
+    "active-mask.npy",
+    "current-case.json",
+    "GCN10-NOTICE.txt",
+    "GCN10-source-metadata.xml",
+    "hydromt.log",
+    "initialization-plan.json",
+    "model-component.json",
+    "sfincs.dis",
+    "sfincs.ind",
+    "sfincs.msk",
+    "sfincs.scs",
+    "sfincs.src",
+    "sfincs_subgrid.nc"
+  ],
+  "historical_road_sample_size": 0,
+  "accuracy_improvement_percentage_points": null
+}

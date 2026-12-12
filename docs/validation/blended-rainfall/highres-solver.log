@@ -1,0 +1,145 @@
+
+------------ Welcome to SFINCS ------------
+
+  @@@@@  @@@@@@@ @@ @@  @@   @@@@   @@@@@
+ @@@ @@@ @@@@@@@ @@ @@@ @@ @@@@@@@ @@@ @@@
+ @@@     @@      @@ @@@ @@ @@   @@ @@@
+  @@@@@  @@@@@@  @@ @@@@@@ @@       @@@@@
+     @@@ @@      @@ @@ @@@ @@   @@     @@@
+ @@@ @@@ @@      @@ @@  @@  @@@@@@ @@@ @@@
+  @@@@@  @@      @@ @@   @   @@@@   @@@@@
+
+              ..............
+          ......:@@@@@@@@:......
+       ..::::..@@........@@.:::::..
+     ..:::::..@@..::..::..@@.::::::..
+    .::::::..@@............@@.:::::::.
+   .::::::..@@..............@@.:::::::.
+  .::::::::..@@............@@..::::::::.
+ .:::::::::...@@.@..@@..@.@@..::::::::::.
+ .:::::::::...:@@@..@@..@@@:..:::::::::..
+ ............@@.@@..@@..@@.@@............
+ ^^^~~^^~~^^@@..............@@^^^~^^^~~^^
+ .::::::::::@@..............@@.:::::::::.
+  .......:.@@.....@.....@....@@.:.......
+   .::....@@......@.@@@.@....@@.....::.
+    .:::~@@.:...:.@@...@@.:.:.@@~::::.
+     .::~@@@@@@@@@@.....@@@@@@@@@~::.
+       ..:~~~~~~~:.......:~~~~~~~:..
+          ......................
+              ..............
+
+------------------------------------------
+
+By running a SFINCS pre-compiled executable
+provided by Deltares, you accept the
+conditions of the Deltares SFINCS FreeWare
+Software License Agreement, see:
+https://download.deltares.nl/sfincs
+
+------------------------------------------
+
+Build-Revision: $Rev: v2.5.0-beta Hautacam
+Build-Date: $Date: 2026-10-08
+
+------ Preparing model simulation --------
+
+Reading input file ...
+Info    : input grid interpreted as projected coordinates
+Info    : advection scheme : first-order upwind
+Reading meteo data ...
+Info    : reading NetCDF rainfall netampr file
+Info    : reading FEWS compatible NetCDF type precipitation input
+Preparing domain ...
+Info    : using quadtree mesh
+Info    : turning on precipitation
+Info    : using gridded meteo data
+Info    : reading QuadTree netCDF file sfincs.nc
+Quadtree grid info - nr_levels :          5
+Quadtree grid info -        x0 :  462500.00
+Quadtree grid info -        y0 : 3570600.00
+Quadtree grid info -        dx :     100.00
+Quadtree grid info -        dy :     100.00
+Quadtree grid info -      mmax :        358
+Quadtree grid info -      nmax :        363
+Quadtree grid info -  rotation :       0.00
+Info    : number of quadtree refinement transitions : 14706
+------------------------------------------
+Computational mesh
+------------------------------------------
+Number of active z points      :    528201
+Number of active u/v points    :   1062207
+Number of cells in level   1   :     36911
+Number of cells in level   2   :      2187
+Number of cells in level   3   :      5135
+Number of cells in level   4   :    231920
+Number of cells in level   5   :    252048
+Info    : viscosity - nuvisc  = [ 0.625E-01-  0.100E+01]
+Info   : reading sub-grid netCDF file
+Info    : number of subgrid levels : 10
+Info    : specified inftype is cna
+Info    : turning on infiltration from netcdf input file
+Info    : reading netcdf infiltration file infiltration.nc
+Info    : turning on infiltration (via Curve Number method - A)
+Info    : reading discharges
+
+------------------------------------------
+Processes
+------------------------------------------
+Subgrid topography   : yes
+Quadtree refinement  : yes
+Advection            : yes
+Viscosity            : yes
+Coriolis             : yes
+Wind                 : no
+Atmospheric pressure : no
+Precipitation        : yes
+Infiltration         : yes
+SnapWave             : no
+Wave paddles         : no
+------------------------------------------
+
+Initializing output ...
+
+---------- Starting simulation -----------
+---- Using 2 of 2 available threads ----
+
+   0% complete,       - s remaining ...
+   5% complete,    31.0 s remaining ...
+  10% complete,    26.9 s remaining ...
+  15% complete,    24.7 s remaining ...
+  20% complete,    23.1 s remaining ...
+  25% complete,    21.8 s remaining ...
+  30% complete,    20.4 s remaining ...
+  35% complete,    19.3 s remaining ...
+  40% complete,    18.0 s remaining ...
+  45% complete,    16.6 s remaining ...
+  50% complete,    15.2 s remaining ...
+  55% complete,    13.8 s remaining ...
+  60% complete,    12.2 s remaining ...
+  65% complete,    10.7 s remaining ...
+  70% complete,     9.2 s remaining ...
+  75% complete,     7.7 s remaining ...
+  80% complete,     6.2 s remaining ...
+  85% complete,     4.7 s remaining ...
+  90% complete,     3.1 s remaining ...
+  95% complete,     1.6 s remaining ...
+ 100% complete,     0.0 s remaining ...
+
+---------- Simulation finished -----------
+
+ Total time                   :     33.239
+ Time in input                :      1.141
+ Time in simulation           :     32.098 (100.0%)
+ Time in meteo fields         :      0.144 (  0.4%)
+ Time in meteo forcing        :      2.132 (  6.6%)
+ Time in boundaries           :      0.033 (  0.1%)
+ Time in momentum             :     12.841 ( 40.0%)
+ Time in discharges           :      0.010 (  0.0%)
+ Time in infiltration         :      2.202 (  6.9%)
+ Time in continuity           :     13.739 ( 42.8%)
+ Time in output               :      0.979 (  3.1%)
+
+ Average time step (s)  :      1.578
+
+----------- Closing off SFINCS -----------

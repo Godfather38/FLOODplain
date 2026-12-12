@@ -1,0 +1,20 @@
+[
+  {
+    "mode": "A",
+    "wall_seconds": 28.176053600007435,
+    "radar_included": false,
+    "road_accuracy": null
+  },
+  {
+    "mode": "B",
+    "wall_seconds": 68.11527419999766,
+    "radar_included": false,
+    "road_accuracy": null
+  },
+  {
+    "mode": "C",
+    "wall_seconds": 52.58281129998795,
+    "radar_included": true,
+    "road_accuracy": null
+  }
+]

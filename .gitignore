@@ -7,3 +7,5 @@ apps-script/Secrets.gs
 .hand-cache/
 .wrangler/
 worker/.dev.vars*
+
+.rainfall-runs/

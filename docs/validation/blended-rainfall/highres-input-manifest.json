@@ -1,0 +1,23 @@
+{
+  "intervals": 24,
+  "maximum_cell_total_mm": 20.730000000000008,
+  "spatial_grid": "unchanged from template",
+  "temporal_conservation": "passed",
+  "mode": "B",
+  "cutoff": 1793559600,
+  "radarIncluded": false,
+  "source_manifest_sha256": "0dbaa5f70926c615b06b7dad0522ca86a3f4d98fde44add326822f461ada27bc",
+  "processing_seconds": 0.029929599986644462,
+  "protected_input_hashes": {
+    "current-case.json": "3e21314821aa076a78a71c74fc35e5c192e2c7c0974ea1c30f464d9329dbdf09",
+    "GCN10-NOTICE.txt": "bf1ab628854b657fdeb9d6fc10ac13e921a4fcb514e9cfc80458f6b0089814e8",
+    "GCN10-source-metadata.xml": "8cb11e095755803c304c83db7fced3af702ba3aebe92eba111aeddbf9205d156",
+    "infiltration.nc": "8d7da6df6c983bbe4445e6efa812e1083d1a6611af99c0af1c78dde849139595",
+    "sfincs.dis": "161623bcfab42525ea838baa45c158a7616a9a45073103991c88f338a82caa3f",
+    "sfincs.nc": "767347482d73597a2455ef36942b252f50df13bda3cb59cb660e9c5e6731fe85",
+    "sfincs.src": "bd5f7a6162f5ad1c78c85c3abd993f2e51c12e9875f60fa389f103001d26bab3",
+    "sfincs_subgrid.nc": "079d40dadeb9072d2a727589251876569f6f93ebddb2aabf040981010263b1e2"
+  },
+  "output_interval_seconds": 300,
+  "production_publish": false
+}

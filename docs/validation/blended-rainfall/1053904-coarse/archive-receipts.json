@@ -1,0 +1,1202 @@
+[
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220817/conus/hrrr.t20z.wrfsfcf01.grib2.idx",
+    "available_at": 1660769591.0,
+    "sha256": "876cf2f2b53ee7badbcd0e1d0637f3e361b71d0b0ea303116fd48e33ae766de2"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220817/conus/hrrr.t20z.wrfsfcf01.grib2",
+    "available_at": 1660769586.0,
+    "sha256": "2918a8d464db2ccee412bc70af83a6d962356feb9136d4dc044287d0722a3687"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220817/conus/hrrr.t21z.wrfsfcf01.grib2.idx",
+    "available_at": 1660773142.0,
+    "sha256": "deb316abea8c409c8209dc3903ee0cbff3f1884ecf1191b2285f0d728257cee1"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220817/conus/hrrr.t21z.wrfsfcf01.grib2",
+    "available_at": 1660773139.0,
+    "sha256": "4f7fce0d35a55a2bf9458a65585b71fed6a20a37da9f76ec58f15dadd8d8aa6b"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220817/conus/hrrr.t22z.wrfsfcf01.grib2.idx",
+    "available_at": 1660776830.0,
+    "sha256": "00abef77d31e173c0bc934791f55b858a014378a6b740d627548e86708645b54"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220817/conus/hrrr.t22z.wrfsfcf01.grib2",
+    "available_at": 1660776825.0,
+    "sha256": "dc77b1fb18b2ffd53407474a6d7d1c874a2b41c03baa732451d1c33e466a5536"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220817/conus/hrrr.t23z.wrfsfcf01.grib2.idx",
+    "available_at": 1660780448.0,
+    "sha256": "d01310a888fa53f437fefcd7e5056ed302a1ae7a2535f5e221413a2b1f21e791"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220817/conus/hrrr.t23z.wrfsfcf01.grib2",
+    "available_at": 1660780443.0,
+    "sha256": "790614a7f9272d9902b7c0e17fe140d7b184a36fff7860b1ce864fee2f6cfc47"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220818/conus/hrrr.t00z.wrfsfcf01.grib2.idx",
+    "available_at": 1660784014.0,
+    "sha256": "f22e787d2eb7d59f3dad65ba2733e221797faadc0da14913c57645efb820c33b"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220818/conus/hrrr.t00z.wrfsfcf01.grib2",
+    "available_at": 1660784010.0,
+    "sha256": "7df7f1513df67d3579289456a93ae8efd985b445f41fae17fd46fbed29ce17b1"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220818/conus/hrrr.t01z.wrfsfcf01.grib2.idx",
+    "available_at": 1660787593.0,
+    "sha256": "9ad7b06822dff0f8ba3c4d684193698435720b035efa6263454ff1890a01d45e"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220818/conus/hrrr.t01z.wrfsfcf01.grib2",
+    "available_at": 1660787588.0,
+    "sha256": "967883eb479dc04a40b7cb35e602e9e2af4b634e75a311235f9e4e0d583bfe05"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220818/conus/hrrr.t02z.wrfsfcf01.grib2.idx",
+    "available_at": 1660791219.0,
+    "sha256": "8e137077f6285e493fe4f5630f637c7af9f74866d2bc9d440a2ff3d9101dfd73"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220818/conus/hrrr.t02z.wrfsfcf01.grib2",
+    "available_at": 1660791215.0,
+    "sha256": "75cd624b682cbb5fdcfcb52537df28b82ce28f4c4c76a3c43a5cf23cd00cd128"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220818/conus/hrrr.t03z.wrfsfcf01.grib2.idx",
+    "available_at": 1660794800.0,
+    "sha256": "ab47bed5579a0cff55f1ad8603915023f81b519db3e972416ae6c4c721658aa0"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220818/conus/hrrr.t03z.wrfsfcf01.grib2",
+    "available_at": 1660794795.0,
+    "sha256": "2a41f5bc6356c068b22021dbdae3ec15411b9bc38036ff86d40e3bd2927704ca"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220818/conus/hrrr.t04z.wrfsfcf01.grib2.idx",
+    "available_at": 1660798473.0,
+    "sha256": "2c839edaeba87f44c6e20cf5a341b0f6c9abd18776b8d342c1511f56b2012560"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220818/conus/hrrr.t04z.wrfsfcf01.grib2",
+    "available_at": 1660798469.0,
+    "sha256": "3747863e37c2fb70f2041e5b81bc64cb1b47fa5598cecd4d4e5733e76877be4e"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220818/conus/hrrr.t05z.wrfsfcf01.grib2.idx",
+    "available_at": 1660802011.0,
+    "sha256": "12feb8aaaee16d08cfafd31f4ac7fbe79a098159dd8417c8db537909001da172"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220818/conus/hrrr.t05z.wrfsfcf01.grib2",
+    "available_at": 1660802006.0,
+    "sha256": "6d4fbd17948de30666aaeb34b802919d5bd40127704900720a6a5080607a6e53"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220818/conus/hrrr.t06z.wrfsfcf01.grib2.idx",
+    "available_at": 1660805674.0,
+    "sha256": "ecd3b0b9256168640c904ed9ec8137501a1f02ea0e568f0e50b7cc875e174097"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220818/conus/hrrr.t06z.wrfsfcf01.grib2",
+    "available_at": 1660805670.0,
+    "sha256": "61d6d454ee9cd67d5d721c03651ad42170e769990cfc35c31ce2009164d28770"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220818/conus/hrrr.t07z.wrfsfcf01.grib2.idx",
+    "available_at": 1660809231.0,
+    "sha256": "221c2c9426ae8025ef88dd4988f77556dd25996a51694ef08b8becc51c56c87c"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220818/conus/hrrr.t07z.wrfsfcf01.grib2",
+    "available_at": 1660809228.0,
+    "sha256": "7b1c9fadbaf941ff8f1c4bc3ca691c7a10001361d0493d6970fbdf2c8b823f83"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220818/conus/hrrr.t08z.wrfsfcf01.grib2.idx",
+    "available_at": 1660812783.0,
+    "sha256": "038a3424cc61fdbdf2ec6c2378462208793aa4b8f5c905b29e7f7aa31fa43a3b"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220818/conus/hrrr.t08z.wrfsfcf01.grib2",
+    "available_at": 1660812779.0,
+    "sha256": "68cad2ea2c0374dff931c252793448825954053ebb5292632592c2ee460150f2"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220818/conus/hrrr.t09z.wrfsfcf01.grib2.idx",
+    "available_at": 1660816458.0,
+    "sha256": "ba3f795ca8d9473ef90e64e84b1282c9f0a8d408162f96c4d9f493cb966a3679"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220818/conus/hrrr.t09z.wrfsfcf01.grib2",
+    "available_at": 1660816454.0,
+    "sha256": "8e3feab551d0ffe46f7d2307544947fe5fc93f83799f52de7a465bb245762b3b"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220818/conus/hrrr.t10z.wrfsfcf01.grib2.idx",
+    "available_at": 1660820046.0,
+    "sha256": "0d7b20420c37892e33d90da2d578495c9f8b40997943650502246da5d739bb2f"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220818/conus/hrrr.t10z.wrfsfcf01.grib2",
+    "available_at": 1660820042.0,
+    "sha256": "085b3eb60727cf3d5b53eed010fc5776b076017cded929ec759f219c2e4e9e0c"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220818/conus/hrrr.t11z.wrfsfcf01.grib2.idx",
+    "available_at": 1660823608.0,
+    "sha256": "645175953c5807c8f2df203b133c3eb8e01dfaeb161d56e5823bde4c8911b9af"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220818/conus/hrrr.t11z.wrfsfcf01.grib2",
+    "available_at": 1660823598.0,
+    "sha256": "58b2af871ba69841eb93b4e618b92cf48c271786f173ed734486f5db119ebb3a"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220818/conus/hrrr.t12z.wrfsfcf01.grib2.idx",
+    "available_at": 1660827264.0,
+    "sha256": "664708cef3b4662affab23f7d808af4c03bffb108398130d252636f37ea934a1"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220818/conus/hrrr.t12z.wrfsfcf01.grib2",
+    "available_at": 1660827259.0,
+    "sha256": "7602ec8de643f39685dfc609e24cc4520169d289d64e44ba46a0d42b60db57a9"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220818/conus/hrrr.t13z.wrfsfcf01.grib2.idx",
+    "available_at": 1660830892.0,
+    "sha256": "a4306558cc96e7918397f0b687d152f0ce2906f7f234f28b620e30f52fcf440c"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220818/conus/hrrr.t13z.wrfsfcf01.grib2",
+    "available_at": 1660830888.0,
+    "sha256": "42c5e4633dc68d845666fc83e9a67158c14abe5f0e6dc472936ff6ff0eb8ddb0"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220818/conus/hrrr.t14z.wrfsfcf01.grib2.idx",
+    "available_at": 1660834370.0,
+    "sha256": "e7d351389cf2a42d08b5ed593e6af56e01d92a8c50f47942950a319f3f0eae83"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220818/conus/hrrr.t14z.wrfsfcf01.grib2",
+    "available_at": 1660834366.0,
+    "sha256": "8261af46799eac807a7e435dc3cfea628a2b8873bd0698768efbd8a888348b3a"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220818/conus/hrrr.t15z.wrfsfcf01.grib2.idx",
+    "available_at": 1660838092.0,
+    "sha256": "a26a8521c233e2f5fc8ecc4b91e82a499fc38de4378b4cbc4291c7aa99b4f61a"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220818/conus/hrrr.t15z.wrfsfcf01.grib2",
+    "available_at": 1660838087.0,
+    "sha256": "95c01e378d59e1b37d7c8c626bab60a53b69f699afcc9c86be3db58aed23ff88"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220818/conus/hrrr.t16z.wrfsfcf01.grib2.idx",
+    "available_at": 1660841641.0,
+    "sha256": "c399085a79d48828b006411703c800d064c0ec9f79ec2fb3bca9961dbfb78bdb"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220818/conus/hrrr.t16z.wrfsfcf01.grib2",
+    "available_at": 1660841636.0,
+    "sha256": "f4dd6127f6a679af1e1a6e3b54957d4c2673464c792fae0d88725d0b0784e3ef"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220818/conus/hrrr.t17z.wrfsfcf01.grib2.idx",
+    "available_at": 1660845255.0,
+    "sha256": "dcf33d5a891e8dc827f0536881512b996e8b3fc32e20a3a3d5f3c10122322f47"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220818/conus/hrrr.t17z.wrfsfcf01.grib2",
+    "available_at": 1660845250.0,
+    "sha256": "a72c7a3101b818d0f1cf69f19b7d5f1ea0c0c68b2d84530d505fd12622ff3325"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220818/conus/hrrr.t18z.wrfsfcf01.grib2.idx",
+    "available_at": 1660848891.0,
+    "sha256": "ca77e7efce9117ac61f2d63b2d21c9c3d9e13491fade84eb4bbe7e4d2e1061e2"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220818/conus/hrrr.t18z.wrfsfcf01.grib2",
+    "available_at": 1660848887.0,
+    "sha256": "f67c0e084adf7e1b03d713eceb18404f70e56fdbd308d86123d36bebd7de5526"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220818/conus/hrrr.t19z.wrfsfcf01.grib2.idx",
+    "available_at": 1660852455.0,
+    "sha256": "522b7cf528843c0914ee693d8d97edfbd852efa3d5f7c9552115d651f1bd0244"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220818/conus/hrrr.t19z.wrfsfcf01.grib2",
+    "available_at": 1660852450.0,
+    "sha256": "1be7f7143436f807738a4d8621bca6547b014b9c0aff40ea73e47bc10bad6a1b"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220818/conus/hrrr.t20z.wrfsfcf01.grib2.idx",
+    "available_at": 1660856200.0,
+    "sha256": "f53e0ccc9e96eb27dd2d9aa8654de0396a4499189a1319ef5a7d92c32348e837"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220818/conus/hrrr.t20z.wrfsfcf01.grib2",
+    "available_at": 1660856196.0,
+    "sha256": "0b92ccc751cdf9f4ba4a117dddfb2e8a98d83809e937e90f787a74f93ff7f0d4"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220818/conus/hrrr.t21z.wrfsfcf01.grib2.idx",
+    "available_at": 1660859634.0,
+    "sha256": "403f810e6b5674bdee8bfafeaa86179986c18b321c97de1d8181925a4415b2b6"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220818/conus/hrrr.t21z.wrfsfcf01.grib2",
+    "available_at": 1660859630.0,
+    "sha256": "b4b81eb9a9b114a5def746feb51820390171aa57f2f51434a15d6166beca9ae1"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220818/conus/hrrr.t22z.wrfsfcf01.grib2.idx",
+    "available_at": 1660863136.0,
+    "sha256": "15706acc78a989f8c1a3741457b956c16618258cd91a54f36076bec459a6bbc0"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220818/conus/hrrr.t22z.wrfsfcf01.grib2",
+    "available_at": 1660863132.0,
+    "sha256": "e929a0056ea613ad9ac7abed3113c184318d5c67195ae88b066bb2235aaf175c"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220818/conus/hrrr.t23z.wrfsfcf01.grib2.idx",
+    "available_at": 1660866772.0,
+    "sha256": "08fd362def3a443017e37160337c4a5d05212d8ff29a64103ab7f8b6b8683a67"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220818/conus/hrrr.t23z.wrfsfcf01.grib2",
+    "available_at": 1660866767.0,
+    "sha256": "127d66d7567cb2962a9f6c5a72f2735e732ae76aa7399ed168afcb408081336b"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t00z.wrfsfcf01.grib2.idx",
+    "available_at": 1660870366.0,
+    "sha256": "d178b0b341399327dac09e50c1ed1a5beeeb2c954e7d56501ef9ed62a4519b17"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t00z.wrfsfcf01.grib2",
+    "available_at": 1660870362.0,
+    "sha256": "2751c1db49f4ad20c5a6c7514201fec38697a105850217df0ee66f4c74fb2ab0"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t01z.wrfsfcf01.grib2.idx",
+    "available_at": 1660873962.0,
+    "sha256": "233cb887d86fbd8a2f4f7bc41fdf6714120fa516d0032f10659bb726b5003763"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t01z.wrfsfcf01.grib2",
+    "available_at": 1660873958.0,
+    "sha256": "d27a36a4f7fc27c8cbc33b4a9b42fd4abc8886e126a1f98b020eb8bfd2ab4712"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t02z.wrfsfcf01.grib2.idx",
+    "available_at": 1660877651.0,
+    "sha256": "5fa53711a74d260e8c115a91e1616033a1ffce8991c107bfe57d645b83036f16"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t02z.wrfsfcf01.grib2",
+    "available_at": 1660877646.0,
+    "sha256": "d106afab7e2a1526a3d5ea91f4a9594a86f8027b3cbf2292e8e2eadf3f28e5f2"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t03z.wrfsfcf01.grib2.idx",
+    "available_at": 1660881223.0,
+    "sha256": "21e0eab5666083d9df2dcb72cba0781e0a942ba177698afdd7af9dd1185d803c"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t03z.wrfsfcf01.grib2",
+    "available_at": 1660881219.0,
+    "sha256": "666197c07579d25decfab90ebb8589a92ebe11b79ba21edccc9566ea90df207d"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t04z.wrfsfcf01.grib2.idx",
+    "available_at": 1660884818.0,
+    "sha256": "825fd014d69f341b9280b988bcb14786346eea1629bc1eb500ae16994580aa8b"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t04z.wrfsfcf01.grib2",
+    "available_at": 1660884815.0,
+    "sha256": "f94eb37ac64290e92d019cdf4b116d430a8010d286e26d46c1c188446ed12dc9"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t05z.wrfsfcf01.grib2.idx",
+    "available_at": 1660888425.0,
+    "sha256": "79ad9fb43484d7ad1253755d7535e37324b8b4b1062993063b4b1f291b68923c"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t05z.wrfsfcf01.grib2",
+    "available_at": 1660888420.0,
+    "sha256": "981babaf05fafd6c22574601b7a1f3d80e0cee6741ff3a94fc532308f21600f3"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t06z.wrfsfcf01.grib2.idx",
+    "available_at": 1660892112.0,
+    "sha256": "f60ebad6ee74f642017b3454eeee9668482195ba15ce029c7717d11e6e888edc"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t06z.wrfsfcf01.grib2",
+    "available_at": 1660892107.0,
+    "sha256": "972a9989cc66ccbc7b52ee4fe49ccd211f3d5ae805f9d1d9921031d320b1f823"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t07z.wrfsfcf01.grib2.idx",
+    "available_at": 1660895685.0,
+    "sha256": "bf3a542b2bc21d6fa5334c02a4123c387c34b890663f579c4ea6df2da4909c78"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t07z.wrfsfcf01.grib2",
+    "available_at": 1660895681.0,
+    "sha256": "5545eb282420338aa7c142b4ab7c68a023284a7d77aec45de7fd9b43a554b3c1"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t08z.wrfsfcf01.grib2.idx",
+    "available_at": 1660899206.0,
+    "sha256": "24ed13794dccb042aeca35d4097bd59676a2f28a9910dbe89b28fae7f7366c90"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t08z.wrfsfcf01.grib2",
+    "available_at": 1660899201.0,
+    "sha256": "4073de0444690d71e4f53d311fdc11105f9932085441e7ced2303904e242c1d0"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t09z.wrfsfcf01.grib2.idx",
+    "available_at": 1660902711.0,
+    "sha256": "775acf6c0fd09c2a73256963ab6403c51999092f053e635a26bdf0d691abb7d4"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t09z.wrfsfcf01.grib2",
+    "available_at": 1660902707.0,
+    "sha256": "d393dffd95858b2334ac83ba35dc4b0c2a2f514d9492dd82a763e879c64b91e3"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t10z.wrfsfcf01.grib2.idx",
+    "available_at": 1660906425.0,
+    "sha256": "0ab366052a636eaf9f854844c3e9fa27bb0f9735334f440e6f67997dad516878"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t10z.wrfsfcf01.grib2",
+    "available_at": 1660906420.0,
+    "sha256": "670213167c9ebe6a82f0a976b44633d50b44274a2cf13a981020b1bba14e38ef"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t11z.wrfsfcf01.grib2.idx",
+    "available_at": 1660909942.0,
+    "sha256": "434e16a2eee02563135f55f679eff73a9dfabbf7866a0c37ca1732a6af645c19"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t11z.wrfsfcf01.grib2",
+    "available_at": 1660909938.0,
+    "sha256": "ba9c9b8601c398f78a577a30347cb0e0f8e06ab7d95e44b9aeaef53fbf865647"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t12z.wrfsfcf01.grib2.idx",
+    "available_at": 1660913566.0,
+    "sha256": "b3ed8d2e8de7859435c1846e19b9b5f1ddb3a3d881f2bc1c3021eaee74d78f2b"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t12z.wrfsfcf01.grib2",
+    "available_at": 1660913562.0,
+    "sha256": "263e4713329126f92f9f0d926759d8a8894c6d5a4ce7f9e30dc3234840f0b25b"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t13z.wrfsfcf01.grib2.idx",
+    "available_at": 1660917264.0,
+    "sha256": "45199fd172286fc3ca0a1ada3f34d26f29b98c2e9a07339496e20451aa5ccfcb"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t13z.wrfsfcf01.grib2",
+    "available_at": 1660917260.0,
+    "sha256": "2d58e44d9c649baac1210809b8cf457d32a42eaf57fac285bbe8be16853a7bc9"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t14z.wrfsfcf01.grib2.idx",
+    "available_at": 1660920815.0,
+    "sha256": "f91f07129d4342146da479341177e81f571539b07e24c725f48d924ad54857c9"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t14z.wrfsfcf01.grib2",
+    "available_at": 1660920810.0,
+    "sha256": "7dbd91623cf32690a61edd27bea4b5940616c5264aa800a66bcf81c0ad2716a6"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t15z.wrfsfcf01.grib2.idx",
+    "available_at": 1660924563.0,
+    "sha256": "ff660b86bb92992f7fe83d77f6a20d5c25d7e228222d717b4563d94ee6f65d95"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t15z.wrfsfcf01.grib2",
+    "available_at": 1660924558.0,
+    "sha256": "457f4ba3c534c6dbe9f341662b4837e21f45b5aded3bbb36d2d4d7170df900f3"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t16z.wrfsfcf01.grib2.idx",
+    "available_at": 1660928056.0,
+    "sha256": "839915c59e83820b4843b1febbeb5c3387ebf6c6ba60825f0bee13cdb480f322"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t16z.wrfsfcf01.grib2",
+    "available_at": 1660928051.0,
+    "sha256": "c1d7051f28df6e33cd24dbb9a2bf76435033a76f318194d2bc7a25e61a95562b"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t17z.wrfsfcf01.grib2.idx",
+    "available_at": 1660931622.0,
+    "sha256": "f1839ac8727691485934817a92b669748b27826f4dbc121962619cb0ddbe8dc7"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t17z.wrfsfcf01.grib2",
+    "available_at": 1660931618.0,
+    "sha256": "133f4834be47d1ffc10d4f4b9b2a0e1884a31487c94087860d9bf17c6dace8ae"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t17z.wrfsfcf02.grib2.idx",
+    "available_at": 1660931765.0,
+    "sha256": "86aa09b803e0ed9802aaa59713e261a74218adb4d7ee7b121b43d61bfbb01425"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t17z.wrfsfcf02.grib2",
+    "available_at": 1660931760.0,
+    "sha256": "0ff940d6e1e256ed61950c29059d3d6eec8e53d9971974558f5a0fd167215fc9"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t17z.wrfsfcf03.grib2.idx",
+    "available_at": 1660931924.0,
+    "sha256": "ad713c0a803708fd18f7f662a637653a286a673e3514ca63ee2cd26e8f3b72ca"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t17z.wrfsfcf03.grib2",
+    "available_at": 1660931919.0,
+    "sha256": "60675d125687dfe555b60f11c3ac11e09da609bdce850f134843d6ff269440e0"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t17z.wrfsfcf04.grib2.idx",
+    "available_at": 1660932003.0,
+    "sha256": "571e5300727cc530a9ecb27d55ae91c1114c2ca92446de9b75f0fab58a9b258a"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t17z.wrfsfcf04.grib2",
+    "available_at": 1660931998.0,
+    "sha256": "f7dadc41154232b6a6cc17bfc6f975ade04de3a76958414dbc0e29b9cab1e466"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t17z.wrfsfcf05.grib2.idx",
+    "available_at": 1660932080.0,
+    "sha256": "b0ffa8fefb8a8faaac60aeaf0be6f7c487964bd36824b6003a7fc77d0112229a"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t17z.wrfsfcf05.grib2",
+    "available_at": 1660932074.0,
+    "sha256": "fdab57d19efb84c572e2937cf37dff63f060cfd2160d33317c78b1efe468fa4f"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t17z.wrfsfcf06.grib2.idx",
+    "available_at": 1660932267.0,
+    "sha256": "8368369c687dd01c7eb977343c005e8e67b9b55aa9f8741bd5a7d637739b0293"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t17z.wrfsfcf06.grib2",
+    "available_at": 1660932262.0,
+    "sha256": "e9aba5c5de0b68537c7e38f5ca5ceeaf7e891a1f92f8b6f2109c57f11c56ca08"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t17z.wrfsfcf07.grib2.idx",
+    "available_at": 1660932344.0,
+    "sha256": "209141b47ae5041ed32d8ef5857df2c171924dcab61ce2f274b0f4729a18de4d"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t17z.wrfsfcf07.grib2",
+    "available_at": 1660932339.0,
+    "sha256": "110ee8e124d6c42d9682f78fb64e2c894796c3203f7adfce4feba6f19152299e"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t17z.wrfsfcf08.grib2.idx",
+    "available_at": 1660932670.0,
+    "sha256": "1894e5f0587fd3150bfe5ef80a01af565ff6b18c1ff55879b624594351d6ccd8"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t17z.wrfsfcf08.grib2",
+    "available_at": 1660932665.0,
+    "sha256": "76a20558ab8bc346ccfff0d6f0b1d499a5b6f386a1f8b5fc90742c00c6eed650"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t17z.wrfsfcf09.grib2.idx",
+    "available_at": 1660932751.0,
+    "sha256": "04fb6b0e7a98c3c37dd2a34c47ec99f39a61f32003b2837c26b192acf1697001"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t17z.wrfsfcf09.grib2",
+    "available_at": 1660932746.0,
+    "sha256": "9a83c8422e53acd020fac3e2a1de1ac66f4d4d037a2413cb2e6050de10c93e05"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t17z.wrfsfcf10.grib2.idx",
+    "available_at": 1660932745.0,
+    "sha256": "ec76cba3515758d388d20903da76ddf2a66f964b3900bfa1672187212799d4f5"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t17z.wrfsfcf10.grib2",
+    "available_at": 1660932740.0,
+    "sha256": "891258c2b7f31f1dd1999df73410c6b39cdc098844c926bdc4a29d26830ccb45"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t17z.wrfsfcf11.grib2.idx",
+    "available_at": 1660932911.0,
+    "sha256": "b06a0d66f1e2351322c47342c7fa5e0f68e3f244db36f9c00f54481fe01d0e09"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t17z.wrfsfcf11.grib2",
+    "available_at": 1660932906.0,
+    "sha256": "397e24ac3e86800e6598b0fb6bd1f34550383b5d47cfbc31e2fda080ea286aea"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t17z.wrfsfcf12.grib2.idx",
+    "available_at": 1660932994.0,
+    "sha256": "87b17363c38e853905d3c9376229fcd0733a1f3bf17b1e615b3535f0aa6eab5b"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t17z.wrfsfcf12.grib2",
+    "available_at": 1660932990.0,
+    "sha256": "93940f7deba00b78c480187445d942a81a8c00db77d12803791dc15487b7e360"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t17z.wrfsfcf13.grib2.idx",
+    "available_at": 1660933095.0,
+    "sha256": "ca2257a96eb28a92be54ca1a6b35c9584ae53bb1729707ce8f3b50e270a2c7d7"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t17z.wrfsfcf13.grib2",
+    "available_at": 1660933091.0,
+    "sha256": "1be8097159c9a2313e962afe9c33df3ff34f3edabd51eac7606596f6f4596111"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t17z.wrfsfcf14.grib2.idx",
+    "available_at": 1660933170.0,
+    "sha256": "26e0a8a6a6f91631bd05c845d677a054d94bd3ca8be246c91c71b74865d541a4"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t17z.wrfsfcf14.grib2",
+    "available_at": 1660933165.0,
+    "sha256": "02cc4dc450c647bc38ade5cbf8dbe8514da0249214e60b51584d09ba677584be"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t17z.wrfsfcf15.grib2.idx",
+    "available_at": 1660933317.0,
+    "sha256": "faa96eda6b855a0a19fa1c884a178e9e322e14b92cf842d1b957c4f03128d42b"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t17z.wrfsfcf15.grib2",
+    "available_at": 1660933312.0,
+    "sha256": "dba2b90855df29338f9321be63ace46e289a62206ef822df88cbb1f591ac332a"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t17z.wrfsfcf16.grib2.idx",
+    "available_at": 1660933484.0,
+    "sha256": "ea7a605bf11ea782414f247576afb8bb032aa8d6e0e90c34cb7b2d04056b1b92"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t17z.wrfsfcf16.grib2",
+    "available_at": 1660933480.0,
+    "sha256": "c665da0dc79bb8f4810a79278e24892a22aa81c4b8ebfa8c4afc94aa24d2b732"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t17z.wrfsfcf17.grib2.idx",
+    "available_at": 1660933561.0,
+    "sha256": "355ade13de5ae88a453bd175a5f5636c720cf6de763d273b99b5e250d0e7ced6"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t17z.wrfsfcf17.grib2",
+    "available_at": 1660933557.0,
+    "sha256": "e63600ffa23bd7830a1141ac704ddc55ace770c1172b2c6c1a4385553e3fbd46"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t17z.wrfsfcf18.grib2.idx",
+    "available_at": 1660933651.0,
+    "sha256": "14b5d31a5f7d402b50717c34981732e29fd711521939f8f9634bf99f9dad2318"
+  },
+  {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20220819/conus/hrrr.t17z.wrfsfcf18.grib2",
+    "available_at": 1660933647.0,
+    "sha256": "0e14c83caec1a67b19f10563d88266359e9c545669cf11a34d8672c8543d1454"
+  },
+  {
+    "url": "https://mtarchive.geol.iastate.edu/2022/08/17/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220817-210000.grib2.gz",
+    "available_at": 1660770188.0,
+    "sha256": "ea32508a33c178f8bf527e64ad05962c5b0d76a4776ced6d9b662185422be12a"
+  },
+  {
+    "url": "https://mtarchive.geol.iastate.edu/2022/08/17/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220817-220000.grib2.gz",
+    "available_at": 1660773792.0,
+    "sha256": "7480db44226ddc5777edfc23388458e730e35efb53969774a93cfc1e12d5daaf"
+  },
+  {
+    "url": "https://mtarchive.geol.iastate.edu/2022/08/17/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220817-230000.grib2.gz",
+    "available_at": 1660777398.0,
+    "sha256": "a5ef9bb3428225ce0c5e18df89f02d473ddb95fd4efb558a926d3e359f360539"
+  },
+  {
+    "url": "https://mtarchive.geol.iastate.edu/2022/08/18/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220818-000000.grib2.gz",
+    "available_at": 1660780997.0,
+    "sha256": "c06c872cf94349181a8249d1dad511ac024008b6145d38eb83389f329fc3c3bb"
+  },
+  {
+    "url": "https://mtarchive.geol.iastate.edu/2022/08/18/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220818-010000.grib2.gz",
+    "available_at": 1660784584.0,
+    "sha256": "8b1c8ca477ee6e240862b33ac289a2e0c41f88dac7af7368cca8962b50aa4744"
+  },
+  {
+    "url": "https://mtarchive.geol.iastate.edu/2022/08/18/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220818-020000.grib2.gz",
+    "available_at": 1660788195.0,
+    "sha256": "ef99c06c1deba919632595218aec8cc8d4bf905f77b323119c5592446ac0a096"
+  },
+  {
+    "url": "https://mtarchive.geol.iastate.edu/2022/08/18/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220818-030000.grib2.gz",
+    "available_at": 1660791774.0,
+    "sha256": "d7f0ff87585805628e4226b55e68cb402ae5a97a4d7c0cf19db35edf4783b5f4"
+  },
+  {
+    "url": "https://mtarchive.geol.iastate.edu/2022/08/18/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220818-040000.grib2.gz",
+    "available_at": 1660795375.0,
+    "sha256": "2e59e61f88ad1600a3e7b0197df37b7f947bd77174bac6a48c67e61c36076ff9"
+  },
+  {
+    "url": "https://mtarchive.geol.iastate.edu/2022/08/18/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220818-050000.grib2.gz",
+    "available_at": 1660798980.0,
+    "sha256": "50d4a71dc0c80330034e676c71d1341b74342c5c461debcda4c2f720623e35ac"
+  },
+  {
+    "url": "https://mtarchive.geol.iastate.edu/2022/08/18/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220818-060000.grib2.gz",
+    "available_at": 1660802584.0,
+    "sha256": "f06eead8ba6509982af4c72eeb9dfb42ed9f7d4eab09ed371d423f36e9a334e2"
+  },
+  {
+    "url": "https://mtarchive.geol.iastate.edu/2022/08/18/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220818-070000.grib2.gz",
+    "available_at": 1660806187.0,
+    "sha256": "dedbb4c94cc3386a268022b6f88a56f57b701cb9c8aea31cfe6ae5f3442c53b3"
+  },
+  {
+    "url": "https://mtarchive.geol.iastate.edu/2022/08/18/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220818-080000.grib2.gz",
+    "available_at": 1660809787.0,
+    "sha256": "d2757da45c19acc55b448b1cd00145f0a91d91cdcf7c275ac78104879bb0c462"
+  },
+  {
+    "url": "https://mtarchive.geol.iastate.edu/2022/08/18/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220818-090000.grib2.gz",
+    "available_at": 1660813375.0,
+    "sha256": "6677c529b3e34cf2e6f90c985e0b8c8a7834a1a111b50e83bbdbee2ba4cb940a"
+  },
+  {
+    "url": "https://mtarchive.geol.iastate.edu/2022/08/18/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220818-100000.grib2.gz",
+    "available_at": 1660816979.0,
+    "sha256": "26352bafaa70e9949b0adc6c47a61ffde6fc1d075b9aa6aa17b55a84f0654ce8"
+  },
+  {
+    "url": "https://mtarchive.geol.iastate.edu/2022/08/18/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220818-110000.grib2.gz",
+    "available_at": 1660820585.0,
+    "sha256": "41f82c816bda7b13b045c726c46e34d072685d56b106f0728f59a16e8897a6e6"
+  },
+  {
+    "url": "https://mtarchive.geol.iastate.edu/2022/08/18/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220818-120000.grib2.gz",
+    "available_at": 1660824170.0,
+    "sha256": "188da5044b2b5e6c646063011348976d53cad475101df0ea79c0e0755aee1702"
+  },
+  {
+    "url": "https://mtarchive.geol.iastate.edu/2022/08/18/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220818-130000.grib2.gz",
+    "available_at": 1660827774.0,
+    "sha256": "32eff285ba2836c7918412403002118c5cf216ae0196ad2ce47e4b050533f2fc"
+  },
+  {
+    "url": "https://mtarchive.geol.iastate.edu/2022/08/18/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220818-140000.grib2.gz",
+    "available_at": 1660831380.0,
+    "sha256": "c95df0e8ebbace410156595601ea36281f8a7de98944a60f02d23d73439bb4b3"
+  },
+  {
+    "url": "https://mtarchive.geol.iastate.edu/2022/08/18/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220818-150000.grib2.gz",
+    "available_at": 1660834974.0,
+    "sha256": "a23c1cf7ff96de919c36801eaabf848cc1c2fb4fb911a4dadb898880e063f1d6"
+  },
+  {
+    "url": "https://mtarchive.geol.iastate.edu/2022/08/18/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220818-160000.grib2.gz",
+    "available_at": 1660838579.0,
+    "sha256": "db95d412f7f4c3f29c581e80d77a31906eaeef85d5d7d5931c8ff15c723e9587"
+  },
+  {
+    "url": "https://mtarchive.geol.iastate.edu/2022/08/18/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220818-170000.grib2.gz",
+    "available_at": 1660842186.0,
+    "sha256": "fb0bd44e25129aa32353bd44e09a5625d19bd537250351a465f20cf13b83467b"
+  },
+  {
+    "url": "https://mtarchive.geol.iastate.edu/2022/08/18/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220818-180000.grib2.gz",
+    "available_at": 1660845785.0,
+    "sha256": "aaea8ba53fc14dce72d6ff52164126fb3186ff5b778f8bfc2b788dfc6837744a"
+  },
+  {
+    "url": "https://mtarchive.geol.iastate.edu/2022/08/18/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220818-190000.grib2.gz",
+    "available_at": 1660849394.0,
+    "sha256": "b3f2e0c1de1fa5af8e0e30ffa50077a99632ef8bc2a19d269153be4bb86da175"
+  },
+  {
+    "url": "https://mtarchive.geol.iastate.edu/2022/08/18/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220818-200000.grib2.gz",
+    "available_at": 1660852972.0,
+    "sha256": "4b14a507cacdcdcdd122884effe73dfd4759630320c019a3ced46cddf545869d"
+  },
+  {
+    "url": "https://mtarchive.geol.iastate.edu/2022/08/18/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220818-210000.grib2.gz",
+    "available_at": 1660856577.0,
+    "sha256": "c98d70c15270d0ce3be0cf05aad87b574427bd411cd325ffbeb4b348b869d84d"
+  },
+  {
+    "url": "https://mtarchive.geol.iastate.edu/2022/08/18/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220818-220000.grib2.gz",
+    "available_at": 1660860171.0,
+    "sha256": "856ec7c56bf7e973c6aa08bc3c92877a3d9e2a48f6f7a84ec9772b0a67eb3c80"
+  },
+  {
+    "url": "https://mtarchive.geol.iastate.edu/2022/08/18/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220818-230000.grib2.gz",
+    "available_at": 1660863774.0,
+    "sha256": "8e0ec6d1c10868d5df52d0760895f2a9989bad4f79ceba8a1685880002e11b34"
+  },
+  {
+    "url": "https://mtarchive.geol.iastate.edu/2022/08/19/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220819-000000.grib2.gz",
+    "available_at": 1660867377.0,
+    "sha256": "338b56a05d52b5b358b16c23351b3dd49bc4306a2968ef4c1fe3f05a3988d859"
+  },
+  {
+    "url": "https://mtarchive.geol.iastate.edu/2022/08/19/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220819-010000.grib2.gz",
+    "available_at": 1660870972.0,
+    "sha256": "a88ba2dc460091c806f9ed05d3e7eefd39a972c33d10f46e30958f8338909cce"
+  },
+  {
+    "url": "https://mtarchive.geol.iastate.edu/2022/08/19/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220819-020000.grib2.gz",
+    "available_at": 1660874586.0,
+    "sha256": "11205152c578cc4ecc3cda10fdb6cfdbde1661a70ca1abb1ca2fe46b4ac08970"
+  },
+  {
+    "url": "https://mtarchive.geol.iastate.edu/2022/08/19/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220819-030000.grib2.gz",
+    "available_at": 1660878175.0,
+    "sha256": "510d9065e100b8de7f28993aa439a0344f6ac6523de55594ecb6727252916ed0"
+  },
+  {
+    "url": "https://mtarchive.geol.iastate.edu/2022/08/19/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220819-040000.grib2.gz",
+    "available_at": 1660881773.0,
+    "sha256": "09b18bdd18e0dee0c1bd99dae6402dd1f81a12d27fa2aa79c06796d5c10c6a0c"
+  },
+  {
+    "url": "https://mtarchive.geol.iastate.edu/2022/08/19/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220819-050000.grib2.gz",
+    "available_at": 1660885371.0,
+    "sha256": "19a659b9f13d1d0cbb4cfc9e566d30f693f45843323fcce2d3ceced89f0d7304"
+  },
+  {
+    "url": "https://mtarchive.geol.iastate.edu/2022/08/19/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220819-060000.grib2.gz",
+    "available_at": 1660888982.0,
+    "sha256": "9ae483824fcdc980e5c41f84315053ecf5d6dbc4b3223363d0e4d3aef61e4400"
+  },
+  {
+    "url": "https://mtarchive.geol.iastate.edu/2022/08/19/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220819-070000.grib2.gz",
+    "available_at": 1660892589.0,
+    "sha256": "36e7c258964997b6e3df14041ab77ec0d2f28dafb63db337b4fbfac9cd15c1a1"
+  },
+  {
+    "url": "https://mtarchive.geol.iastate.edu/2022/08/19/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220819-080000.grib2.gz",
+    "available_at": 1660896194.0,
+    "sha256": "b0ac0aa3a40fc3cd7fbb0b8ffa093a0f5d51b82e3780ab0590fddfe8556dc384"
+  },
+  {
+    "url": "https://mtarchive.geol.iastate.edu/2022/08/19/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220819-090000.grib2.gz",
+    "available_at": 1660899770.0,
+    "sha256": "4680b9667bf4c3875ce51e1b99ade99a4e695b36518877464fdf6a460db5d5fb"
+  },
+  {
+    "url": "https://mtarchive.geol.iastate.edu/2022/08/19/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220819-100000.grib2.gz",
+    "available_at": 1660903374.0,
+    "sha256": "5691be4586fe88504e56b9fb15a59f4b2df97953a787af12f371ed07c63681b6"
+  },
+  {
+    "url": "https://mtarchive.geol.iastate.edu/2022/08/19/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220819-110000.grib2.gz",
+    "available_at": 1660906973.0,
+    "sha256": "d4c338734835d8dec7d086e5c14b4869c67aac6a8aaddfc19b5dcf877a4f83ec"
+  },
+  {
+    "url": "https://mtarchive.geol.iastate.edu/2022/08/19/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220819-120000.grib2.gz",
+    "available_at": 1660910584.0,
+    "sha256": "5a48ad69963067195b44fe5087a4a5a6b48ba7bec361bf49ccd17dcce475721b"
+  },
+  {
+    "url": "https://mtarchive.geol.iastate.edu/2022/08/19/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220819-130000.grib2.gz",
+    "available_at": 1660914179.0,
+    "sha256": "2252f422059a8a34000a97923b80bd0af10fd35cbc1c7c1bd19bcb428046d9a1"
+  },
+  {
+    "url": "https://mtarchive.geol.iastate.edu/2022/08/19/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220819-140000.grib2.gz",
+    "available_at": 1660917775.0,
+    "sha256": "dfa6b81533f482139cf994baf81fa883c3c3028e4f72004bafeee306a29af582"
+  },
+  {
+    "url": "https://mtarchive.geol.iastate.edu/2022/08/19/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220819-150000.grib2.gz",
+    "available_at": 1660921367.0,
+    "sha256": "d1879a9bf1e3ba9ca146606638bc985b9aec8b4519bcc36f97471b93aff58b7e"
+  },
+  {
+    "url": "https://mtarchive.geol.iastate.edu/2022/08/19/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220819-160000.grib2.gz",
+    "available_at": 1660924972.0,
+    "sha256": "7cf7ae8cb15c72d12c1929a9d41d708e55fd1de1824c0cb77728672f4cbcdc32"
+  },
+  {
+    "url": "https://mtarchive.geol.iastate.edu/2022/08/19/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220819-170000.grib2.gz",
+    "available_at": 1660928585.0,
+    "sha256": "47f02c49d4eda1c1538eaa8933a27aa3d38bc4baf2211260951082dd0ebd4df8"
+  },
+  {
+    "url": "https://mtarchive.geol.iastate.edu/2022/08/19/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220819-180000.grib2.gz",
+    "available_at": 1660932178.0,
+    "sha256": "072eba201272ef9bf4cbeacd7f84cafb1a6360c04febed0f17bc48c867f80ec4"
+  },
+  {
+    "url": "https://mtarchive.geol.iastate.edu/2022/08/19/mrms/ncep/RadarOnly_QPE_01H/RadarOnly_QPE_01H_00.00_20220819-190000.grib2.gz",
+    "available_at": 1660935770.0,
+    "sha256": "4c41086dd3f49d31ba8c5d412132e2c777ee5c3963d2395894f84205d9e973ca"
+  },
+  {
+    "url": "https://mtarchive.geol.iastate.edu/2022/08/19/mrms/ncep/PrecipRate/PrecipRate_00.00_20220819-192600.grib2.gz",
+    "available_at": 1660937332.0,
+    "sha256": "43d46f458851c5c173dc9d70f1330eeabf29fc3c0ab2f4dbcf8f3abaf3ba14e3"
+  },
+  {
+    "url": "https://mtarchive.geol.iastate.edu/2022/08/19/mrms/ncep/PrecipRate/PrecipRate_00.00_20220819-193400.grib2.gz",
+    "available_at": 1660937811.0,
+    "sha256": "80a6a6d61820849dc22a2cfeb0acf231d1e765ccfd68d6a2f4e7446ff6165111"
+  },
+  {
+    "url": "https://mtarchive.geol.iastate.edu/2022/08/19/mrms/ncep/PrecipRate/PrecipRate_00.00_20220819-194200.grib2.gz",
+    "available_at": 1660938292.0,
+    "sha256": "0b3aadba1e00eff4728746a1c065b1cce184008a44ec45729a044680eca93f93"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220817/analysis_assim/nwm.t20z.analysis_assim.channel_rt.tm00.conus.nc",
+    "available_at": 1660769125.0,
+    "sha256": "e904ec373b3b0e20c00fa83c09dc991d9da0d997e8d0e47f2d5835dc29336dee"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220817/analysis_assim/nwm.t23z.analysis_assim.channel_rt.tm00.conus.nc",
+    "available_at": 1660780048.0,
+    "sha256": "7dd7b3bb7df0947c04110fc9ae6484961948ce0bcebdc1182231bb9d1ae68284"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220817/analysis_assim/nwm.t21z.analysis_assim.channel_rt.tm00.conus.nc",
+    "available_at": 1660772663.0,
+    "sha256": "81b11cf182d02a4203039de028c202e91834628d020a2ecb7a6cdc4b02b553d4"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220817/analysis_assim/nwm.t22z.analysis_assim.channel_rt.tm00.conus.nc",
+    "available_at": 1660776202.0,
+    "sha256": "d5ca1715e2a87a39e54ff09dff41abd17e6cafe55ce0a67f961c077539d3ab4b"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220818/analysis_assim/nwm.t00z.analysis_assim.channel_rt.tm00.conus.nc",
+    "available_at": 1660783578.0,
+    "sha256": "6d796f7eb8d9e92740641474f2a8c89e5b0206dbfacd0307c26a2607049a765b"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220818/analysis_assim/nwm.t01z.analysis_assim.channel_rt.tm00.conus.nc",
+    "available_at": 1660788001.0,
+    "sha256": "ff8d79c4b447f34c1c451c6eb703484bade8f2f7512136ae48ca9063fd4d7e67"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220818/analysis_assim/nwm.t03z.analysis_assim.channel_rt.tm00.conus.nc",
+    "available_at": 1660794299.0,
+    "sha256": "8483f182d21e8f9f666d9ac94e8780bed2fc84f140d13ca0c8702d5bbbc2fb7c"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220818/analysis_assim/nwm.t02z.analysis_assim.channel_rt.tm00.conus.nc",
+    "available_at": 1660790842.0,
+    "sha256": "5ec3b8cf555ef2ea458baf73551a2f7c161ba38a91e97389c14c2e68d34287e4"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220818/analysis_assim/nwm.t05z.analysis_assim.channel_rt.tm00.conus.nc",
+    "available_at": 1660801544.0,
+    "sha256": "0c5047e5650402af2f579b43fc9b5e7fde32a6afa0cbc98314cb3ad2088ef646"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220818/analysis_assim/nwm.t06z.analysis_assim.channel_rt.tm00.conus.nc",
+    "available_at": 1660805036.0,
+    "sha256": "3b757959558f9c21dbd609664fd9f4c15ab0fe690d71dd29d55afbe77d31abb9"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220818/analysis_assim/nwm.t04z.analysis_assim.channel_rt.tm00.conus.nc",
+    "available_at": 1660797761.0,
+    "sha256": "8d060c7e5735c77ba09011452fddba6ce1c466e867791f9ccfc775b9c9e6d909"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220818/analysis_assim/nwm.t07z.analysis_assim.channel_rt.tm00.conus.nc",
+    "available_at": 1660808537.0,
+    "sha256": "86f0a84db0de12be8d6e727a040675f33444dde07d53f4517aced9bed3a28549"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220818/analysis_assim/nwm.t08z.analysis_assim.channel_rt.tm00.conus.nc",
+    "available_at": 1660812355.0,
+    "sha256": "39fcc222b84e85eceddab9eb1cd32f276a210d56e2a57164dc4165e5780133c0"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220818/analysis_assim/nwm.t10z.analysis_assim.channel_rt.tm00.conus.nc",
+    "available_at": 1660819409.0,
+    "sha256": "53fab4cbbc823d292ea31edac9e789cbb28e67b8ee983e0d36281f5406d6656b"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220818/analysis_assim/nwm.t09z.analysis_assim.channel_rt.tm00.conus.nc",
+    "available_at": 1660815870.0,
+    "sha256": "9a88c589a36281cbfb66aea6dfbcd3d4cfe2dd9fda1ecf0867b5f56bd28fd793"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220818/analysis_assim/nwm.t11z.analysis_assim.channel_rt.tm00.conus.nc",
+    "available_at": 1660823235.0,
+    "sha256": "5678148a6df27f29d21a2443bc7fb9659d51cb1d54764bebf454054623ed28ca"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220818/analysis_assim/nwm.t12z.analysis_assim.channel_rt.tm00.conus.nc",
+    "available_at": 1660826793.0,
+    "sha256": "dac44298cb1d5a0579622a1d555c800c2de5d54df4efefa7b8191b335a45df6a"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220818/analysis_assim/nwm.t13z.analysis_assim.channel_rt.tm00.conus.nc",
+    "available_at": 1660831265.0,
+    "sha256": "c3852008cea8c84fed4058afb018be89a6141ef43b34666ea043dbf7a3e4f6b9"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220818/analysis_assim/nwm.t14z.analysis_assim.channel_rt.tm00.conus.nc",
+    "available_at": 1660833829.0,
+    "sha256": "ccbcefa9c2680f4ad4129032088c7f668f7b31d57fca55921643a0f99aa6067c"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220818/analysis_assim/nwm.t15z.analysis_assim.channel_rt.tm00.conus.nc",
+    "available_at": 1660837366.0,
+    "sha256": "99e605ceededf867616392d01a414976877fe44b91a995bdb8240779927c9964"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220818/analysis_assim/nwm.t16z.analysis_assim.channel_rt.tm00.conus.nc",
+    "available_at": 1660841249.0,
+    "sha256": "36898bc5ff08371be56ca31eef1992b9d30f6c4e1f828449a2e9a06e8afb89e9"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220818/analysis_assim/nwm.t17z.analysis_assim.channel_rt.tm00.conus.nc",
+    "available_at": 1660844778.0,
+    "sha256": "2403f4d60d0a47532b669876ecd99d6cf1badc72044699ccfa02342b9b1e97df"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220818/analysis_assim/nwm.t18z.analysis_assim.channel_rt.tm00.conus.nc",
+    "available_at": 1660848348.0,
+    "sha256": "633eaa7c08124b7b6e20d8b0c1b39c1ff3c3d950444a33d29d9e0362c1e51069"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220818/analysis_assim/nwm.t19z.analysis_assim.channel_rt.tm00.conus.nc",
+    "available_at": 1660851878.0,
+    "sha256": "0c5094a07a3446bbdb790cc1cea6b6d64faf699b072b59a3f9daaa302c639406"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220818/analysis_assim/nwm.t20z.analysis_assim.channel_rt.tm00.conus.nc",
+    "available_at": 1660855429.0,
+    "sha256": "b1577e2341b8174db82057f71109544527d0a7c5f4b9657c4c408e398a90d557"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220818/analysis_assim/nwm.t21z.analysis_assim.channel_rt.tm00.conus.nc",
+    "available_at": 1660859284.0,
+    "sha256": "8019f3b115b1b45f06704500573d7cfc1d7dfe97717dc9b43c757d36f34e6d21"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220818/analysis_assim/nwm.t22z.analysis_assim.channel_rt.tm00.conus.nc",
+    "available_at": 1660862823.0,
+    "sha256": "72eb2d590c69133e2c755c7093a286b7881b006524f512572c52f4e45554db14"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220818/analysis_assim/nwm.t23z.analysis_assim.channel_rt.tm00.conus.nc",
+    "available_at": 1660866373.0,
+    "sha256": "f6bcf9ac3f04274d588edf1e0caead9f151c914be6e60fbfa1ee9c4f6e529da0"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220819/analysis_assim/nwm.t01z.analysis_assim.channel_rt.tm00.conus.nc",
+    "available_at": 1660874316.0,
+    "sha256": "57dfa8ba193ae446858b5813a85a073e32331da93ed5d7072a3cbdf9b652ee18"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220819/analysis_assim/nwm.t02z.analysis_assim.channel_rt.tm00.conus.nc",
+    "available_at": 1660877148.0,
+    "sha256": "6954f35f5747d4827773a4a239bb71ad0e5dfb8b6125f3f31af7e2e7c82d665e"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220819/analysis_assim/nwm.t00z.analysis_assim.channel_rt.tm00.conus.nc",
+    "available_at": 1660869902.0,
+    "sha256": "bddfc0805b724f8d3718d8131ff460ae49aa6dba1649e803d992cd9707596449"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220819/analysis_assim/nwm.t03z.analysis_assim.channel_rt.tm00.conus.nc",
+    "available_at": 1660880595.0,
+    "sha256": "e7f17258acdaf1558f6cd264354f6126c3bf7fada2efd976899dda5fa842d6d6"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220819/analysis_assim/nwm.t04z.analysis_assim.channel_rt.tm00.conus.nc",
+    "available_at": 1660884371.0,
+    "sha256": "b8f027febd271fa9ee9434c32b383d422e04afa504f009beccda7e05683d1530"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220819/analysis_assim/nwm.t05z.analysis_assim.channel_rt.tm00.conus.nc",
+    "available_at": 1660887852.0,
+    "sha256": "4bd4c68917900a211c2c3775667c7012e048511ea09a8b5b310dfedd3bea01e1"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220819/analysis_assim/nwm.t06z.analysis_assim.channel_rt.tm00.conus.nc",
+    "available_at": 1660891632.0,
+    "sha256": "6f19577d0c76d8afe71d80fe7586896981e4c5c5575ec10b651f9f6092eb5def"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220819/analysis_assim/nwm.t07z.analysis_assim.channel_rt.tm00.conus.nc",
+    "available_at": 1660895165.0,
+    "sha256": "94f28bf25f7ea456dcddee1a17138edd0e99bd30a9a785c80de8e198f53d8c03"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220819/analysis_assim/nwm.t08z.analysis_assim.channel_rt.tm00.conus.nc",
+    "available_at": 1660898674.0,
+    "sha256": "dc89a650b961e81676d2051b1e5d219451b53b61f3e5ff7caa8a3a30d1c3ce88"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220819/analysis_assim/nwm.t10z.analysis_assim.channel_rt.tm00.conus.nc",
+    "available_at": 1660905712.0,
+    "sha256": "a4d73592b41164e35c82d5d6b43ef28cd258fc97bdb4a5972d34d5266364aa09"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220819/analysis_assim/nwm.t09z.analysis_assim.channel_rt.tm00.conus.nc",
+    "available_at": 1660902183.0,
+    "sha256": "d46320c712b7dad134ca3b0ddbe03480f1349797161d99d256c6ac67527f119f"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220819/analysis_assim/nwm.t11z.analysis_assim.channel_rt.tm00.conus.nc",
+    "available_at": 1660909538.0,
+    "sha256": "dcd5787a24d17de27821b19d2d62f565b79025d1003cc2657ee33597aa359427"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220819/analysis_assim/nwm.t12z.analysis_assim.channel_rt.tm00.conus.nc",
+    "available_at": 1660913355.0,
+    "sha256": "2adc2a19c7238370143f59ac2e6fbaef5266670adc4f34509bad09962d96fa67"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220819/analysis_assim/nwm.t13z.analysis_assim.channel_rt.tm00.conus.nc",
+    "available_at": 1660917547.0,
+    "sha256": "6bff8c3e49c6e21715e1ce70e6d3e90ea86dad204fa842cf23da955a8188511e"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220819/analysis_assim/nwm.t14z.analysis_assim.channel_rt.tm00.conus.nc",
+    "available_at": 1660920417.0,
+    "sha256": "520414a176d918f4bd915293617b7832f6c2ebf00a703d4b21cbe385d4b79a0a"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220819/analysis_assim/nwm.t15z.analysis_assim.channel_rt.tm00.conus.nc",
+    "available_at": 1660923922.0,
+    "sha256": "44fa8682cbb044dbf96b76e7d8b16045b3e1fa3d2b3c4a08f04b69b12a53232c"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220819/analysis_assim/nwm.t16z.analysis_assim.channel_rt.tm00.conus.nc",
+    "available_at": 1660927445.0,
+    "sha256": "ae8a5ebe553b77b14ccfad9fea04f5e5ac83a51fb065c89c0c77540eb76a157e"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220819/analysis_assim/nwm.t17z.analysis_assim.channel_rt.tm00.conus.nc",
+    "available_at": 1660930981.0,
+    "sha256": "953ed040bcd34be85040a6b1b52000f4ddb05b0037a0cfc997b1a4c51561bd5e"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220819/short_range/nwm.t17z.short_range.channel_rt.f002.conus.nc",
+    "available_at": 1660934848.0,
+    "sha256": "7481d908f1819d066a1c3233ff126445e019106a45fc3c63169942231ae08a0b"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220819/short_range/nwm.t17z.short_range.channel_rt.f001.conus.nc",
+    "available_at": 1660934866.0,
+    "sha256": "fbf330b2bee64cdb8eff8e1a28e10b64b9e2d23d0e51a2b73fe988b38f74fc28"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220819/short_range/nwm.t17z.short_range.channel_rt.f003.conus.nc",
+    "available_at": 1660934848.0,
+    "sha256": "39f420a6b65dc90357ab7977ffd9ee78286a9170bf60e266bc0047ee6a80e8d2"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220819/short_range/nwm.t17z.short_range.channel_rt.f004.conus.nc",
+    "available_at": 1660934849.0,
+    "sha256": "894974947038f31c472fcc0c6a3e4f529c79a049ef652d3db3e28140f3e71b99"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220819/short_range/nwm.t17z.short_range.channel_rt.f005.conus.nc",
+    "available_at": 1660934848.0,
+    "sha256": "0ddb6a3c84e11f5d849e21078cd550409cc5b614fd4756e18ba0d613f417070a"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220819/short_range/nwm.t17z.short_range.channel_rt.f006.conus.nc",
+    "available_at": 1660934849.0,
+    "sha256": "7c4544b7dfd793ce78590df630a202311b59bbeee098b3749ac5e2ff918bc7b3"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220819/short_range/nwm.t17z.short_range.channel_rt.f007.conus.nc",
+    "available_at": 1660934849.0,
+    "sha256": "9f5d58ed4d9ee2e820b63bc8eec4afd5fa66a1ff325465e5272573f49c763a95"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220819/short_range/nwm.t17z.short_range.channel_rt.f008.conus.nc",
+    "available_at": 1660934848.0,
+    "sha256": "fa38f082e8a68a80babbdcf72227b20a8d979282278c6086a9f2579117c9510c"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220819/short_range/nwm.t17z.short_range.channel_rt.f009.conus.nc",
+    "available_at": 1660934849.0,
+    "sha256": "2641f238da4a02859a3851007fe324e42472a37129f04a887e655a880b0111c5"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220819/short_range/nwm.t17z.short_range.channel_rt.f010.conus.nc",
+    "available_at": 1660934848.0,
+    "sha256": "46e65cef42990d56e91f1836ae4148492b7263f987b81a7ba2f623fb2ca2acf8"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220819/short_range/nwm.t17z.short_range.channel_rt.f011.conus.nc",
+    "available_at": 1660934848.0,
+    "sha256": "ee84754701b0734bb4cd157d88fa41016c1077075c5e5cd7e1b25119a27f40ab"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220819/short_range/nwm.t17z.short_range.channel_rt.f012.conus.nc",
+    "available_at": 1660934850.0,
+    "sha256": "27c06508c89ceacbf9a1efd5044377fa6c69a67b825dd92dcd43baff4346ebef"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220819/short_range/nwm.t17z.short_range.channel_rt.f013.conus.nc",
+    "available_at": 1660934848.0,
+    "sha256": "3691c6729cc40d64160c08d2a5d998b740ede5259f15345d9a4674375cc0f08c"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220819/short_range/nwm.t17z.short_range.channel_rt.f014.conus.nc",
+    "available_at": 1660934848.0,
+    "sha256": "26f5e404b832f9fe25145fe079a2785348b7bba27d476c481aa58775973d3e0f"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220819/short_range/nwm.t17z.short_range.channel_rt.f015.conus.nc",
+    "available_at": 1660934851.0,
+    "sha256": "b65e4ff6066cc60c9af32463e092757916aff348ca609f912247be673d124309"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220819/short_range/nwm.t17z.short_range.channel_rt.f016.conus.nc",
+    "available_at": 1660934867.0,
+    "sha256": "484325f01e1dc2b5499d6ebc6a799a717f3f78f22be61ecd7012636a0b3c6b1b"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220819/short_range/nwm.t17z.short_range.channel_rt.f017.conus.nc",
+    "available_at": 1660934849.0,
+    "sha256": "ac9e52e4e1c254d3cee8e19ee7405dc3fce88a8b0c82a70de12d56152b125ecf"
+  },
+  {
+    "url": "https://storage.googleapis.com/national-water-model/nwm.20220819/short_range/nwm.t17z.short_range.channel_rt.f018.conus.nc",
+    "available_at": 1660934867.0,
+    "sha256": "8223a7ceb94baa40cb66a7254526c655101a7b5de53608203ca290e57da14a90"
+  }
+]

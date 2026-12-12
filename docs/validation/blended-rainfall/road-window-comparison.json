@@ -1,0 +1,49 @@
+{
+  "kind": "exploratory event-window check",
+  "events": [
+    {
+      "event": "982491",
+      "nearby_road_cells": 0,
+      "search_radius_m": 200,
+      "window_start_utc": "2021-08-17T08:11:00+00:00",
+      "window_end_utc": "2021-08-17T11:00:00+00:00",
+      "exact_closure_or_reopening_time": null,
+      "models": {
+        "A": {
+          "event_window_wet": null
+        },
+        "B": {
+          "event_window_wet": null
+        },
+        "C": {
+          "event_window_wet": null
+        }
+      }
+    },
+    {
+      "event": "1053904",
+      "nearby_road_cells": 0,
+      "search_radius_m": 200,
+      "window_start_utc": "2022-08-19T20:43:00+00:00",
+      "window_end_utc": "2022-08-19T21:30:00+00:00",
+      "exact_closure_or_reopening_time": null,
+      "models": {
+        "A": {
+          "event_window_wet": null
+        },
+        "B": {
+          "event_window_wet": null
+        },
+        "C": {
+          "event_window_wet": null
+        }
+      }
+    }
+  ],
+  "sample_size": 2,
+  "false_positive_rate": null,
+  "precision": null,
+  "reopening_error": null,
+  "advance_detection_15_30_60_120_minutes": null,
+  "limits": "Two reported-positive event windows; no verified open-road controls or exact road closure timestamps. Current geometry applied retrospectively. No production accuracy claim."
+}

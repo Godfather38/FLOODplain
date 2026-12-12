@@ -1,0 +1,41 @@
+{
+  "preparation_seconds": 202.8883385999943,
+  "end_to_end_seconds": 236.70092059999297,
+  "rainfall": {
+    "intervals": 756,
+    "maximum_cell_total_mm": 0.0,
+    "spatial_grid": "unchanged from template",
+    "temporal_conservation": "passed",
+    "mode": "C",
+    "cutoff": 1797106480.85328,
+    "radarIncluded": false,
+    "source_manifest_sha256": "3e422b7a60e5add19777345821ba4cadc60e1e97f102e25c4ac015583595e40e",
+    "county_gauge_checks": [
+      {
+        "factor": 1.0,
+        "gauges": 0,
+        "calibrated": false,
+        "start": 1797102840.0,
+        "end": 1797106440.0,
+        "withheld_gauges": 0,
+        "withheld_mae_mm": null
+      }
+    ],
+    "processing_seconds": 0.16479100000287872,
+    "protected_input_hashes": {
+      "active-mask.npy": "46a46903cbd4393ebc48db4d5f413d0ce16debd47840a4982246a53863b4f42a",
+      "current-case.json": "0498b1159f3d0acd9f1cd255105242041e0b5afa92c9a8a4708ee61eb65508b6",
+      "GCN10-NOTICE.txt": "bf1ab628854b657fdeb9d6fc10ac13e921a4fcb514e9cfc80458f6b0089814e8",
+      "GCN10-source-metadata.xml": "8cb11e095755803c304c83db7fced3af702ba3aebe92eba111aeddbf9205d156",
+      "sfincs.dis": "3e9314e83601aa725cd942d8996cfb2a0710bfd43f574bcfc69471b9d2e558e1",
+      "sfincs.ind": "2b071b4995e0f78043d24192ffc2a3f3fb055dc82a6272b2b804a0b0012f09b1",
+      "sfincs.msk": "d067063bbf06471134827906c82daf073a75fac8d771b188267ae02416f5be35",
+      "sfincs.scs": "0a8d95fb7aaa627bba19ffb433c32720785b93380aa7338a11582eac5a54ca10",
+      "sfincs.src": "8a74b9d56b6ee772e09213988aec926f773959c7b430383491e3dd848cbcaa3f",
+      "sfincs_subgrid.nc": "f88c05f1fe9f7f86a1822d565b9954bfbeb6a9725adbe2cd2059afad144343de"
+    },
+    "output_interval_seconds": 300,
+    "production_publish": false
+  },
+  "production_published": false
+}

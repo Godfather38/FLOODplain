@@ -1,0 +1,177 @@
+[
+  {
+    "event": "718272",
+    "local_motion_seconds": 1.113076199995703,
+    "pysteps_motion_seconds": 0.4870620000001509,
+    "scores": [
+      {
+        "lead_minutes": 16,
+        "cells": 84397,
+        "regional_mae": 1.7575944642582084,
+        "local_mae": 1.720374565517516,
+        "pysteps_lk_mae": 1.7113617258751297
+      },
+      {
+        "lead_minutes": 30,
+        "cells": 83880,
+        "regional_mae": 2.2663490253934193,
+        "local_mae": 2.2642085249297574,
+        "pysteps_lk_mae": 2.2800296519443215
+      },
+      {
+        "lead_minutes": 60,
+        "cells": 82247,
+        "regional_mae": 2.423779818716792,
+        "local_mae": 2.3888707148152983,
+        "pysteps_lk_mae": 2.4494334023038653
+      },
+      {
+        "lead_minutes": 120,
+        "cells": 79005,
+        "regional_mae": 2.1672030251249925,
+        "local_mae": 2.1582312007551816,
+        "pysteps_lk_mae": 2.2591534188179967
+      }
+    ]
+  },
+  {
+    "event": "718399",
+    "local_motion_seconds": 0.279194800008554,
+    "pysteps_motion_seconds": 0.23866469999484252,
+    "scores": [
+      {
+        "lead_minutes": 16,
+        "cells": 54375,
+        "regional_mae": 1.7168606896551728,
+        "local_mae": 1.5778722677869665,
+        "pysteps_lk_mae": 1.6146223901803831
+      },
+      {
+        "lead_minutes": 30,
+        "cells": 54123,
+        "regional_mae": 2.2850743907396116,
+        "local_mae": 2.04357646318834,
+        "pysteps_lk_mae": 2.138745137269639
+      },
+      {
+        "lead_minutes": 60,
+        "cells": 53613,
+        "regional_mae": 2.5628476302389345,
+        "local_mae": 2.248853894442085,
+        "pysteps_lk_mae": 2.408457953776476
+      },
+      {
+        "lead_minutes": 120,
+        "cells": 52589,
+        "regional_mae": 2.192361520470061,
+        "local_mae": 1.8905560724959725,
+        "pysteps_lk_mae": 2.078083624605078
+      }
+    ]
+  },
+  {
+    "event": "981231",
+    "local_motion_seconds": 0.10011670000676531,
+    "pysteps_motion_seconds": 0.1935449000011431,
+    "scores": [
+      {
+        "lead_minutes": 16,
+        "cells": 22237,
+        "regional_mae": 1.899811125601475,
+        "local_mae": 1.8247914010802195,
+        "pysteps_lk_mae": 1.8188110731482272
+      },
+      {
+        "lead_minutes": 30,
+        "cells": 22073,
+        "regional_mae": 2.182136546912518,
+        "local_mae": 2.086350412584835,
+        "pysteps_lk_mae": 2.1758803161373432
+      },
+      {
+        "lead_minutes": 60,
+        "cells": 21581,
+        "regional_mae": 2.4668968073768593,
+        "local_mae": 2.293593082247629,
+        "pysteps_lk_mae": 2.470519175440615
+      },
+      {
+        "lead_minutes": 120,
+        "cells": 20618,
+        "regional_mae": 2.520797361528761,
+        "local_mae": 2.132929910027601,
+        "pysteps_lk_mae": 2.4338203663284323
+      }
+    ]
+  },
+  {
+    "event": "982491",
+    "local_motion_seconds": 0.2603415999910794,
+    "pysteps_motion_seconds": 0.25614549999590963,
+    "scores": [
+      {
+        "lead_minutes": 16,
+        "cells": 65871,
+        "regional_mae": 1.7109775166613532,
+        "local_mae": 1.6428833975419945,
+        "pysteps_lk_mae": 1.6193464029082147
+      },
+      {
+        "lead_minutes": 30,
+        "cells": 63936,
+        "regional_mae": 2.1731104884181063,
+        "local_mae": 2.1559063912607233,
+        "pysteps_lk_mae": 2.018088092547516
+      },
+      {
+        "lead_minutes": 60,
+        "cells": 60106,
+        "regional_mae": 2.460699742954114,
+        "local_mae": 2.3984284646865763,
+        "pysteps_lk_mae": 2.189997191536656
+      },
+      {
+        "lead_minutes": 120,
+        "cells": 53298,
+        "regional_mae": 2.1977907238545535,
+        "local_mae": 2.1807021002755262,
+        "pysteps_lk_mae": 1.8606116197503149
+      }
+    ]
+  },
+  {
+    "event": "1053904",
+    "local_motion_seconds": 0.36810560000594705,
+    "pysteps_motion_seconds": 0.2730691999895498,
+    "scores": [
+      {
+        "lead_minutes": 16,
+        "cells": 91128,
+        "regional_mae": 1.3230488982530069,
+        "local_mae": 1.231528897328961,
+        "pysteps_lk_mae": 1.2163521379692117
+      },
+      {
+        "lead_minutes": 30,
+        "cells": 89667,
+        "regional_mae": 1.710964631637057,
+        "local_mae": 1.6727610770977634,
+        "pysteps_lk_mae": 1.6410641671328732
+      },
+      {
+        "lead_minutes": 60,
+        "cells": 86659,
+        "regional_mae": 2.0733285059832216,
+        "local_mae": 2.013705612398091,
+        "pysteps_lk_mae": 1.9846499596407736
+      },
+      {
+        "lead_minutes": 120,
+        "cells": 80995,
+        "regional_mae": 2.446033705784308,
+        "local_mae": 2.3616774828973726,
+        "pysteps_lk_mae": 2.3469674961298796
+      }
+    ]
+  }
+]

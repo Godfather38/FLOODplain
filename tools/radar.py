@@ -24,6 +24,20 @@ def download(url):
         return response.read()
 
 
+def latest_sequence(now):
+    """Prefer the established 8-minute spacing; tolerate documented live listing gaps."""
+    names = re.findall(rb'MRMS_PrecipRate_00\.00_(\d{8}-\d{6})\.grib2\.gz', download(BASE))
+    times = {datetime.strptime(n.decode(), STAMP).replace(tzinfo=UTC) for n in names}
+    for minutes in (8, 6, 4, 2):
+        step = timedelta(minutes=minutes)
+        candidates = [t for t in times if timedelta() <= now-t <= timedelta(minutes=12)
+                      and t-step in times and t-2*step in times]
+        if candidates:
+            t = max(candidates)
+            return [t-2*step, t-step, t]
+    raise ValueError("No fresh equally spaced MRMS scan sequence is available")
+
+
 def latest(now):
     names = re.findall(rb'MRMS_PrecipRate_00\.00_(\d{8}-\d{6})\.grib2\.gz', download(BASE))
     times = {datetime.strptime(n.decode(), STAMP).replace(tzinfo=UTC) for n in names}

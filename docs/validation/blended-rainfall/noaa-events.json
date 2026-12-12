@@ -1,0 +1,41 @@
+[
+  {
+    "source": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2021_c20261119.csv.gz",
+    "EVENT_ID": "981231",
+    "BEGIN_DATE_TIME": "12-AUG-21 01:00:00",
+    "END_DATE_TIME": "12-AUG-21 04:00:00",
+    "CZ_TIMEZONE": "MST-7",
+    "EVENT_TYPE": "Flash Flood",
+    "BEGIN_LAT": "32.3707",
+    "BEGIN_LON": "-111.1973",
+    "END_LAT": "32.2298",
+    "END_LON": "-111.1083",
+    "EVENT_NARRATIVE": "A broad area of 1.5 of rain, with pockets of 3 to 4, fell in less than 90 minutes and caused numerous road closures from Picture Rocks to Saguaro National Park West to southeast of Three Points. Kinney Rd. near Sonora Desert Museum was one of the major roads that was closed due to flooding."
+  },
+  {
+    "source": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2021_c20261119.csv.gz",
+    "EVENT_ID": "982491",
+    "BEGIN_DATE_TIME": "17-AUG-21 01:11:00",
+    "END_DATE_TIME": "17-AUG-21 04:00:00",
+    "CZ_TIMEZONE": "MST-7",
+    "EVENT_TYPE": "Flash Flood",
+    "BEGIN_LAT": "32.354",
+    "BEGIN_LON": "-111.2998",
+    "END_LAT": "32.39",
+    "END_LON": "-111.285",
+    "EVENT_NARRATIVE": "One to two inches of rain in two hours caused flash flooding in Marana and Avra Valley. Anway Rd. was closed south of El Camino de Tres Arroyos as well as Silverbell Rd. near the Cocio Wash. Avra Valley Rd. was closed at the Brawley Wash."
+  },
+  {
+    "source": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2022_c20261119.csv.gz",
+    "EVENT_ID": "1053904",
+    "BEGIN_DATE_TIME": "19-AUG-22 13:43:00",
+    "END_DATE_TIME": "19-AUG-22 14:30:00",
+    "CZ_TIMEZONE": "MST-7",
+    "EVENT_TYPE": "Flash Flood",
+    "BEGIN_LAT": "32.3344",
+    "BEGIN_LON": "-111.2155",
+    "END_LAT": "32.3495",
+    "END_LON": "-111.1918",
+    "EVENT_NARRATIVE": "Heavy rain of 1.5-2.5 in 90 minutes caused flash flooding and road closures in Picture Rocks.  A school bus became stuck in floodwaters at Ina and Sandario Rds."
+  }
+]

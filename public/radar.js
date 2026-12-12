@@ -43,6 +43,8 @@ export function projectedScore(route, now, radar = snapshot) {
     const fp = FAILURE_POINTS.find(f => f.id === p.id);
     const rules = fp?.rain?.local ? RAIN.local : fp?.rain?.road ? RAIN.road : null;
     if (!rules || ['bridge', 'river'].includes(fp.kind)) return p;
+    // The same rainfall must not contribute once through SFINCS and again here.
+    if (depth != null && route.sfincs?.rainfallForcing?.radarIncluded === true) return p;
     const inches = rainAhead(radar, p.id, now);
     if (inches == null) return p;
     coverage++;

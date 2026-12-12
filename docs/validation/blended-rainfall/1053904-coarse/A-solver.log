@@ -1,0 +1,130 @@
+
+------------ Welcome to SFINCS ------------
+
+  @@@@@  @@@@@@@ @@ @@  @@   @@@@   @@@@@
+ @@@ @@@ @@@@@@@ @@ @@@ @@ @@@@@@@ @@@ @@@
+ @@@     @@      @@ @@@ @@ @@   @@ @@@
+  @@@@@  @@@@@@  @@ @@@@@@ @@       @@@@@
+     @@@ @@      @@ @@ @@@ @@   @@     @@@
+ @@@ @@@ @@      @@ @@  @@  @@@@@@ @@@ @@@
+  @@@@@  @@      @@ @@   @   @@@@   @@@@@
+
+              ..............
+          ......:@@@@@@@@:......
+       ..::::..@@........@@.:::::..
+     ..:::::..@@..::..::..@@.::::::..
+    .::::::..@@............@@.:::::::.
+   .::::::..@@..............@@.:::::::.
+  .::::::::..@@............@@..::::::::.
+ .:::::::::...@@.@..@@..@.@@..::::::::::.
+ .:::::::::...:@@@..@@..@@@:..:::::::::..
+ ............@@.@@..@@..@@.@@............
+ ^^^~~^^~~^^@@..............@@^^^~^^^~~^^
+ .::::::::::@@..............@@.:::::::::.
+  .......:.@@.....@.....@....@@.:.......
+   .::....@@......@.@@@.@....@@.....::.
+    .:::~@@.:...:.@@...@@.:.:.@@~::::.
+     .::~@@@@@@@@@@.....@@@@@@@@@~::.
+       ..:~~~~~~~:.......:~~~~~~~:..
+          ......................
+              ..............
+
+------------------------------------------
+
+By running a SFINCS pre-compiled executable
+provided by Deltares, you accept the
+conditions of the Deltares SFINCS FreeWare
+Software License Agreement, see:
+https://download.deltares.nl/sfincs
+
+------------------------------------------
+
+Build-Revision: $Rev: v2.5.0-beta Hautacam
+Build-Date: $Date: 2026-10-08
+
+------ Preparing model simulation --------
+
+Reading input file ...
+Info    : input grid interpreted as projected coordinates
+Info    : advection scheme : first-order upwind
+Reading meteo data ...
+Info    : reading NetCDF rainfall netampr file
+Info    : reading FEWS compatible NetCDF type precipitation input
+Preparing domain ...
+Info    : using regular mesh
+Info    : turning on precipitation
+Info    : using gridded meteo data
+Info    : reading index file sfincs.ind
+Info    : reading mask file : sfincs.msk
+------------------------------------------
+Computational mesh
+------------------------------------------
+Number of active z points      :     29685
+Number of active u/v points    :     57891
+Info    : viscosity - nuvisc  =  0.100E+01
+Info   : reading sub-grid netCDF file
+Info    : number of subgrid levels : 10
+Info    : turning on infiltration (via Curve Number method - A)
+Info    : reading scs file sfincs.scs
+Info    : reading discharges
+
+------------------------------------------
+Processes
+------------------------------------------
+Subgrid topography   : yes
+Quadtree refinement  : no
+Advection            : yes
+Viscosity            : yes
+Coriolis             : yes
+Wind                 : no
+Atmospheric pressure : no
+Precipitation        : yes
+Infiltration         : yes
+SnapWave             : no
+Wave paddles         : no
+------------------------------------------
+
+Initializing output ...
+
+---------- Starting simulation -----------
+---- Using 2 of 2 available threads ----
+
+   0% complete,       - s remaining ...
+   5% complete,    74.8 s remaining ...
+  10% complete,    46.4 s remaining ...
+  15% complete,    45.8 s remaining ...
+  20% complete,    39.8 s remaining ...
+  25% complete,    40.7 s remaining ...
+  30% complete,    32.9 s remaining ...
+  35% complete,    27.7 s remaining ...
+  40% complete,    25.7 s remaining ...
+  45% complete,    29.8 s remaining ...
+  50% complete,    27.4 s remaining ...
+  55% complete,    25.3 s remaining ...
+  60% complete,    22.4 s remaining ...
+  65% complete,    21.1 s remaining ...
+  70% complete,    18.2 s remaining ...
+  75% complete,    16.3 s remaining ...
+  80% complete,    14.9 s remaining ...
+  85% complete,    12.4 s remaining ...
+  90% complete,     8.9 s remaining ...
+  95% complete,     4.4 s remaining ...
+ 100% complete,     0.0 s remaining ...
+
+---------- Simulation finished -----------
+
+ Total time                   :     86.214
+ Time in input                :      0.257
+ Time in simulation           :     85.957 (100.0%)
+ Time in meteo fields         :      0.067 (  0.1%)
+ Time in meteo forcing        :     16.592 ( 19.3%)
+ Time in boundaries           :      0.051 (  0.1%)
+ Time in momentum             :     27.349 ( 31.8%)
+ Time in discharges           :      6.201 (  7.2%)
+ Time in infiltration         :     13.136 ( 15.3%)
+ Time in continuity           :     10.402 ( 12.1%)
+ Time in output               :     12.136 ( 14.1%)
+
+ Average time step (s)  :     10.203
+
+----------- Closing off SFINCS -----------
