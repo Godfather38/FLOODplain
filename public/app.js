@@ -1060,7 +1060,7 @@ document.querySelector('[data-home]').onclick=()=>map.fitBounds(allBounds,{paddi
 const liveMap=mountLiveMap(map,{refresh:()=>check(),observations:liveObservations,embedded:true});
 // The Map tab in a maps-app layout, with the 2D and 3D model layers (map-app.js).
 const mapApp=mountMapApp({L,map,baseMaps,routeLayer:layer,liveLayer:liveObservations,roadForecast:()=>data?.sfincs,
-  fitRoutes:(opts)=>allRoutes.length&&map.fitBounds(L.geoJSON({type:'FeatureCollection',features:allRoutes}).getBounds(),opts),
+  fitRoutes:(opts)=>allBounds&&map.fitBounds(allBounds,opts),
   targets:()=>[...FAILURE_POINTS.map((fp)=>({kind:'crossing',id:fp.id,name:fp.short??fp.name,lat:fp.lat,lon:fp.lon})),...PLACES.map((p)=>({kind:'place',name:p.name,lat:p.lat,lon:p.lon}))],
   openCrossing:(id)=>{mapCrossing=id;drawMap(where());revealCrossing();},points:FAILURE_POINTS});
 let allBounds;
@@ -1076,7 +1076,9 @@ function stretchAround(coords, lat, lon, m) {
   return runs.filter((r) => r.length > 1);
 }
 let mapCameraSet=false;
-addEventListener('map-score-frame',()=>{if(view&&where().screen==='map')drawMap(where());});
+const crossingPins=L.layerGroup();
+map.on('moveend zoomend',()=>{if(view&&where().screen==='map')drawCrossingPins(where());});
+addEventListener('map-score-frame',()=>{if(view&&where().screen==='map')drawCrossingPins(where());});
 // The Map tab's own choice of route and crossing, as on the 3D map page's routes panel.
 let mapRoute = null, mapCrossing = null;
 function renderMapRoutes() {
@@ -1119,12 +1121,51 @@ function revealCrossing() {
   if (!side.classList.contains('mapp-panel-body') && matchMedia('(max-width: 899px)').matches) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
   else side.scrollTo({ top: card.offsetTop - side.offsetTop - 16, behavior: 'smooth' });
 }
+function drawCrossingPins(w){
+  if(!view||document.getElementById('map').hidden)return;
+  const onMap=w.screen==='map',mappedRoutes=routeFeatures;
+  const focus=onMap?mapRoute:w.route??view.rec.best.id;
+  crossingPins.clearLayers();
+  if(!layer.hasLayer(crossingPins))layer.addLayer(crossingPins);
+  // Keep every mapped junction in the selected area visible across route views.
+  const pinRoutes=onMap?allRoutes:mappedRoutes;
+  const inArea = new Set(pinRoutes.map((f) => f.properties.id));
+  const scoreFor=fp=>onMap?mapApp.scoreAtFrame(fp.id,pointScore(view.fpResults[fp.id])):pointScore(view.fpResults[fp.id]);
+  let visible = FAILURE_POINTS.filter(fp => fp.routes.some(rid => inArea.has(rid)));
+  if(onMap){
+    const size=map.getSize(),occupied=[];
+    // Existing 32x40 teardrop footprint, anchored at [16,40], plus its shadow.
+    visible=visible.sort((a,b)=>(scoreFor(b)??2.5)-(scoreFor(a)??2.5)||a.id.localeCompare(b.id)).filter(fp=>{
+      const p=map.latLngToContainerPoint([fp.lat,fp.lon]),box={l:p.x-18,r:p.x+18,t:p.y-42,b:p.y+2};
+      if(box.r<0||box.l>size.x||box.b<0||box.t>size.y)return false;
+      if(occupied.some(o=>box.l<o.r&&box.r>o.l&&box.t<o.b&&box.b>o.t))return false;
+      occupied.push(box);return true;
+    });
+  }
+  for (const fp of visible) {
+    const s = scoreFor(fp);
+    for (const rid of fp.routes.filter((x) => inArea.has(x))) {
+      for (const line of lineCoords(pinRoutes.find((f) => f.properties.id === rid).geometry)) {
+        for (const run of stretchAround(line, fp.lat, fp.lon, fp.kind === 'road' ? 2500 : 450)) {
+          // A white edge keeps the rating colour apart from the blue route under it.
+          L.polyline(run, { color: '#fff', weight: (rid === focus ? 9 : 5) + 3, opacity: 0.9, lineCap: 'round', interactive: false }).addTo(crossingPins);
+          L.polyline(run, { color: COLOR[Math.floor(s)] ?? UNKNOWN_COLOR, weight: rid === focus ? 9 : 5, opacity: 0.95, lineCap: 'round', interactive: false }).addTo(crossingPins);
+        }
+      }
+    }
+    const rid = fp.routes.includes(focus) ? focus : fp.routes.find((x) => inArea.has(x));
+    // Drop pins as on the 3D map, in the rating's colour with its number.
+    L.marker([fp.lat, fp.lon], { color: COLOR[Math.floor(s)] ?? UNKNOWN_COLOR, title: onMap ? `${fp.short}: current map context, ${s ?? "unavailable"}` : fp.short, alt: fp.short, riseOnHover: true, icon: L.divIcon({ className: '', html: `<div class="pin drop-pin ${s ? `s${Math.floor(s)}` : 'sq'}${fp.id === mapCrossing ? ' open' : ''}"><span class="glyph">${s ?? '?'}</span></div>`, iconSize: [32, 40], iconAnchor: [16, 40] }) })
+      .on('click', () => { if (onMap) { mapCrossing = fp.id; drawMap(w); revealCrossing(); } else location.hash = `#/r/${rid}/${fp.id}`; })
+      .addTo(crossingPins);
+  }
+}
 function drawMap(w) {
   if ($('#map').hidden) return;
   map.invalidateSize();
   layer.clearLayers();
   const onMap = w.screen === 'map';
-  const mappedRoutes=onMap?allRoutes:routeFeatures;
+  const mappedRoutes=routeFeatures;
   if (!onMap) mapCrossing = null;
   if (mapRoute && !mappedRoutes.some((f) => f.properties.id === mapRoute)) mapRoute = null;
   // Routes in blue as on the 3D map: the chosen one darker and wider, the rest lighter beside it.
@@ -1134,29 +1175,10 @@ function drawMap(w) {
     L.geoJSON(f, { style: { color: on ? '#0b5cad' : focus ? '#8fb1d6' : '#2f76c4', weight: on ? 6 : 4, opacity: 0.9, lineCap: 'round', lineJoin: 'round' }, interactive: false }).addTo(layer);
   }
   // The fixed places: valley hub and the two I-10 exits.
-  for (const pl of PLACES.filter((x) => onMap || (x.area ?? 'avra') === area)) {
+  for (const pl of PLACES.filter((x) => (x.area ?? 'avra') === area)) {
     L.marker([pl.lat, pl.lon], { icon: L.divIcon({ className: 'place-pin', html: `<span class="place ${pl.side ?? 'right'}">${esc(pl.name)}</span>`, iconSize: [0, 0] }), interactive: false }).addTo(layer);
   }
-  // Keep every mapped junction in the selected area visible across route views.
-  const inArea = new Set(mappedRoutes.map((f) => f.properties.id));
-  const visible = FAILURE_POINTS.filter(fp => fp.routes.some(rid => inArea.has(rid)));
-  for (const fp of visible) {
-    const s = onMap ? mapApp.scoreAtFrame(fp.id) : pointScore(view.fpResults[fp.id]);
-    for (const rid of fp.routes.filter((x) => inArea.has(x))) {
-      for (const line of lineCoords(mappedRoutes.find((f) => f.properties.id === rid).geometry)) {
-        for (const run of stretchAround(line, fp.lat, fp.lon, fp.kind === 'road' ? 2500 : 450)) {
-          // A white edge keeps the rating colour apart from the blue route under it.
-          L.polyline(run, { color: '#fff', weight: (rid === focus ? 9 : 5) + 3, opacity: 0.9, lineCap: 'round', interactive: false }).addTo(layer);
-          L.polyline(run, { color: COLOR[Math.floor(s)] ?? UNKNOWN_COLOR, weight: rid === focus ? 9 : 5, opacity: 0.95, lineCap: 'round', interactive: false }).addTo(layer);
-        }
-      }
-    }
-    const rid = fp.routes.includes(focus) ? focus : fp.routes.find((x) => inArea.has(x));
-    // Drop pins as on the 3D map, in the rating's colour with its number.
-    L.marker([fp.lat, fp.lon], { color: COLOR[Math.floor(s)] ?? UNKNOWN_COLOR, title: onMap ? `${fp.short}: selected model frame, ${s ?? "unavailable"}` : fp.short, alt: fp.short, riseOnHover: true, icon: L.divIcon({ className: '', html: `<div class="pin drop-pin ${s ? `s${Math.floor(s)}` : 'sq'}${fp.id === mapCrossing ? ' open' : ''}"><span class="glyph">${s ?? '?'}</span></div>`, iconSize: [32, 40], iconAnchor: [16, 40] }) })
-      .on('click', () => { if (onMap) { mapCrossing = fp.id; drawMap(w); revealCrossing(); } else location.hash = `#/r/${rid}/${fp.id}`; })
-      .addTo(layer);
-  }
+  drawCrossingPins(w);
   // Official closures, whether or not a route uses them, near this area's routes.
   const areaBounds = L.latLngBounds(mappedRoutes.flatMap((f) => lineCoords(f.geometry).flat().map(([lon, lat]) => [lat, lon]))).pad(0.1);
   for (const c of view.closedLines) {
@@ -1184,7 +1206,8 @@ function drawMap(w) {
   } else if (w.screen === 'route') {
     map.fitBounds(L.geoJSON(mappedRoutes.find((f) => f.properties.id === w.route)).getBounds(), opts);
   } else if(w.screen!=='map'||!mapCameraSet) {
-    map.fitBounds(onMap?L.geoJSON({type:'FeatureCollection',features:allRoutes}).getBounds():allBounds, w.screen==='map' ? mapApp.padding() : opts);
+    if(onMap)mapCameraSet=true;
+    map.fitBounds(allBounds, w.screen==='map' ? mapApp.padding() : opts);
     // The Map screen keeps wherever the driver moved it after this first fit.
     if(w.screen==='map')mapCameraSet=true;
   }

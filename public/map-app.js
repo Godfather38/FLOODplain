@@ -555,6 +555,8 @@ export function mountMapApp({L,map,baseMaps,routeLayer,liveLayer,fitRoutes,targe
  paintDiag();
 
  function sync(){
+  // Keep the existing Routes switch authoritative on the 2D Map, independent of the legacy renderer.
+  if(location.hash==='#/map'&&!in3d()){if(st.routes)map.addLayer(routeLayer);else map.removeLayer(routeLayer);}
   const radarContext=location.hash==='#/map'&&!in3d()&&st.base!=='terrain'&&RUNS.find(r=>r.id===st.run)?.live;
   observedRadar.context(!!radarContext,'Latest radar is available on the live 2D map; hidden for saved runs, terrain detail and 3D.');
   const terrainOn=st.base==='terrain'&&!in3d();
@@ -647,12 +649,17 @@ export function mountMapApp({L,map,baseMaps,routeLayer,liveLayer,fitRoutes,targe
  return{
   // Bring a crossing's card into view: beside the map, or up from the bottom on a phone.
   reveal(){setTab('routes');if(phone())setSheet(true);else setCollapsed(false);},
-  scoreAtFrame(id){
+  scoreAtFrame(id,currentScore=null){
+   const live=RUNS.find(r=>r.id===st.run)?.live;
+   const time=sim.run?.def.id===st.run?sim.time():null;
+   // Current readings are valid fallback only for the current live context, never a saved/future hour.
+   const fallback=live&&(time==null||Math.abs(time-Date.now())<=30*60000)?currentScore:null;
    const c=crossings?.find(c=>c.fp.id===id),h=Math.round(sim.clock);
-   if(!sim.run||sim.run.def.id!==st.run||crossingsRun!==sim.run||st.base==='terrain'||!['2d','aggregate'].includes(st.model)||!c?.inside||!Number.isFinite(c.road?.m))return null;
-   const over=c.over?.[h];if(over!==-Infinity&&!Number.isFinite(over))return null;
+   if(!sim.run||sim.run.def.id!==st.run||crossingsRun!==sim.run||st.base==='terrain'||!['2d','aggregate'].includes(st.model)||!c?.inside||!Number.isFinite(c.road?.m))return fallback;
+   const over=c.over?.[h];if(over!==-Infinity&&!Number.isFinite(over))return fallback;
    const depth=Math.max(0,over);
-   return riskScore(roadForecastPoint(id,{maxOver:depth,level:levelFor(depth),time:sim.run.times[h]}));
+   const modelScore=riskScore(roadForecastPoint(id,{maxOver:depth,level:levelFor(depth),time:sim.run.times[h]}));
+   return fallback==null?modelScore:Math.max(modelScore,fallback);
   },
   panelBody:body,padding,
   refreshSearch:fillSearch,
