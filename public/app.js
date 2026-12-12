@@ -1060,7 +1060,7 @@ document.querySelector('[data-home]').onclick=()=>map.fitBounds(allBounds,{paddi
 const liveMap=mountLiveMap(map,{refresh:()=>check(),observations:liveObservations,embedded:true});
 // The Map tab in a maps-app layout, with the 2D and 3D model layers (map-app.js).
 const mapApp=mountMapApp({L,map,baseMaps,routeLayer:layer,liveLayer:liveObservations,roadForecast:()=>data?.sfincs,
-  fitRoutes:(opts)=>allBounds&&map.fitBounds(allBounds,opts),
+  fitRoutes:(opts)=>allRoutes.length&&map.fitBounds(L.geoJSON({type:'FeatureCollection',features:allRoutes}).getBounds(),opts),
   targets:()=>[...FAILURE_POINTS.map((fp)=>({kind:'crossing',id:fp.id,name:fp.short??fp.name,lat:fp.lat,lon:fp.lon})),...PLACES.map((p)=>({kind:'place',name:p.name,lat:p.lat,lon:p.lon}))],
   openCrossing:(id)=>{mapCrossing=id;drawMap(where());revealCrossing();},points:FAILURE_POINTS});
 let allBounds;
@@ -1076,6 +1076,7 @@ function stretchAround(coords, lat, lon, m) {
   return runs.filter((r) => r.length > 1);
 }
 let mapCameraSet=false;
+addEventListener('map-score-frame',()=>{if(view&&where().screen==='map')drawMap(where());});
 // The Map tab's own choice of route and crossing, as on the 3D map page's routes panel.
 let mapRoute = null, mapCrossing = null;
 function renderMapRoutes() {
@@ -1123,25 +1124,26 @@ function drawMap(w) {
   map.invalidateSize();
   layer.clearLayers();
   const onMap = w.screen === 'map';
+  const mappedRoutes=onMap?allRoutes:routeFeatures;
   if (!onMap) mapCrossing = null;
-  if (mapRoute && !routeFeatures.some((f) => f.properties.id === mapRoute)) mapRoute = null;
+  if (mapRoute && !mappedRoutes.some((f) => f.properties.id === mapRoute)) mapRoute = null;
   // Routes in blue as on the 3D map: the chosen one darker and wider, the rest lighter beside it.
   const focus = onMap ? mapRoute : w.route ?? view.rec.best.id;
-  for (const f of [...routeFeatures].sort((a, b) => (a.properties.id === focus) - (b.properties.id === focus))) {
+  for (const f of [...mappedRoutes].sort((a, b) => (a.properties.id === focus) - (b.properties.id === focus))) {
     const on = f.properties.id === focus;
     L.geoJSON(f, { style: { color: on ? '#0b5cad' : focus ? '#8fb1d6' : '#2f76c4', weight: on ? 6 : 4, opacity: 0.9, lineCap: 'round', lineJoin: 'round' }, interactive: false }).addTo(layer);
   }
   // The fixed places: valley hub and the two I-10 exits.
-  for (const pl of PLACES.filter((x) => (x.area ?? 'avra') === area)) {
+  for (const pl of PLACES.filter((x) => onMap || (x.area ?? 'avra') === area)) {
     L.marker([pl.lat, pl.lon], { icon: L.divIcon({ className: 'place-pin', html: `<span class="place ${pl.side ?? 'right'}">${esc(pl.name)}</span>`, iconSize: [0, 0] }), interactive: false }).addTo(layer);
   }
   // Keep every mapped junction in the selected area visible across route views.
-  const inArea = new Set(routeFeatures.map((f) => f.properties.id));
+  const inArea = new Set(mappedRoutes.map((f) => f.properties.id));
   const visible = FAILURE_POINTS.filter(fp => fp.routes.some(rid => inArea.has(rid)));
   for (const fp of visible) {
-    const s = pointScore(view.fpResults[fp.id]);
+    const s = onMap ? mapApp.scoreAtFrame(fp.id) : pointScore(view.fpResults[fp.id]);
     for (const rid of fp.routes.filter((x) => inArea.has(x))) {
-      for (const line of lineCoords(routeFeatures.find((f) => f.properties.id === rid).geometry)) {
+      for (const line of lineCoords(mappedRoutes.find((f) => f.properties.id === rid).geometry)) {
         for (const run of stretchAround(line, fp.lat, fp.lon, fp.kind === 'road' ? 2500 : 450)) {
           // A white edge keeps the rating colour apart from the blue route under it.
           L.polyline(run, { color: '#fff', weight: (rid === focus ? 9 : 5) + 3, opacity: 0.9, lineCap: 'round', interactive: false }).addTo(layer);
@@ -1151,12 +1153,12 @@ function drawMap(w) {
     }
     const rid = fp.routes.includes(focus) ? focus : fp.routes.find((x) => inArea.has(x));
     // Drop pins as on the 3D map, in the rating's colour with its number.
-    L.marker([fp.lat, fp.lon], { color: COLOR[Math.floor(s)] ?? UNKNOWN_COLOR, title: fp.short, alt: fp.short, riseOnHover: true, icon: L.divIcon({ className: '', html: `<div class="pin drop-pin ${s ? `s${Math.floor(s)}` : 'sq'}${fp.id === mapCrossing ? ' open' : ''}"><span class="glyph">${s ?? '?'}</span></div>`, iconSize: [32, 40], iconAnchor: [16, 40] }) })
+    L.marker([fp.lat, fp.lon], { color: COLOR[Math.floor(s)] ?? UNKNOWN_COLOR, title: onMap ? `${fp.short}: selected model frame, ${s ?? "unavailable"}` : fp.short, alt: fp.short, riseOnHover: true, icon: L.divIcon({ className: '', html: `<div class="pin drop-pin ${s ? `s${Math.floor(s)}` : 'sq'}${fp.id === mapCrossing ? ' open' : ''}"><span class="glyph">${s ?? '?'}</span></div>`, iconSize: [32, 40], iconAnchor: [16, 40] }) })
       .on('click', () => { if (onMap) { mapCrossing = fp.id; drawMap(w); revealCrossing(); } else location.hash = `#/r/${rid}/${fp.id}`; })
       .addTo(layer);
   }
   // Official closures, whether or not a route uses them, near this area's routes.
-  const areaBounds = L.latLngBounds(routeFeatures.flatMap((f) => lineCoords(f.geometry).flat().map(([lon, lat]) => [lat, lon]))).pad(0.1);
+  const areaBounds = L.latLngBounds(mappedRoutes.flatMap((f) => lineCoords(f.geometry).flat().map(([lon, lat]) => [lat, lon]))).pad(0.1);
   for (const c of view.closedLines) {
     if (!c.coords.some((q) => areaBounds.contains(q))) continue;
     L.polyline(c.coords, { color: '#fff', weight: 11, opacity: 0.9, interactive: false }).addTo(layer);
@@ -1180,9 +1182,9 @@ function drawMap(w) {
     if (pts.length > 1) map.fitBounds(pts, { padding: [40, 40], maxZoom: 14, animate: false });
     else map.setView(pts[0], 15, { animate: false });
   } else if (w.screen === 'route') {
-    map.fitBounds(L.geoJSON(routeFeatures.find((f) => f.properties.id === w.route)).getBounds(), opts);
+    map.fitBounds(L.geoJSON(mappedRoutes.find((f) => f.properties.id === w.route)).getBounds(), opts);
   } else if(w.screen!=='map'||!mapCameraSet) {
-    map.fitBounds(allBounds, w.screen==='map' ? mapApp.padding() : opts);
+    map.fitBounds(onMap?L.geoJSON({type:'FeatureCollection',features:allRoutes}).getBounds():allBounds, w.screen==='map' ? mapApp.padding() : opts);
     // The Map screen keeps wherever the driver moved it after this first fit.
     if(w.screen==='map')mapCameraSet=true;
   }
