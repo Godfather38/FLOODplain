@@ -569,7 +569,10 @@ function computeVerdicts_(forceRefresh = false) {
   // If TransView is down, keep using its last answer for up to six hours and say how old it is.
   const lastGood = roadEvents ? null : JSON.parse(cache.get('roadevents_good') || 'null');
   const eventsForRating = roadEvents || (lastGood && lastGood.events) || null;
-  bestEffortHealth_('legacy-health', () => noteHealth_({ usgs: sites.some((s) => usgs[s]), county: parseCountyClosures(closures).complete, rain: !!rain, stream: !!stream, weather: !!nws, transview: !!roadEvents }, now));
+  // ?feed=health (and the GitHub service check) asks whether each source answered. A readable county
+  // list with an incomplete record is answering; that gap is reported by the expected-input check
+  // and as "County data is incomplete" in texts, not as an outage.
+  bestEffortHealth_('legacy-health', () => noteHealth_({ usgs: sites.some((s) => usgs[s]), county: parseCountyClosures(closures).points !== null, rain: !!rain, stream: !!stream, weather: !!nws, transview: !!roadEvents }, now));
   const alert = rain && stream ? alertSnapshot(rain.data, stream.data, now) : null;
   const out = {};
   for (const id of AREA_IDS) {
