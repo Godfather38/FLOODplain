@@ -9,3 +9,4 @@ apps-script/Secrets.gs
 worker/.dev.vars*
 
 .rainfall-runs/
+tools/closure/cache/
