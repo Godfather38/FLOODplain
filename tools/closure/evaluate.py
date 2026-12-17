@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+"""Score every one-hour closure model the same way, on storms it never saw.
+
+    python tools/closure/evaluate.py            # writes tools/closure/results.json
+
+The split is by storm season, never by row: neighbouring hours of one storm are near copies
+of each other, so a random row split lets a model "see" the test storm in training and look
+far better than it is. Seasons 2020-2024 are for building and choosing (each one held out in
+turn); 2025 and 2026 are locked and only scored at the end.
+
+Every model gets the same rows, the same closures to find and the same scoring:
+  Brier (lower is better) and its skill over always guessing the training rate,
+  average precision (how well the real closures rank above everything else),
+  and, at the alarm level each model picked on the build seasons, hits, misses and false alarms.
+Needs numpy and scikit-learn.
+"""
+import json, sys
+from pathlib import Path
+import numpy as np
+from sklearn.ensemble import HistGradientBoostingClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import average_precision_score, brier_score_loss, roc_auc_score
+from dataset import FEATURES, build
+
+HERE = Path(__file__).resolve().parent
+TEST_YEARS = (2025, 2026)
+SEED = 7
+F = {f: i for i, f in enumerate(FEATURES)}
+NO_FLASH = [f for f in FEATURES if not f.startswith('flash')]
+PHYSICAL = [f for f in FEATURES if not f.startswith(('county', 'caution'))]
+
+# Saved production weights (public/closure-status-model.js)
+SAVED = json.loads((HERE.parents[1] / 'public/closure-status-model.js').read_text().split('freeze(', 1)[1].rsplit(');', 1)[0])
+
+
+def train_rows(idx, y, rng, keep_neg=0.1):
+    """All closures plus a tenth of the rest, weighted back up, so trees train in minutes."""
+    neg = idx[~y[idx]]
+    pick = np.concatenate([idx[y[idx]], rng.choice(neg, int(len(neg) * keep_neg), replace=False)])
+    w = np.where(y[pick], 1.0, 1 / keep_neg)
+    return pick, w
+
+
+def point_history(point, day, y, idx, n_points):
+    """How many days each point was reported closed, counted only from training rows."""
+    sel = idx[y[idx]]
+    pairs = np.unique(np.stack([point[sel], day[sel]], 1), axis=0)
+    return np.bincount(pairs[:, 0], minlength=n_points).astype(np.float32)
+
+
+def fit_predict(name, t, tr, te, rng):
+    X, y = t['X'], t['y']
+    if name == 'always the training rate':
+        return np.full(len(te), y[tr].mean())
+    if name.startswith('rain rule') or name.startswith('FLASH rule'):
+        col = {'rain rule (3 h)': 'rain_3h_near', 'rain rule (1 h)': 'rain_1h_near',
+               'FLASH rule (CREST flow)': 'flash_crest_near', 'FLASH rule (rain / guidance)': 'flash_ffg_near'}[name]
+        x = np.nan_to_num(X[:, F[col]])
+        cuts = np.unique(np.quantile(x[tr][x[tr] > 0], np.linspace(0, .999, 200))) if (x[tr] > 0).any() else [1]
+        best = max(cuts, key=lambda c: csi(y[tr], x[tr] >= c))
+        above, below = y[tr][x[tr] >= best].mean(), y[tr][x[tr] < best].mean()
+        return np.where(x[te] >= best, above, below)
+    if name == 'saved gauge model (live now)':
+        g = X[:, [F['gauge_flow'], F['gauge_rise']]]
+        z = SAVED['intercept'] + sum((g[:, i] - SAVED['mean'][i]) / SAVED['scale'][i] * SAVED['coef'][i] for i in range(2))
+        p = 1 / (1 + np.exp(-np.clip(z, -30, 30)))
+        return np.where(np.isnan(p), y[tr].mean(), p)[te]
+    if name == 'gauge logistic, refit':
+        g = np.nan_to_num(X[:, [F['gauge_flow'], F['gauge_rise']]])
+        pick, w = train_rows(tr, y, rng)
+        m = LogisticRegression(max_iter=1000).fit(g[pick], y[pick], sample_weight=w)
+        return m.predict_proba(g[te])[:, 1]
+    cols = {'boosted trees, all inputs': FEATURES, 'boosted trees, no FLASH': NO_FLASH,
+            'boosted trees, weather and gauges only': PHYSICAL}[name]
+    hist = point_history(t['point'], t['day'], y, tr, len(t['ids']))
+    Z = np.column_stack([X[:, [F[c] for c in cols]], hist[t['point']]])
+    pick, w = train_rows(tr, y, rng)
+    m = HistGradientBoostingClassifier(max_depth=3, learning_rate=0.05, max_iter=300, min_samples_leaf=200,
+                                       l2_regularization=1.0, random_state=SEED).fit(Z[pick], y[pick], sample_weight=w)
+    return m.predict_proba(Z[te])[:, 1]
+
+
+def csi(y, alarm):
+    hit = (y & alarm).sum(); miss = (y & ~alarm).sum(); fa = (~y & alarm).sum()
+    return hit / max(1, hit + miss + fa)
+
+
+def score(y, p, cut, base):
+    alarm = p >= cut
+    hit = int((y & alarm).sum()); miss = int((y & ~alarm).sum()); fa = int((~y & alarm).sum())
+    b = brier_score_loss(y, p); b0 = brier_score_loss(y, np.full(len(y), base))
+    return {'rows': int(len(y)), 'closures': int(y.sum()), 'brier': b, 'brier_skill': 1 - b / b0,
+            'avg_precision': float(average_precision_score(y, p)), 'roc_auc': float(roc_auc_score(y, p)),
+            'alarm_level': float(cut), 'hits': hit, 'misses': miss, 'false_alarms': fa,
+            'csi': hit / max(1, hit + miss + fa)}
+
+
+MODELS = ['always the training rate', 'rain rule (1 h)', 'rain rule (3 h)', 'FLASH rule (CREST flow)',
+          'FLASH rule (rain / guidance)', 'saved gauge model (live now)', 'gauge logistic, refit',
+          'boosted trees, weather and gauges only', 'boosted trees, no FLASH', 'boosted trees, all inputs']
+
+
+def best_cut(y, p):
+    cuts = np.unique(np.quantile(p, np.linspace(0.9, 0.99999, 300)))
+    return float(max(cuts, key=lambda c: csi(y, p >= c)))
+
+
+def main():
+    t = build()
+    y, year = t['y'], t['year']
+    rng = np.random.default_rng(SEED)
+    dev_years = sorted(set(year) - set(TEST_YEARS))
+    dev = np.flatnonzero(~np.isin(year, TEST_YEARS)); test = np.flatnonzero(np.isin(year, TEST_YEARS))
+    print(f'{len(y):,} point-hours, {int(y.sum())} closure reports within the hour; '
+          f'build seasons {dev_years}: {int(y[dev].sum())}, locked {list(TEST_YEARS)}: {int(y[test].sum())}', file=sys.stderr)
+    results = {'rows': int(len(y)), 'closures': int(y.sum()), 'features': FEATURES, 'models': {}}
+    for name in MODELS:
+        # 1. Each build season held out in turn; alarm level picked from those held-out guesses.
+        oof = np.zeros(len(dev))
+        for yr in dev_years:
+            te = np.flatnonzero(year[dev] == yr); tr = np.flatnonzero(year[dev] != yr)
+            oof[te] = fit_predict(name, t, dev[tr], dev[te], rng)
+        cut = best_cut(y[dev], oof)
+        # 2. Train on every build season, score once on the locked seasons.
+        p = fit_predict(name, t, dev, test, rng)
+        results['models'][name] = {'build_seasons': score(y[dev], oof, cut, y[dev].mean()),
+                                   'locked_seasons': score(y[test], p, cut, y[dev].mean())}
+        r = results['models'][name]['locked_seasons']
+        print(f"{name:42s} brier skill {r['brier_skill']:+.3f}  AP {r['avg_precision']:.3f}  "
+              f"hits {r['hits']:4d} misses {r['misses']:4d} false alarms {r['false_alarms']:6d}", file=sys.stderr)
+    # The leak, shown: the same trees scored on a random row split of the build seasons.
+    perm = rng.permutation(dev); half = len(perm) // 5
+    p = fit_predict('boosted trees, all inputs', t, perm[half:], perm[:half], rng)
+    results['random_row_split_demo'] = score(y[perm[:half]], p, best_cut(y[perm[:half]], p), y[perm[half:]].mean())
+    print('random row split (leaky):', {k: round(v, 3) for k, v in results['random_row_split_demo'].items() if isinstance(v, float)}, file=sys.stderr)
+    (HERE / 'results.json').write_text(json.dumps(results, indent=1))
+
+
+if __name__ == '__main__':
+    main()
