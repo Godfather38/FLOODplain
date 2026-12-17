@@ -87,6 +87,7 @@ def build():
             changes.setdefault(h['parent'], []).append((h['time'] / 1000, status_class(h['status'])))
     state = np.zeros((H, P), np.int8)            # status in effect at the hour
     closes = np.zeros((H, P), bool)              # a Closed report in the next hour
+    closes3 = np.zeros((H, P), bool)             # ... or in the next three hours
     created = np.array([(closures[i]['created'] or 0) / 1000 for i in ids])
     for k, pid in enumerate(ids):
         ch = sorted(changes.get(pid, []))
@@ -99,6 +100,7 @@ def build():
         a = np.searchsorted(closed_times, hours, side='right')
         b = np.searchsorted(closed_times, hours + HOUR, side='right')
         closes[:, k] = b > a
+        closes3[:, k] = np.searchsorted(closed_times, hours + 3 * HOUR, side='right') > a
 
     # Rain over the last 3 hours, and the hour before, by looking up the earlier rows.
     pos = {h: i for i, h in enumerate(hours)}
@@ -144,7 +146,8 @@ def build():
     day = np.array([datetime.fromtimestamp(h, AZ).date().toordinal() for h in hours])[hh]
     year = np.array([datetime.fromtimestamp(h, AZ).year for h in hours])[hh]
     raw = {'flow': flow[hh, pp], 'rise': rise[hh, pp]}
-    return {'X': X, 'y': y, 'hour': hours[hh], 'point': pp, 'day': day, 'year': year, 'ids': ids, 'raw': raw}
+    return {'X': X, 'y': y, 'y3': closes3[hh, pp], 'hour': hours[hh], 'point': pp, 'day': day, 'year': year,
+            'ids': ids, 'lat': lat, 'lon': lon, 'raw': raw}
 
 
 if __name__ == '__main__':

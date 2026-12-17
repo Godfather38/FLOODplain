@@ -10,3 +10,4 @@ worker/.dev.vars*
 
 .rainfall-runs/
 tools/closure/cache/
+tools/closure/data/mrms-*.npz

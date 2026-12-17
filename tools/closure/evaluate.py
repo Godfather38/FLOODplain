@@ -56,6 +56,8 @@ def fit_predict(name, t, tr, te, rng):
         col = {'rain rule (3 h)': 'rain_3h_near', 'rain rule (1 h)': 'rain_1h_near',
                'FLASH rule (CREST flow)': 'flash_crest_near', 'FLASH rule (rain / guidance)': 'flash_ffg_near'}[name]
         x = np.nan_to_num(X[:, F[col]])
+        if t.get('raw_scores'):
+            return x[te]
         cuts = np.unique(np.quantile(x[tr][x[tr] > 0], np.linspace(0, .999, 200))) if (x[tr] > 0).any() else [1]
         best = max(cuts, key=lambda c: csi(y[tr], x[tr] >= c))
         above, below = y[tr][x[tr] >= best].mean(), y[tr][x[tr] < best].mean()
@@ -114,7 +116,9 @@ def main():
     print(f'{len(y):,} point-hours, {int(y.sum())} closure reports within the hour; '
           f'build seasons {dev_years}: {int(y[dev].sum())}, locked {list(TEST_YEARS)}: {int(y[test].sum())}', file=sys.stderr)
     results = {'rows': int(len(y)), 'closures': int(y.sum()), 'features': FEATURES, 'models': {}}
-    for name in MODELS:
+    if '--practical-only' in sys.argv:   # keep the earlier model table, redo only the practical check
+        results = json.loads((HERE / 'results.json').read_text())
+    for name in ([] if '--practical-only' in sys.argv else MODELS):
         # 1. Each build season held out in turn; alarm level picked from those held-out guesses.
         oof = np.zeros(len(dev))
         for yr in dev_years:
@@ -129,11 +133,57 @@ def main():
         print(f"{name:42s} brier skill {r['brier_skill']:+.3f}  AP {r['avg_precision']:.3f}  "
               f"hits {r['hits']:4d} misses {r['misses']:4d} false alarms {r['false_alarms']:6d}", file=sys.stderr)
     # The leak, shown: the same trees scored on a random row split of the build seasons.
+    if '--practical-only' in sys.argv:
+        results['practical'] = practical(t, rng)
+        (HERE / 'results.json').write_text(json.dumps(results, indent=1))
+        return
     perm = rng.permutation(dev); half = len(perm) // 5
     p = fit_predict('boosted trees, all inputs', t, perm[half:], perm[:half], rng)
     results['random_row_split_demo'] = score(y[perm[:half]], p, best_cut(y[perm[:half]], p), y[perm[half:]].mean())
     print('random row split (leaky):', {k: round(v, 3) for k, v in results['random_row_split_demo'].items() if isinstance(v, float)}, file=sys.stderr)
+    results['practical'] = practical(t, rng)
     (HERE / 'results.json').write_text(json.dumps(results, indent=1))
+
+
+# Tucson metro box, the part of the county the app's routes run through.
+METRO = (32.18, 32.56, -111.50, -110.98)
+PRACTICAL = ['rain rule (3 h)', 'FLASH rule (CREST flow)', 'saved gauge model (live now)', 'boosted trees, all inputs']
+
+
+def practical(t, rng, catch=0.5):
+    """The question a driver cares about: if the app warns early enough to catch about half
+    of the closures it saw in the build seasons, how many locked-season closures does it warn
+    about ahead of time, and how many point-days does it warn about that never close?
+    Rules are scored on their raw value, not refit, so the alarm level is just a threshold."""
+    year = t['year']; dev = np.flatnonzero(~np.isin(year, TEST_YEARS)); test = np.flatnonzero(np.isin(year, TEST_YEARS))
+    lat, lon = t['lat'][t['point']], t['lon'][t['point']]
+    metro = (lat >= METRO[0]) & (lat <= METRO[1]) & (lon >= METRO[2]) & (lon <= METRO[3])
+    out = {}
+    for label, target in (('within 1 h', t['y']), ('within 3 h', t['y3'])):
+        tt = dict(t, y=target, raw_scores=True)
+        for name in PRACTICAL:
+            oof = np.zeros(len(dev))
+            for yr in sorted(set(year[dev])):
+                te = np.flatnonzero(year[dev] == yr); tr = np.flatnonzero(year[dev] != yr)
+                oof[te] = fit_predict(name, tt, dev[tr], dev[te], rng)
+            cut = float(np.quantile(oof[target[dev]], 1 - catch))
+            p = fit_predict(name, tt, dev, test, rng)
+            row = {}
+            for area, mask in (('county', np.ones(len(test), bool)), ('metro', metro[test])):
+                yt, alarm = target[test][mask], p[mask] >= cut
+                pt, dy = t['point'][test][mask], t['day'][test][mask]
+                closed_pd = set(zip(pt[yt], dy[yt]))
+                alarm_pd = set(zip(pt[alarm], dy[alarm]))
+                row[area] = {'closures': int(yt.sum()), 'warned': int((yt & alarm).sum()),
+                             'alarm_point_days': len(alarm_pd), 'alarm_point_days_no_closure': len(alarm_pd - closed_pd),
+                             'closure_point_days': len(closed_pd), 'avg_precision': float(average_precision_score(yt, p[mask])),
+                             'roc_auc': float(roc_auc_score(yt, p[mask]))}
+            out.setdefault(label, {})[name] = {'alarm_level': cut, **row}
+            c, m_ = row['county'], row['metro']
+            print(f"{label} {name:34s} county warned {c['warned']}/{c['closures']} false point-days {c['alarm_point_days_no_closure']} "
+                  f"AUC {c['roc_auc']:.3f} | metro warned {m_['warned']}/{m_['closures']} false point-days {m_['alarm_point_days_no_closure']} AUC {m_['roc_auc']:.3f}",
+                  file=sys.stderr)
+    return out
 
 
 if __name__ == '__main__':
