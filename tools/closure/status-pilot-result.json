@@ -1,0 +1,617 @@
+{
+  "target": "County recorded Open/Closed status one hour after issue, sampled at actual report times; NOT probability of any new closure in a window.",
+  "dataRole": "Exploratory retrospective pilot. Historical observation publication latency is not recorded. Report-selected sampling does not establish operational probability calibration.",
+  "features": [
+    "log1p USGS flow cfs",
+    "log1p positive USGS rise cfs/hour"
+  ],
+  "source": "Existing train-closure.mjs regularized logistic algorithm, adapted to actual binary status labels, unweighted loss; existing learnedScore reused unchanged.",
+  "train": {
+    "rows": 46,
+    "open": 33,
+    "closed": 13,
+    "groups": 14
+  },
+  "heldOut": {
+    "rows": 23,
+    "open": 14,
+    "closed": 9,
+    "groups": 10
+  },
+  "excluded": 2,
+  "split": "Original held-out date boundary preserved; whole 36-hour-gap chronological groups; one fixed fit on expanded data; no tuning",
+  "threshold": 0.5,
+  "fitRuns": 1,
+  "horizons": {
+    "next_1_hour": "status pilot only; no operational percentage",
+    "rest_of_today": "unscored",
+    "tomorrow": "unscored"
+  },
+  "model": {
+    "mean": [
+      2.9953073689679837,
+      0.711129116251382
+    ],
+    "scale": [
+      2.4745164529836234,
+      1.5950014015977625
+    ],
+    "coef": [
+      0.9026409226797567,
+      0.20162774746059628
+    ],
+    "intercept": -1.0870376255512377
+  },
+  "heldOutBrier": 0.13999087597280133,
+  "historicalRateBaseline": 0.2826086956521739,
+  "baselineBrier": 0.2499999999999999,
+  "falseAlarms": 0,
+  "detectedClosed": 6,
+  "heldOutPredictions": [
+    {
+      "countyId": 340,
+      "road": "Avra Valley Rd west of the Brawley Wash ",
+      "recordId": 2075,
+      "issueTime": 1693532220000,
+      "targetTime": 1693535820000,
+      "publishedAt": 1693535870806,
+      "y": 1,
+      "x": [
+        0,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09487000",
+          "validTime": 1693531800000
+        }
+      ],
+      "group": 14,
+      "p": 0.0936768073858344
+    },
+    {
+      "countyId": 340,
+      "road": "Avra Valley Rd west of the Brawley Wash ",
+      "recordId": 2082,
+      "issueTime": 1693935960000,
+      "targetTime": 1693939560000,
+      "publishedAt": 1693939658267,
+      "y": 0,
+      "x": [
+        0,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09487000",
+          "validTime": 1693935900000
+        }
+      ],
+      "group": 15,
+      "p": 0.0936768073858344
+    },
+    {
+      "countyId": 340,
+      "road": "Avra Valley Rd west of the Brawley Wash ",
+      "recordId": 3008,
+      "issueTime": 1764614400000,
+      "targetTime": 1764618000000,
+      "publishedAt": 1764618094325,
+      "y": 0,
+      "x": [
+        0,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09487000",
+          "validTime": 1764613800000
+        }
+      ],
+      "group": 16,
+      "p": 0.0936768073858344
+    },
+    {
+      "countyId": 240,
+      "road": "Kinney Rd at southern end of McCain Loop Rd (Gilbert Ray Campground) ",
+      "recordId": 4409,
+      "issueTime": 1787265000000,
+      "targetTime": 1787268600000,
+      "publishedAt": 1787268648281,
+      "y": 0,
+      "x": [
+        0,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09482500",
+          "validTime": 1787265000000
+        },
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09486055",
+          "validTime": 1787265000000
+        }
+      ],
+      "group": 17,
+      "p": 0.0936768073858344
+    },
+    {
+      "countyId": 340,
+      "road": "Avra Valley Rd west of the Brawley Wash ",
+      "recordId": 4468,
+      "issueTime": 1788193140000,
+      "targetTime": 1788196740000,
+      "publishedAt": 1788196790830,
+      "y": 1,
+      "x": [
+        7.979681302387741,
+        6.93828448401696
+      ],
+      "flows": [
+        {
+          "flow": 2920,
+          "rise": 1030,
+          "site": "09487000",
+          "validTime": 1788192900000
+        }
+      ],
+      "group": 18,
+      "p": 0.8202916333376196
+    },
+    {
+      "countyId": 343,
+      "road": "Avra Valley Rd west of El Paso Gas Rd ",
+      "recordId": 4469,
+      "issueTime": 1788193140000,
+      "targetTime": 1788196740000,
+      "publishedAt": 1788196808282,
+      "y": 1,
+      "x": [
+        7.979681302387741,
+        6.93828448401696
+      ],
+      "flows": [
+        {
+          "flow": 2920,
+          "rise": 1030,
+          "site": "09487000",
+          "validTime": 1788192900000
+        },
+        {
+          "flow": 29.8,
+          "rise": -9.8,
+          "site": "09486500",
+          "validTime": 1788192900000
+        }
+      ],
+      "group": 18,
+      "p": 0.8202916333376196
+    },
+    {
+      "countyId": 340,
+      "road": "Avra Valley Rd west of the Brawley Wash ",
+      "recordId": 4526,
+      "issueTime": 1788217140000,
+      "targetTime": 1788220740000,
+      "publishedAt": 1788220804189,
+      "y": 1,
+      "x": [
+        8.646641258603124,
+        6.734591659972948
+      ],
+      "flows": [
+        {
+          "flow": 5690,
+          "rise": 840,
+          "site": "09487000",
+          "validTime": 1788216300000
+        }
+      ],
+      "group": 18,
+      "p": 0.8501611327934671
+    },
+    {
+      "countyId": 343,
+      "road": "Avra Valley Rd west of El Paso Gas Rd ",
+      "recordId": 4527,
+      "issueTime": 1788217200000,
+      "targetTime": 1788220800000,
+      "publishedAt": 1788220835614,
+      "y": 1,
+      "x": [
+        8.610865667278873,
+        7.030857476116121
+      ],
+      "flows": [
+        {
+          "flow": 5490,
+          "rise": 1130,
+          "site": "09487000",
+          "validTime": 1788217200000
+        },
+        {
+          "flow": 908,
+          "rise": 408,
+          "site": "09486500",
+          "validTime": 1788217200000
+        }
+      ],
+      "group": 18,
+      "p": 0.8532430976824135
+    },
+    {
+      "countyId": 340,
+      "road": "Avra Valley Rd west of the Brawley Wash ",
+      "recordId": 5516,
+      "issueTime": 1788461160000,
+      "targetTime": 1788464760000,
+      "publishedAt": 1788464794074,
+      "y": 0,
+      "x": [
+        0,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09487000",
+          "validTime": 1788461100000
+        }
+      ],
+      "group": 19,
+      "p": 0.0936768073858344
+    },
+    {
+      "countyId": 343,
+      "road": "Avra Valley Rd west of El Paso Gas Rd ",
+      "recordId": 5517,
+      "issueTime": 1788461280000,
+      "targetTime": 1788464880000,
+      "publishedAt": 1788464935964,
+      "y": 0,
+      "x": [
+        3.747148362237912,
+        1.987874348154345
+      ],
+      "flows": [
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09487000",
+          "validTime": 1788461100000
+        },
+        {
+          "flow": 41.4,
+          "rise": 6.299999999999997,
+          "site": "09486500",
+          "validTime": 1788461100000
+        }
+      ],
+      "group": 19,
+      "p": 0.342676639857411
+    },
+    {
+      "countyId": 340,
+      "road": "Avra Valley Rd west of the Brawley Wash ",
+      "recordId": 5647,
+      "issueTime": 1789483680000,
+      "targetTime": 1789487280000,
+      "publishedAt": 1789487292839,
+      "y": 1,
+      "x": [
+        0,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09487000",
+          "validTime": 1789483500000
+        }
+      ],
+      "group": 20,
+      "p": 0.0936768073858344
+    },
+    {
+      "countyId": 340,
+      "road": "Avra Valley Rd west of the Brawley Wash ",
+      "recordId": 5648,
+      "issueTime": 1789484640000,
+      "targetTime": 1789488240000,
+      "publishedAt": 1789488358495,
+      "y": 1,
+      "x": [
+        0,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09487000",
+          "validTime": 1789484400000
+        }
+      ],
+      "group": 20,
+      "p": 0.0936768073858344
+    },
+    {
+      "countyId": 340,
+      "road": "Avra Valley Rd west of the Brawley Wash ",
+      "recordId": 5671,
+      "issueTime": 1789561440000,
+      "targetTime": 1789565040000,
+      "publishedAt": 1789565089797,
+      "y": 0,
+      "x": [
+        0,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09487000",
+          "validTime": 1789560900000
+        }
+      ],
+      "group": 20,
+      "p": 0.0936768073858344
+    },
+    {
+      "countyId": 343,
+      "road": "Avra Valley Rd west of El Paso Gas Rd ",
+      "recordId": 5670,
+      "issueTime": 1789561440000,
+      "targetTime": 1789565040000,
+      "publishedAt": 1789565065141,
+      "y": 0,
+      "x": [
+        3.261935314328648,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09487000",
+          "validTime": 1789560900000
+        },
+        {
+          "flow": 25.1,
+          "rise": -10.100000000000001,
+          "site": "09486500",
+          "validTime": 1789560900000
+        }
+      ],
+      "group": 20,
+      "p": 0.2535677234734994
+    },
+    {
+      "countyId": 340,
+      "road": "Avra Valley Rd west of the Brawley Wash ",
+      "recordId": 6682,
+      "issueTime": 1789647180000,
+      "targetTime": 1789650780000,
+      "publishedAt": 1789650822479,
+      "y": 1,
+      "x": [
+        6.493753839851687,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 660,
+          "rise": -173,
+          "site": "09487000",
+          "validTime": 1789646400000
+        }
+      ],
+      "group": 20,
+      "p": 0.5247825720262302
+    },
+    {
+      "countyId": 343,
+      "road": "Avra Valley Rd west of El Paso Gas Rd ",
+      "recordId": 6683,
+      "issueTime": 1789647180000,
+      "targetTime": 1789650780000,
+      "publishedAt": 1789650875273,
+      "y": 1,
+      "x": [
+        6.493753839851687,
+        3.5553480614894135
+      ],
+      "flows": [
+        {
+          "flow": 660,
+          "rise": -173,
+          "site": "09487000",
+          "validTime": 1789646400000
+        },
+        {
+          "flow": 524,
+          "rise": 34,
+          "site": "09486500",
+          "validTime": 1789646400000
+        }
+      ],
+      "group": 20,
+      "p": 0.6338226034865356
+    },
+    {
+      "countyId": 3618,
+      "road": "W Avra Valley Rd West of Sanders Rd",
+      "recordId": 6710,
+      "issueTime": 1790097300000,
+      "targetTime": 1790100900000,
+      "publishedAt": 1790100916471,
+      "y": 0,
+      "x": [
+        0,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09487000",
+          "validTime": 1790097300000
+        }
+      ],
+      "group": 21,
+      "p": 0.0936768073858344
+    },
+    {
+      "countyId": 340,
+      "road": "Avra Valley Rd west of the Brawley Wash ",
+      "recordId": 6715,
+      "issueTime": 1790097540000,
+      "targetTime": 1790101140000,
+      "publishedAt": 1790101204893,
+      "y": 0,
+      "x": [
+        0,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09487000",
+          "validTime": 1790097300000
+        }
+      ],
+      "group": 21,
+      "p": 0.0936768073858344
+    },
+    {
+      "countyId": 343,
+      "road": "Avra Valley Rd west of El Paso Gas Rd ",
+      "recordId": 6716,
+      "issueTime": 1790097600000,
+      "targetTime": 1790101200000,
+      "publishedAt": 1790101226605,
+      "y": 0,
+      "x": [
+        0,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09487000",
+          "validTime": 1790097300000
+        }
+      ],
+      "group": 21,
+      "p": 0.0936768073858344
+    },
+    {
+      "countyId": 340,
+      "road": "Avra Valley Rd west of the Brawley Wash ",
+      "recordId": 7870,
+      "issueTime": 1791308100000,
+      "targetTime": 1791311700000,
+      "publishedAt": 1791311741367,
+      "y": 0,
+      "x": [
+        0,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09487000",
+          "validTime": 1791307800000
+        }
+      ],
+      "group": 22,
+      "p": 0.0936768073858344
+    },
+    {
+      "countyId": 343,
+      "road": "Avra Valley Rd west of El Paso Gas Rd ",
+      "recordId": 7871,
+      "issueTime": 1791308100000,
+      "targetTime": 1791311700000,
+      "publishedAt": 1791311752484,
+      "y": 0,
+      "x": [
+        0,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09487000",
+          "validTime": 1791307800000
+        }
+      ],
+      "group": 22,
+      "p": 0.0936768073858344
+    },
+    {
+      "countyId": 340,
+      "road": "Avra Valley Rd west of the Brawley Wash ",
+      "recordId": 8034,
+      "issueTime": 1793727840000,
+      "targetTime": 1793731440000,
+      "publishedAt": 1793731494219,
+      "y": 0,
+      "x": [
+        0,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09487000",
+          "validTime": 1793727000000
+        }
+      ],
+      "group": 23,
+      "p": 0.0936768073858344
+    },
+    {
+      "countyId": 343,
+      "road": "Avra Valley Rd west of El Paso Gas Rd ",
+      "recordId": 8035,
+      "issueTime": 1793727840000,
+      "targetTime": 1793731440000,
+      "publishedAt": 1793731502245,
+      "y": 0,
+      "x": [
+        0,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09487000",
+          "validTime": 1793727000000
+        }
+      ],
+      "group": 23,
+      "p": 0.0936768073858344
+    }
+  ]
+}

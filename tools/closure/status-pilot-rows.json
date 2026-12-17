@@ -1,0 +1,1818 @@
+{
+  "rows": [
+    {
+      "countyId": 72,
+      "road": "Sandario Rd at Kinney Rd ",
+      "recordId": 98,
+      "issueTime": 1593631140000,
+      "targetTime": 1593634740000,
+      "publishedAt": 1593634784671,
+      "y": 0,
+      "x": [
+        0.8712933659434192,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 1.39,
+          "rise": 0,
+          "site": "09482500",
+          "validTime": 1593630900000
+        },
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09486055",
+          "validTime": 1593630900000
+        }
+      ],
+      "group": 0
+    },
+    {
+      "countyId": 75,
+      "road": "Sandario Rd north of Picture Rocks Rd ",
+      "recordId": 101,
+      "issueTime": 1593631200000,
+      "targetTime": 1593634800000,
+      "publishedAt": 1593634871627,
+      "y": 0,
+      "x": [
+        0.8712933659434192,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 1.39,
+          "rise": 0,
+          "site": "09482500",
+          "validTime": 1593630900000
+        },
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09486055",
+          "validTime": 1593630900000
+        }
+      ],
+      "group": 0
+    },
+    {
+      "countyId": 78,
+      "road": "Sandario Rd south of Emigh Rd ",
+      "recordId": 104,
+      "issueTime": 1593631260000,
+      "targetTime": 1593634860000,
+      "publishedAt": 1593634923478,
+      "y": 0,
+      "x": [
+        3.708682081410116,
+        2.2082744135228043
+      ],
+      "flows": [
+        {
+          "flow": 39.8,
+          "rise": 8.099999999999998,
+          "site": "09486500",
+          "validTime": 1593630900000
+        },
+        {
+          "flow": 12.7,
+          "rise": 0,
+          "site": "09486520",
+          "validTime": 1593630900000
+        }
+      ],
+      "group": 0
+    },
+    {
+      "countyId": 79,
+      "road": "Sandario Rd south of Golden Gate Rd ",
+      "recordId": 105,
+      "issueTime": 1593631320000,
+      "targetTime": 1593634920000,
+      "publishedAt": 1593634937187,
+      "y": 0,
+      "x": [
+        0.8712933659434192,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 1.39,
+          "rise": 0,
+          "site": "09482500",
+          "validTime": 1593630900000
+        },
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09486055",
+          "validTime": 1593630900000
+        }
+      ],
+      "group": 0
+    },
+    {
+      "countyId": 80,
+      "road": "Sandario Rd south of Ina Rd ",
+      "recordId": 106,
+      "issueTime": 1593631320000,
+      "targetTime": 1593634920000,
+      "publishedAt": 1593634951830,
+      "y": 0,
+      "x": [
+        3.708682081410116,
+        2.2082744135228043
+      ],
+      "flows": [
+        {
+          "flow": 39.8,
+          "rise": 8.099999999999998,
+          "site": "09486500",
+          "validTime": 1593630900000
+        },
+        {
+          "flow": 12.7,
+          "rise": 0,
+          "site": "09486520",
+          "validTime": 1593630900000
+        }
+      ],
+      "group": 0
+    },
+    {
+      "countyId": 126,
+      "road": "Silverbell Rd south of Ina Rd ",
+      "recordId": 153,
+      "issueTime": 1593631800000,
+      "targetTime": 1593635400000,
+      "publishedAt": 1593635429100,
+      "y": 0,
+      "x": [
+        3.747148362237912,
+        2.23001440015921
+      ],
+      "flows": [
+        {
+          "flow": 41.4,
+          "rise": 8.299999999999997,
+          "site": "09486500",
+          "validTime": 1593631800000
+        },
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09486350",
+          "validTime": 1593631800000
+        }
+      ],
+      "group": 0
+    },
+    {
+      "countyId": 177,
+      "road": "Trico Marana Rd west of Marana Town Limit ",
+      "recordId": 204,
+      "issueTime": 1593632220000,
+      "targetTime": 1593635820000,
+      "publishedAt": 1593635882532,
+      "y": 0,
+      "x": [
+        3.747148362237912,
+        2.23001440015921
+      ],
+      "flows": [
+        {
+          "flow": 12.3,
+          "rise": -0.3999999999999986,
+          "site": "09486520",
+          "validTime": 1593631800000
+        },
+        {
+          "flow": 41.4,
+          "rise": 8.299999999999997,
+          "site": "09486500",
+          "validTime": 1593631800000
+        }
+      ],
+      "group": 0
+    },
+    {
+      "countyId": 214,
+      "road": "Gates Pass Rd east of Kinney Rd ",
+      "recordId": 241,
+      "issueTime": 1593642120000,
+      "targetTime": 1593645720000,
+      "publishedAt": 1593645217223,
+      "y": 0,
+      "x": [
+        0.8712933659434192,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 1.39,
+          "rise": 0,
+          "site": "09482500",
+          "validTime": 1593641700000
+        },
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09486055",
+          "validTime": 1593641700000
+        }
+      ],
+      "group": 0
+    },
+    {
+      "countyId": 215,
+      "road": "Gates Pass Rd west of Camino De Oeste ",
+      "recordId": 242,
+      "issueTime": 1593642120000,
+      "targetTime": 1593645720000,
+      "publishedAt": 1593645235734,
+      "y": 0,
+      "x": [
+        0.8712933659434192,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 1.39,
+          "rise": 0,
+          "site": "09482500",
+          "validTime": 1593641700000
+        },
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09486055",
+          "validTime": 1593641700000
+        }
+      ],
+      "group": 0
+    },
+    {
+      "countyId": 216,
+      "road": "Gates Pass Rd west of Gates Pl ",
+      "recordId": 243,
+      "issueTime": 1593642120000,
+      "targetTime": 1593645720000,
+      "publishedAt": 1593645261995,
+      "y": 0,
+      "x": [
+        0.8712933659434192,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 1.39,
+          "rise": 0,
+          "site": "09482500",
+          "validTime": 1593641700000
+        },
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09486055",
+          "validTime": 1593641700000
+        }
+      ],
+      "group": 0
+    },
+    {
+      "countyId": 217,
+      "road": "Gates Pass Rd west of Via Roma ",
+      "recordId": 244,
+      "issueTime": 1593642180000,
+      "targetTime": 1593645780000,
+      "publishedAt": 1593645328912,
+      "y": 0,
+      "x": [
+        0.8712933659434192,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 1.39,
+          "rise": 0,
+          "site": "09482500",
+          "validTime": 1593641700000
+        },
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09486055",
+          "validTime": 1593641700000
+        }
+      ],
+      "group": 0
+    },
+    {
+      "countyId": 240,
+      "road": "Kinney Rd at southern end of McCain Loop Rd (Gilbert Ray Campground) ",
+      "recordId": 267,
+      "issueTime": 1593642900000,
+      "targetTime": 1593646500000,
+      "publishedAt": 1593646044481,
+      "y": 0,
+      "x": [
+        0.8712933659434192,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 1.39,
+          "rise": 0,
+          "site": "09482500",
+          "validTime": 1593642600000
+        },
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09486055",
+          "validTime": 1593642600000
+        }
+      ],
+      "group": 0
+    },
+    {
+      "countyId": 243,
+      "road": "Kinney Rd north of Mile Wide Rd (Tucson Mountain Park) ",
+      "recordId": 270,
+      "issueTime": 1593642960000,
+      "targetTime": 1593646560000,
+      "publishedAt": 1593646116521,
+      "y": 0,
+      "x": [
+        0.8712933659434192,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 1.39,
+          "rise": 0,
+          "site": "09482500",
+          "validTime": 1593642600000
+        },
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09486055",
+          "validTime": 1593642600000
+        }
+      ],
+      "group": 0
+    },
+    {
+      "countyId": 245,
+      "road": "Kinney Rd south of Hohokam Rd (Tucson Mountain Park) ",
+      "recordId": 272,
+      "issueTime": 1593643080000,
+      "targetTime": 1593646680000,
+      "publishedAt": 1593646198252,
+      "y": 0,
+      "x": [
+        0.8712933659434192,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 1.39,
+          "rise": 0,
+          "site": "09482500",
+          "validTime": 1593642600000
+        },
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09486055",
+          "validTime": 1593642600000
+        }
+      ],
+      "group": 0
+    },
+    {
+      "countyId": 246,
+      "road": "Kinney Rd south of Mile Wide Rd (Desert Musuem) ",
+      "recordId": 273,
+      "issueTime": 1593643080000,
+      "targetTime": 1593646680000,
+      "publishedAt": 1593646225017,
+      "y": 0,
+      "x": [
+        0.8712933659434192,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 1.39,
+          "rise": 0,
+          "site": "09482500",
+          "validTime": 1593642600000
+        },
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09486055",
+          "validTime": 1593642600000
+        }
+      ],
+      "group": 0
+    },
+    {
+      "countyId": 340,
+      "road": "Avra Valley Rd west of the Brawley Wash ",
+      "recordId": 367,
+      "issueTime": 1593645660000,
+      "targetTime": 1593649260000,
+      "publishedAt": 1593649305511,
+      "y": 0,
+      "x": [
+        0,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09487000",
+          "validTime": 1593645300000
+        }
+      ],
+      "group": 0
+    },
+    {
+      "countyId": 343,
+      "road": "Avra Valley Rd west of El Paso Gas Rd ",
+      "recordId": 370,
+      "issueTime": 1593645660000,
+      "targetTime": 1593649260000,
+      "publishedAt": 1593649334126,
+      "y": 0,
+      "x": [
+        3.9569963710708773,
+        0.6931471805599453
+      ],
+      "flows": [
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09487000",
+          "validTime": 1593645300000
+        },
+        {
+          "flow": 51.3,
+          "rise": 1,
+          "site": "09486500",
+          "validTime": 1593645300000
+        }
+      ],
+      "group": 0
+    },
+    {
+      "countyId": 343,
+      "road": "Avra Valley Rd west of El Paso Gas Rd ",
+      "recordId": 486,
+      "issueTime": 1598756280000,
+      "targetTime": 1598759880000,
+      "publishedAt": 1598759940339,
+      "y": 1,
+      "x": [
+        3.9908341858524357,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09487000",
+          "validTime": 1598755500000
+        },
+        {
+          "flow": 53.1,
+          "rise": -1.6000000000000014,
+          "site": "09486500",
+          "validTime": 1598755500000
+        }
+      ],
+      "group": 1
+    },
+    {
+      "countyId": 343,
+      "road": "Avra Valley Rd west of El Paso Gas Rd ",
+      "recordId": 496,
+      "issueTime": 1598800680000,
+      "targetTime": 1598804280000,
+      "publishedAt": 1598804368263,
+      "y": 0,
+      "x": [
+        3.462606009790799,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 1.41,
+          "rise": -0.8100000000000003,
+          "site": "09487000",
+          "validTime": 1598800500000
+        },
+        {
+          "flow": 30.9,
+          "rise": -2.200000000000003,
+          "site": "09486500",
+          "validTime": 1598800500000
+        }
+      ],
+      "group": 1
+    },
+    {
+      "countyId": 343,
+      "road": "Avra Valley Rd west of El Paso Gas Rd ",
+      "recordId": 587,
+      "issueTime": 1626201000000,
+      "targetTime": 1626204600000,
+      "publishedAt": 1626204656604,
+      "y": 1,
+      "x": [
+        7.048386408721883,
+        3.044522437723423
+      ],
+      "flows": [
+        {
+          "flow": 25.7,
+          "rise": -22.500000000000004,
+          "site": "09487000",
+          "validTime": 1626201000000
+        },
+        {
+          "flow": 1150,
+          "rise": 20,
+          "site": "09486500",
+          "validTime": 1626201000000
+        }
+      ],
+      "group": 2
+    },
+    {
+      "countyId": 343,
+      "road": "Avra Valley Rd west of El Paso Gas Rd ",
+      "recordId": 620,
+      "issueTime": 1626440340000,
+      "targetTime": 1626443940000,
+      "publishedAt": 1626443965549,
+      "y": 0,
+      "x": [
+        3.6888794541139363,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09487000",
+          "validTime": 1626439500000
+        },
+        {
+          "flow": 39,
+          "rise": -7.200000000000003,
+          "site": "09486500",
+          "validTime": 1626439500000
+        }
+      ],
+      "group": 3
+    },
+    {
+      "countyId": 340,
+      "road": "Avra Valley Rd west of the Brawley Wash ",
+      "recordId": 651,
+      "issueTime": 1627031040000,
+      "targetTime": 1627034640000,
+      "publishedAt": 1627034712019,
+      "y": 1,
+      "x": [
+        2.2417729535972883,
+        0.9122827104766164
+      ],
+      "flows": [
+        {
+          "flow": 8.41,
+          "rise": 1.4900000000000002,
+          "site": "09487000",
+          "validTime": 1627030800000
+        }
+      ],
+      "group": 4
+    },
+    {
+      "countyId": 126,
+      "road": "Silverbell Rd south of Ina Rd ",
+      "recordId": 668,
+      "issueTime": 1627035180000,
+      "targetTime": 1627038780000,
+      "publishedAt": 1627038854996,
+      "y": 1,
+      "x": [
+        8.382747094863314,
+        6.7580945044277305
+      ],
+      "flows": [
+        {
+          "flow": 4370,
+          "rise": 860,
+          "site": "09486500",
+          "validTime": 1627034400000
+        },
+        {
+          "flow": 27.1,
+          "rise": -207.9,
+          "site": "09486350",
+          "validTime": 1627034400000
+        }
+      ],
+      "group": 4
+    },
+    {
+      "countyId": 343,
+      "road": "Avra Valley Rd west of El Paso Gas Rd ",
+      "recordId": 715,
+      "issueTime": 1627174500000,
+      "targetTime": 1627178100000,
+      "publishedAt": 1627178134190,
+      "y": 1,
+      "x": [
+        7.193685818395112,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 25.7,
+          "rise": -15.099999999999998,
+          "site": "09487000",
+          "validTime": 1627173900000
+        },
+        {
+          "flow": 1330,
+          "rise": -280,
+          "site": "09486500",
+          "validTime": 1627173900000
+        }
+      ],
+      "group": 5
+    },
+    {
+      "countyId": 177,
+      "road": "Trico Marana Rd west of Marana Town Limit ",
+      "recordId": 753,
+      "issueTime": 1627247700000,
+      "targetTime": 1627251300000,
+      "publishedAt": 1627251353764,
+      "y": 1,
+      "x": [
+        9.210440366976517,
+        7.438971592395862
+      ],
+      "flows": [
+        {
+          "flow": 10000,
+          "rise": 1700,
+          "site": "09486520",
+          "validTime": 1627247700000
+        },
+        {
+          "flow": 8830,
+          "rise": 500,
+          "site": "09486500",
+          "validTime": 1627247700000
+        }
+      ],
+      "group": 5
+    },
+    {
+      "countyId": 177,
+      "road": "Trico Marana Rd west of Marana Town Limit ",
+      "recordId": 827,
+      "issueTime": 1627652040000,
+      "targetTime": 1627655640000,
+      "publishedAt": 1627655712998,
+      "y": 0,
+      "x": [
+        7.039660349862076,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 1140,
+          "rise": -140,
+          "site": "09486500",
+          "validTime": 1627651800000
+        }
+      ],
+      "group": 6
+    },
+    {
+      "countyId": 343,
+      "road": "Avra Valley Rd west of El Paso Gas Rd ",
+      "recordId": 834,
+      "issueTime": 1627662600000,
+      "targetTime": 1627666200000,
+      "publishedAt": 1627666266047,
+      "y": 0,
+      "x": [
+        5.236441962829949,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09487000",
+          "validTime": 1627662600000
+        },
+        {
+          "flow": 187,
+          "rise": -153,
+          "site": "09486500",
+          "validTime": 1627662600000
+        }
+      ],
+      "group": 6
+    },
+    {
+      "countyId": 340,
+      "road": "Avra Valley Rd west of the Brawley Wash ",
+      "recordId": 835,
+      "issueTime": 1627662660000,
+      "targetTime": 1627666260000,
+      "publishedAt": 1627666293918,
+      "y": 0,
+      "x": [
+        0,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09487000",
+          "validTime": 1627662600000
+        }
+      ],
+      "group": 6
+    },
+    {
+      "countyId": 343,
+      "road": "Avra Valley Rd west of El Paso Gas Rd ",
+      "recordId": 902,
+      "issueTime": 1628695500000,
+      "targetTime": 1628699100000,
+      "publishedAt": 1628699121281,
+      "y": 1,
+      "x": [
+        7.9658927350845286,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 2.86,
+          "rise": -5.4,
+          "site": "09487000",
+          "validTime": 1628694900000
+        },
+        {
+          "flow": 2880,
+          "rise": -930,
+          "site": "09486500",
+          "validTime": 1628694900000
+        }
+      ],
+      "group": 7
+    },
+    {
+      "countyId": 240,
+      "road": "Kinney Rd at southern end of McCain Loop Rd (Gilbert Ray Campground) ",
+      "recordId": 927,
+      "issueTime": 1628786580000,
+      "targetTime": 1628790180000,
+      "publishedAt": 1628790066044,
+      "y": 1,
+      "x": [
+        3.299533727885655,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 10.2,
+          "rise": -2.3000000000000007,
+          "site": "09482500",
+          "validTime": 1628785800000
+        },
+        {
+          "flow": 26.1,
+          "rise": -24.6,
+          "site": "09486055",
+          "validTime": 1628785800000
+        }
+      ],
+      "group": 7
+    },
+    {
+      "countyId": 75,
+      "road": "Sandario Rd north of Picture Rocks Rd ",
+      "recordId": 967,
+      "issueTime": 1629181560000,
+      "targetTime": 1629185160000,
+      "publishedAt": 1629185185302,
+      "y": 1,
+      "x": [
+        1.425515074273172,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 0.05,
+          "rise": -0.009999999999999995,
+          "site": "09482500",
+          "validTime": 1629180900000
+        },
+        {
+          "flow": 3.16,
+          "rise": -1.25,
+          "site": "09486055",
+          "validTime": 1629180900000
+        }
+      ],
+      "group": 8
+    },
+    {
+      "countyId": 78,
+      "road": "Sandario Rd south of Emigh Rd ",
+      "recordId": 968,
+      "issueTime": 1629181620000,
+      "targetTime": 1629185220000,
+      "publishedAt": 1629185268784,
+      "y": 1,
+      "x": [
+        4.304065093204169,
+        2.5952547069568657
+      ],
+      "flows": [
+        {
+          "flow": 73,
+          "rise": 12.399999999999999,
+          "site": "09486500",
+          "validTime": 1629180900000
+        },
+        {
+          "flow": 42.3,
+          "rise": -2.9000000000000057,
+          "site": "09486520",
+          "validTime": 1629180900000
+        }
+      ],
+      "group": 8
+    },
+    {
+      "countyId": 343,
+      "road": "Avra Valley Rd west of El Paso Gas Rd ",
+      "recordId": 971,
+      "issueTime": 1629185460000,
+      "targetTime": 1629189060000,
+      "publishedAt": 1629189128240,
+      "y": 1,
+      "x": [
+        4.141546163706395,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09487000",
+          "validTime": 1629185400000
+        },
+        {
+          "flow": 61.9,
+          "rise": -9.699999999999996,
+          "site": "09486500",
+          "validTime": 1629185400000
+        }
+      ],
+      "group": 8
+    },
+    {
+      "countyId": 343,
+      "road": "Avra Valley Rd west of El Paso Gas Rd ",
+      "recordId": 996,
+      "issueTime": 1629306060000,
+      "targetTime": 1629309660000,
+      "publishedAt": 1629309693491,
+      "y": 1,
+      "x": [
+        5.568344503761097,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09487000",
+          "validTime": 1629306000000
+        },
+        {
+          "flow": 261,
+          "rise": -70,
+          "site": "09486500",
+          "validTime": 1629306000000
+        }
+      ],
+      "group": 8
+    },
+    {
+      "countyId": 240,
+      "road": "Kinney Rd at southern end of McCain Loop Rd (Gilbert Ray Campground) ",
+      "recordId": 1077,
+      "issueTime": 1631626800000,
+      "targetTime": 1631630400000,
+      "publishedAt": 1631630460839,
+      "y": 0,
+      "x": [
+        0,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09482500",
+          "validTime": 1631626200000
+        },
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09486055",
+          "validTime": 1631626200000
+        }
+      ],
+      "group": 9
+    },
+    {
+      "countyId": 240,
+      "road": "Kinney Rd at southern end of McCain Loop Rd (Gilbert Ray Campground) ",
+      "recordId": 1078,
+      "issueTime": 1631627700000,
+      "targetTime": 1631631300000,
+      "publishedAt": 1631631161971,
+      "y": 0,
+      "x": [
+        0,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09482500",
+          "validTime": 1631627100000
+        },
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09486055",
+          "validTime": 1631627100000
+        }
+      ],
+      "group": 9
+    },
+    {
+      "countyId": 343,
+      "road": "Avra Valley Rd west of El Paso Gas Rd ",
+      "recordId": 1151,
+      "issueTime": 1634745180000,
+      "targetTime": 1634748780000,
+      "publishedAt": 1634748786301,
+      "y": 0,
+      "x": [
+        3.091042453358316,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09487000",
+          "validTime": 1634744700000
+        },
+        {
+          "flow": 21,
+          "rise": 0,
+          "site": "09486500",
+          "validTime": 1634744700000
+        }
+      ],
+      "group": 10
+    },
+    {
+      "countyId": 75,
+      "road": "Sandario Rd north of Picture Rocks Rd ",
+      "recordId": 1159,
+      "issueTime": 1634745360000,
+      "targetTime": 1634748960000,
+      "publishedAt": 1634748970286,
+      "y": 0,
+      "x": [
+        0,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09482500",
+          "validTime": 1634744700000
+        },
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09486055",
+          "validTime": 1634744700000
+        }
+      ],
+      "group": 10
+    },
+    {
+      "countyId": 78,
+      "road": "Sandario Rd south of Emigh Rd ",
+      "recordId": 1160,
+      "issueTime": 1634745360000,
+      "targetTime": 1634748960000,
+      "publishedAt": 1634748982286,
+      "y": 0,
+      "x": [
+        3.091042453358316,
+        0.35065687161316933
+      ],
+      "flows": [
+        {
+          "flow": 21,
+          "rise": 0,
+          "site": "09486500",
+          "validTime": 1634744700000
+        },
+        {
+          "flow": 8.17,
+          "rise": 0.41999999999999993,
+          "site": "09486520",
+          "validTime": 1634744700000
+        }
+      ],
+      "group": 10
+    },
+    {
+      "countyId": 79,
+      "road": "Sandario Rd south of Golden Gate Rd ",
+      "recordId": 1176,
+      "issueTime": 1634745540000,
+      "targetTime": 1634749140000,
+      "publishedAt": 1634749195351,
+      "y": 0,
+      "x": [
+        0,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09482500",
+          "validTime": 1634744700000
+        },
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09486055",
+          "validTime": 1634744700000
+        }
+      ],
+      "group": 10
+    },
+    {
+      "countyId": 126,
+      "road": "Silverbell Rd south of Ina Rd ",
+      "recordId": 1196,
+      "issueTime": 1634745840000,
+      "targetTime": 1634749440000,
+      "publishedAt": 1634749474757,
+      "y": 0,
+      "x": [
+        3.1654750481410856,
+        0.8586616190375185
+      ],
+      "flows": [
+        {
+          "flow": 22.7,
+          "rise": 1.3599999999999994,
+          "site": "09486500",
+          "validTime": 1634745600000
+        },
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09486350",
+          "validTime": 1634745600000
+        }
+      ],
+      "group": 10
+    },
+    {
+      "countyId": 240,
+      "road": "Kinney Rd at southern end of McCain Loop Rd (Gilbert Ray Campground) ",
+      "recordId": 1981,
+      "issueTime": 1690901760000,
+      "targetTime": 1690905360000,
+      "publishedAt": 1690905370099,
+      "y": 0,
+      "x": [
+        3.686376323895818,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 38.9,
+          "rise": -20.4,
+          "site": "09482500",
+          "validTime": 1690901100000
+        },
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09486055",
+          "validTime": 1690901100000
+        }
+      ],
+      "group": 11
+    },
+    {
+      "countyId": 343,
+      "road": "Avra Valley Rd west of El Paso Gas Rd ",
+      "recordId": 2020,
+      "issueTime": 1692103200000,
+      "targetTime": 1692106800000,
+      "publishedAt": 1692106823150,
+      "y": 0,
+      "x": [
+        3.7062280924485496,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 39.7,
+          "rise": -2.319999999999999,
+          "site": "09486500",
+          "validTime": 1692102600000
+        }
+      ],
+      "group": 12
+    },
+    {
+      "countyId": 516,
+      "road": "S SANDARIO RD S/O MAGEE RD ",
+      "recordId": 2038,
+      "issueTime": 1692324420000,
+      "targetTime": 1692328020000,
+      "publishedAt": 1692328207967,
+      "y": 1,
+      "x": [
+        4.169761201506855,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 63.7,
+          "rise": -1.7000000000000028,
+          "site": "09486500",
+          "validTime": 1692324000000
+        },
+        {
+          "flow": 0.12,
+          "rise": -0.67,
+          "site": "09486520",
+          "validTime": 1692324000000
+        }
+      ],
+      "group": 13
+    },
+    {
+      "countyId": 75,
+      "road": "Sandario Rd north of Picture Rocks Rd ",
+      "recordId": 2042,
+      "issueTime": 1692396900000,
+      "targetTime": 1692400500000,
+      "publishedAt": 1692400551288,
+      "y": 0,
+      "x": [
+        0,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09482500",
+          "validTime": 1692396900000
+        },
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09486055",
+          "validTime": 1692396900000
+        }
+      ],
+      "group": 13
+    },
+    {
+      "countyId": 516,
+      "road": "S SANDARIO RD S/O MAGEE RD ",
+      "recordId": 2043,
+      "issueTime": 1692396960000,
+      "targetTime": 1692400560000,
+      "publishedAt": 1692400586582,
+      "y": 0,
+      "x": [
+        4.220977213155467,
+        1.1837700970084148
+      ],
+      "flows": [
+        {
+          "flow": 67.1,
+          "rise": 2.266666666666661,
+          "site": "09486500",
+          "validTime": 1692396900000
+        },
+        {
+          "flow": 5.43,
+          "rise": -2.3100000000000005,
+          "site": "09486520",
+          "validTime": 1692396900000
+        }
+      ],
+      "group": 13
+    },
+    {
+      "countyId": 340,
+      "road": "Avra Valley Rd west of the Brawley Wash ",
+      "recordId": 2075,
+      "issueTime": 1693532220000,
+      "targetTime": 1693535820000,
+      "publishedAt": 1693535870806,
+      "y": 1,
+      "x": [
+        0,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09487000",
+          "validTime": 1693531800000
+        }
+      ],
+      "group": 14
+    },
+    {
+      "countyId": 340,
+      "road": "Avra Valley Rd west of the Brawley Wash ",
+      "recordId": 2082,
+      "issueTime": 1693935960000,
+      "targetTime": 1693939560000,
+      "publishedAt": 1693939658267,
+      "y": 0,
+      "x": [
+        0,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09487000",
+          "validTime": 1693935900000
+        }
+      ],
+      "group": 15
+    },
+    {
+      "countyId": 340,
+      "road": "Avra Valley Rd west of the Brawley Wash ",
+      "recordId": 3008,
+      "issueTime": 1764614400000,
+      "targetTime": 1764618000000,
+      "publishedAt": 1764618094325,
+      "y": 0,
+      "x": [
+        0,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09487000",
+          "validTime": 1764613800000
+        }
+      ],
+      "group": 16
+    },
+    {
+      "countyId": 240,
+      "road": "Kinney Rd at southern end of McCain Loop Rd (Gilbert Ray Campground) ",
+      "recordId": 4409,
+      "issueTime": 1787265000000,
+      "targetTime": 1787268600000,
+      "publishedAt": 1787268648281,
+      "y": 0,
+      "x": [
+        0,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09482500",
+          "validTime": 1787265000000
+        },
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09486055",
+          "validTime": 1787265000000
+        }
+      ],
+      "group": 17
+    },
+    {
+      "countyId": 340,
+      "road": "Avra Valley Rd west of the Brawley Wash ",
+      "recordId": 4468,
+      "issueTime": 1788193140000,
+      "targetTime": 1788196740000,
+      "publishedAt": 1788196790830,
+      "y": 1,
+      "x": [
+        7.979681302387741,
+        6.93828448401696
+      ],
+      "flows": [
+        {
+          "flow": 2920,
+          "rise": 1030,
+          "site": "09487000",
+          "validTime": 1788192900000
+        }
+      ],
+      "group": 18
+    },
+    {
+      "countyId": 343,
+      "road": "Avra Valley Rd west of El Paso Gas Rd ",
+      "recordId": 4469,
+      "issueTime": 1788193140000,
+      "targetTime": 1788196740000,
+      "publishedAt": 1788196808282,
+      "y": 1,
+      "x": [
+        7.979681302387741,
+        6.93828448401696
+      ],
+      "flows": [
+        {
+          "flow": 2920,
+          "rise": 1030,
+          "site": "09487000",
+          "validTime": 1788192900000
+        },
+        {
+          "flow": 29.8,
+          "rise": -9.8,
+          "site": "09486500",
+          "validTime": 1788192900000
+        }
+      ],
+      "group": 18
+    },
+    {
+      "countyId": 340,
+      "road": "Avra Valley Rd west of the Brawley Wash ",
+      "recordId": 4526,
+      "issueTime": 1788217140000,
+      "targetTime": 1788220740000,
+      "publishedAt": 1788220804189,
+      "y": 1,
+      "x": [
+        8.646641258603124,
+        6.734591659972948
+      ],
+      "flows": [
+        {
+          "flow": 5690,
+          "rise": 840,
+          "site": "09487000",
+          "validTime": 1788216300000
+        }
+      ],
+      "group": 18
+    },
+    {
+      "countyId": 343,
+      "road": "Avra Valley Rd west of El Paso Gas Rd ",
+      "recordId": 4527,
+      "issueTime": 1788217200000,
+      "targetTime": 1788220800000,
+      "publishedAt": 1788220835614,
+      "y": 1,
+      "x": [
+        8.610865667278873,
+        7.030857476116121
+      ],
+      "flows": [
+        {
+          "flow": 5490,
+          "rise": 1130,
+          "site": "09487000",
+          "validTime": 1788217200000
+        },
+        {
+          "flow": 908,
+          "rise": 408,
+          "site": "09486500",
+          "validTime": 1788217200000
+        }
+      ],
+      "group": 18
+    },
+    {
+      "countyId": 340,
+      "road": "Avra Valley Rd west of the Brawley Wash ",
+      "recordId": 5516,
+      "issueTime": 1788461160000,
+      "targetTime": 1788464760000,
+      "publishedAt": 1788464794074,
+      "y": 0,
+      "x": [
+        0,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09487000",
+          "validTime": 1788461100000
+        }
+      ],
+      "group": 19
+    },
+    {
+      "countyId": 343,
+      "road": "Avra Valley Rd west of El Paso Gas Rd ",
+      "recordId": 5517,
+      "issueTime": 1788461280000,
+      "targetTime": 1788464880000,
+      "publishedAt": 1788464935964,
+      "y": 0,
+      "x": [
+        3.747148362237912,
+        1.987874348154345
+      ],
+      "flows": [
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09487000",
+          "validTime": 1788461100000
+        },
+        {
+          "flow": 41.4,
+          "rise": 6.299999999999997,
+          "site": "09486500",
+          "validTime": 1788461100000
+        }
+      ],
+      "group": 19
+    },
+    {
+      "countyId": 340,
+      "road": "Avra Valley Rd west of the Brawley Wash ",
+      "recordId": 5647,
+      "issueTime": 1789483680000,
+      "targetTime": 1789487280000,
+      "publishedAt": 1789487292839,
+      "y": 1,
+      "x": [
+        0,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09487000",
+          "validTime": 1789483500000
+        }
+      ],
+      "group": 20
+    },
+    {
+      "countyId": 340,
+      "road": "Avra Valley Rd west of the Brawley Wash ",
+      "recordId": 5648,
+      "issueTime": 1789484640000,
+      "targetTime": 1789488240000,
+      "publishedAt": 1789488358495,
+      "y": 1,
+      "x": [
+        0,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09487000",
+          "validTime": 1789484400000
+        }
+      ],
+      "group": 20
+    },
+    {
+      "countyId": 340,
+      "road": "Avra Valley Rd west of the Brawley Wash ",
+      "recordId": 5671,
+      "issueTime": 1789561440000,
+      "targetTime": 1789565040000,
+      "publishedAt": 1789565089797,
+      "y": 0,
+      "x": [
+        0,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09487000",
+          "validTime": 1789560900000
+        }
+      ],
+      "group": 20
+    },
+    {
+      "countyId": 343,
+      "road": "Avra Valley Rd west of El Paso Gas Rd ",
+      "recordId": 5670,
+      "issueTime": 1789561440000,
+      "targetTime": 1789565040000,
+      "publishedAt": 1789565065141,
+      "y": 0,
+      "x": [
+        3.261935314328648,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09487000",
+          "validTime": 1789560900000
+        },
+        {
+          "flow": 25.1,
+          "rise": -10.100000000000001,
+          "site": "09486500",
+          "validTime": 1789560900000
+        }
+      ],
+      "group": 20
+    },
+    {
+      "countyId": 340,
+      "road": "Avra Valley Rd west of the Brawley Wash ",
+      "recordId": 6682,
+      "issueTime": 1789647180000,
+      "targetTime": 1789650780000,
+      "publishedAt": 1789650822479,
+      "y": 1,
+      "x": [
+        6.493753839851687,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 660,
+          "rise": -173,
+          "site": "09487000",
+          "validTime": 1789646400000
+        }
+      ],
+      "group": 20
+    },
+    {
+      "countyId": 343,
+      "road": "Avra Valley Rd west of El Paso Gas Rd ",
+      "recordId": 6683,
+      "issueTime": 1789647180000,
+      "targetTime": 1789650780000,
+      "publishedAt": 1789650875273,
+      "y": 1,
+      "x": [
+        6.493753839851687,
+        3.5553480614894135
+      ],
+      "flows": [
+        {
+          "flow": 660,
+          "rise": -173,
+          "site": "09487000",
+          "validTime": 1789646400000
+        },
+        {
+          "flow": 524,
+          "rise": 34,
+          "site": "09486500",
+          "validTime": 1789646400000
+        }
+      ],
+      "group": 20
+    },
+    {
+      "countyId": 3618,
+      "road": "W Avra Valley Rd West of Sanders Rd",
+      "recordId": 6710,
+      "issueTime": 1790097300000,
+      "targetTime": 1790100900000,
+      "publishedAt": 1790100916471,
+      "y": 0,
+      "x": [
+        0,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09487000",
+          "validTime": 1790097300000
+        }
+      ],
+      "group": 21
+    },
+    {
+      "countyId": 340,
+      "road": "Avra Valley Rd west of the Brawley Wash ",
+      "recordId": 6715,
+      "issueTime": 1790097540000,
+      "targetTime": 1790101140000,
+      "publishedAt": 1790101204893,
+      "y": 0,
+      "x": [
+        0,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09487000",
+          "validTime": 1790097300000
+        }
+      ],
+      "group": 21
+    },
+    {
+      "countyId": 343,
+      "road": "Avra Valley Rd west of El Paso Gas Rd ",
+      "recordId": 6716,
+      "issueTime": 1790097600000,
+      "targetTime": 1790101200000,
+      "publishedAt": 1790101226605,
+      "y": 0,
+      "x": [
+        0,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09487000",
+          "validTime": 1790097300000
+        }
+      ],
+      "group": 21
+    },
+    {
+      "countyId": 340,
+      "road": "Avra Valley Rd west of the Brawley Wash ",
+      "recordId": 7870,
+      "issueTime": 1791308100000,
+      "targetTime": 1791311700000,
+      "publishedAt": 1791311741367,
+      "y": 0,
+      "x": [
+        0,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09487000",
+          "validTime": 1791307800000
+        }
+      ],
+      "group": 22
+    },
+    {
+      "countyId": 343,
+      "road": "Avra Valley Rd west of El Paso Gas Rd ",
+      "recordId": 7871,
+      "issueTime": 1791308100000,
+      "targetTime": 1791311700000,
+      "publishedAt": 1791311752484,
+      "y": 0,
+      "x": [
+        0,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09487000",
+          "validTime": 1791307800000
+        }
+      ],
+      "group": 22
+    },
+    {
+      "countyId": 340,
+      "road": "Avra Valley Rd west of the Brawley Wash ",
+      "recordId": 8034,
+      "issueTime": 1793727840000,
+      "targetTime": 1793731440000,
+      "publishedAt": 1793731494219,
+      "y": 0,
+      "x": [
+        0,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09487000",
+          "validTime": 1793727000000
+        }
+      ],
+      "group": 23
+    },
+    {
+      "countyId": 343,
+      "road": "Avra Valley Rd west of El Paso Gas Rd ",
+      "recordId": 8035,
+      "issueTime": 1793727840000,
+      "targetTime": 1793731440000,
+      "publishedAt": 1793731502245,
+      "y": 0,
+      "x": [
+        0,
+        0
+      ],
+      "flows": [
+        {
+          "flow": 0,
+          "rise": 0,
+          "site": "09487000",
+          "validTime": 1793727000000
+        }
+      ],
+      "group": 23
+    }
+  ],
+  "excluded": [
+    {
+      "countyId": 1606,
+      "recordId": 4422,
+      "status": "Open",
+      "reason": "No cached pre-issue flow/rise"
+    },
+    {
+      "countyId": 1607,
+      "recordId": 4423,
+      "status": "Open",
+      "reason": "No cached pre-issue flow/rise"
+    }
+  ]
+}
