@@ -22,6 +22,7 @@ import { crossingGaugeIds, gaugeObservations, riverGaugeEvidence } from './river
 import { resolveScreen, routeAreaForHash } from './routing.js?v=dev';
 import { conditionsNotEstablished, groupRoutePoints } from './route-status.js?v=dev';
 import { UNDERPASSES } from './underpasses.js?v=dev';
+import { UPDATES, updateItems } from './updates.js?v=dev';
 import { shareText, shareCheck } from './share.js?v=dev';
 import { outlookHtml } from './outlook.js?v=dev';
 import {
@@ -373,7 +374,7 @@ function moreScreen() {
     <div class="list">
       ${row('#/how', 'How to read this', 'What the numbers and colors mean')}
       ${row('#/sources', 'Sources', 'Where every reading comes from')}
-      ${row('#/updates', "What's new", '')}
+      ${row('#/updates', "What's new", `Latest: ${UPDATES[0][0]}`)}
       ${row('#/settings', 'Settings', '')}
       ${row('#/privacy', 'Privacy &amp; terms', '')}
     </div>
@@ -842,50 +843,6 @@ function wireReport() {
   });
 }
 
-// Newest first. Add a line here whenever something people can notice changes.
-const UPDATES = [
-  ['December 17, 2026', [
-    'Changed: the one-hour closure estimate on route cards now looks at radar rain and NOAA FLASH near each county barricade the route uses, plus the two nearest river gauges and the county\'s current list. Tested on the 2025 and 2026 storm seasons, held out of training, it picked out closures with fewer false alarms than FLASH alone or the earlier gauge-only estimate.',
-  ]],
-  ['November 12, 2026', [
-    'Map, Live: the Live scenario now shows the live all-route model, three model areas with 6.25 m cells on the roads, covering every route instead of only the strip along the Santa Cruz. If no model area has a run from the last 3 hours, the 100 m river run shows instead and the run note says why.',
-    'Flood simulator, storyline: the Crossings tab on the Map lists when modeled water reaches each road and crossing in the run you loaded, how deep it gets and when it clears. Tap one to jump to that moment and place.',
-    'Flood simulator, playback: a line under the readouts says what is under water as the run plays, and a speed button switches between 1×, 2×, 4× and half speed.',
-    'Flood simulator, water: on the saved and what-if runs the water is drawn with soft edges when zoomed out. Zoom in and the model\'s own 100 m squares show again.',
-  ]],
-  ['November 11, 2026', [
-    'New: hour by hour. The best-route card and every route screen show the SFINCS forecast of water over that road for each coming hour. River gauges, rain gauges and closures are live readings with no forecast, so they are not in the strip.',
-    'New: a tab bar on every screen with Routes, Map, Closures, Alerts and More. On a phone it sits at the bottom.',
-    'The home screen starts with the rating. The check time and any feed problems sit right under it, and the long list at the bottom moved to the More tab.',
-    'A new look across the app. Risk colors and wording are unchanged.',
-    'Share: the best-route card has a button that sends the current rating, in the same words as the text alerts, to anyone you pick.',
-    'The Map tab\'s route list gives distances in miles.',
-  ]],
-  ['November 5, 2026', [
-    'Back: SFINCS road flood forecast on every route. The hourly SFINCS run is compared with the lidar road surface along the whole route, not only the listed crossings. When it shows water over a road during the forecast hours, that route\'s number goes up and the route screen says where, how deep and when. It can raise a number but never lower one.',
-    'The Map tab lists every route with water over the road at the hour shown, for the live run and the saved runs.',
-    'Texts and push alerts use the SFINCS road forecast too, so they give the same number as the app.',
-  ]],
-  ['November 1, 2026', [
-    'New: accessible colors on every map icon, visible Back and Refresh labels, a 3-step guide, heights in feet, and coverage and gauge tracking for every location on a route.',
-    'New: Road closures list, one-tap driver reports, instant closure alerts you can turn on, and the app now opens with the last check when there is no signal.',
-    'Fixed: road closures now show at the top of the screen and on the map, and a closed route no longer offers directions.',
-    'New: closures and utility work from TransView are checked against each route line. County barricades count only on the part of a road the route uses.',
-    'Changed: a county closure anywhere along a route now counts, not only near a listed crossing. Proceed with Caution alone is now a 2, and distant gauges no longer raise it; a live sign at the road brings it back to a 3 or more. Where we know the road height, the flood model is compared with the road itself.',
-    'New: I-10 underpasses at Marana, Orange Grove, Grant and Speedway. Each gets the usual 1 to 5 number from nearby rain gauges, county closures and flood alerts. We have not found a public water sensor in any of them.',
-    'New: the HAND flood model. Where NOAA\'s stream data matches a crossing, you can see how high forecast flow is estimated to reach, with a map of the estimated area. It\'s an estimate, not a reading.',
-    'HAND adds to the number your other sources gave: 1 point on the Santa Cruz, half a point on washes, so you may see a number like 1.5. It never lowers a number, and it doesn\'t change a crossing where a river gauge is reporting.',
-    'Texts and push alerts don\'t use HAND yet, so they can show a different number than the app.',
-    'Saved routes: keep your favorites on this phone.',
-    'The app now shows when it last checked, and it recovers better when one gauge or source stops answering.',
-    'What\'s new: this page.',
-  ]],
-  ['October 31, 2026', [
-    'Text alerts are in beta and reach phones on Verizon\'s towers. Everyone else can join the waitlist or use free push alerts.',
-    'Fixed gaps in county closure coverage and stuck data feeds.',
-    'Picture Rocks routes, custom alert times and days, the Help fill the gaps form, and the FLOODplain name.',
-  ]],
-];
 
 function underpassesScreen() {
   return `<p class="note"><b>We haven't found a public water sensor in any of these underpasses.</b> The number comes from the nearest county rain gauges, county closures and National Weather Service flood alerts. Water can pool from a storm the gauges miss, and a 1 doesn't confirm the underpass is clear. County closures may not include city, Marana or ADOT roads. Water over the road: turn around.</p>
@@ -897,8 +854,9 @@ function underpassesScreen() {
 }
 
 function updatesScreen() {
+  const item = ({ text, list }) => `<li>${esc(text)}${list ? `<ul>${list.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}</li>`;
   return UPDATES.map(([date, items]) => `<h3 class="section">${esc(date)}</h3>
-  <div class="page"><ul>${items.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>`).join('');
+  <div class="page"><ul>${updateItems(items).map(item).join('')}</ul></div>`).join('');
 }
 
 function privacyScreen() {

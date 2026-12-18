@@ -8,6 +8,7 @@ A check of the roads between Avra Valley, AZ and I-10, either direction. It comb
 - `tools/`: rebuilds the route and crossing data from OpenStreetMap (via Overture Maps).
 - Alerts: the app's Alerts screen gives you a free ntfy topic for the time and days you pick.
 - `docs/SCOPE.md`: existing tools, legality, and limitations. `docs/PLAN.md`: what's next.
+- `CHANGELOG.md`: what changed, newest first (the app's What's new page, built from `public/updates.js`).
 
 ## Run locally
 ```
