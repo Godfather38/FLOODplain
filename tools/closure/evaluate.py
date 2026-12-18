@@ -20,14 +20,14 @@ import numpy as np
 from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score, brier_score_loss, roc_auc_score
-from dataset import FEATURES, build
+from dataset import APP_FEATURES, FEATURES, build
 
 HERE = Path(__file__).resolve().parent
 TEST_YEARS = (2025, 2026)
 SEED = 7
 F = {f: i for i, f in enumerate(FEATURES)}
 NO_FLASH = [f for f in FEATURES if not f.startswith('flash')]
-PHYSICAL = [f for f in FEATURES if not f.startswith(('county', 'caution'))]
+PHYSICAL = [f for f in FEATURES if not f.startswith(('county', 'caution', 'box'))]
 
 # Saved production weights (public/closure-status-model.js)
 SAVED = json.loads((HERE.parents[1] / 'public/closure-status-model.js').read_text().split('freeze(', 1)[1].rsplit(');', 1)[0])
@@ -72,14 +72,21 @@ def fit_predict(name, t, tr, te, rng):
         pick, w = train_rows(tr, y, rng)
         m = LogisticRegression(max_iter=1000).fit(g[pick], y[pick], sample_weight=w)
         return m.predict_proba(g[te])[:, 1]
+    if name == 'boosted trees, app inputs':
+        Z = X[:, [F[c] for c in APP_FEATURES]]
+        return trees(Z, y, tr, rng).predict_proba(Z[te])[:, 1]
     cols = {'boosted trees, all inputs': FEATURES, 'boosted trees, no FLASH': NO_FLASH,
             'boosted trees, weather and gauges only': PHYSICAL}[name]
     hist = point_history(t['point'], t['day'], y, tr, len(t['ids']))
     Z = np.column_stack([X[:, [F[c] for c in cols]], hist[t['point']]])
+    return trees(Z, y, tr, rng).predict_proba(Z[te])[:, 1]
+
+
+def trees(Z, y, tr, rng):
+    """The one boosted-tree setting every tree model here uses, the app's included."""
     pick, w = train_rows(tr, y, rng)
-    m = HistGradientBoostingClassifier(max_depth=3, learning_rate=0.05, max_iter=300, min_samples_leaf=200,
-                                       l2_regularization=1.0, random_state=SEED).fit(Z[pick], y[pick], sample_weight=w)
-    return m.predict_proba(Z[te])[:, 1]
+    return HistGradientBoostingClassifier(max_depth=3, learning_rate=0.05, max_iter=300, min_samples_leaf=200,
+                                          l2_regularization=1.0, random_state=SEED).fit(Z[pick], y[pick], sample_weight=w)
 
 
 def csi(y, alarm):
@@ -99,7 +106,8 @@ def score(y, p, cut, base):
 
 MODELS = ['always the training rate', 'rain rule (1 h)', 'rain rule (3 h)', 'FLASH rule (CREST flow)',
           'FLASH rule (rain / guidance)', 'saved gauge model (live now)', 'gauge logistic, refit',
-          'boosted trees, weather and gauges only', 'boosted trees, no FLASH', 'boosted trees, all inputs']
+          'boosted trees, weather and gauges only', 'boosted trees, no FLASH', 'boosted trees, all inputs',
+          'boosted trees, app inputs']
 
 
 def best_cut(y, p):
@@ -147,7 +155,8 @@ def main():
 
 # Tucson metro box, the part of the county the app's routes run through.
 METRO = (32.18, 32.56, -111.50, -110.98)
-PRACTICAL = ['rain rule (3 h)', 'FLASH rule (CREST flow)', 'saved gauge model (live now)', 'boosted trees, all inputs']
+PRACTICAL = ['rain rule (3 h)', 'FLASH rule (CREST flow)', 'saved gauge model (live now)', 'boosted trees, all inputs',
+             'boosted trees, app inputs']
 
 
 def practical(t, rng, catch=0.5):

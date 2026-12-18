@@ -25,7 +25,15 @@ FEATURES = [
     'flash_crest', 'flash_crest_near', 'flash_crest_rise', 'flash_ffg_near',
     'gauge_flow', 'gauge_rise',
     'caution_now', 'county_closed_now', 'county_caution_now', 'monsoon',
+    'box_closed_now', 'box_caution_now',
 ]
+# The app only reads county points inside public/config.js CLOSURE_BOUNDS (west, south, east, north),
+# so the in-app model counts other closed and caution points inside that box. Keep in step.
+APP_BOX = (-111.31426, 32.224, -110.97614, 32.46369)
+# The inputs the app can compute live from MRMS, USGS and the county list: no 72-hour rain,
+# no county-wide counts and no per-point history (a new barricade would have none).
+APP_FEATURES = ['rain_1h_near', 'rain_3h_near', 'flash_crest_near', 'flash_crest_rise', 'flash_ffg_near',
+                'gauge_flow', 'gauge_rise', 'caution_now', 'box_closed_now', 'box_caution_now', 'monsoon']
 
 
 def status_class(s):
@@ -128,6 +136,9 @@ def build():
 
     county_closed = (state == 2).sum(1, keepdims=True) * np.ones((1, P))
     county_caution = (state == 1).sum(1, keepdims=True) * np.ones((1, P))
+    inbox = (lon >= APP_BOX[0]) & (lon <= APP_BOX[2]) & (lat >= APP_BOX[1]) & (lat <= APP_BOX[3])
+    box_closed = ((state == 2) & inbox).sum(1, keepdims=True) - ((state == 2) & inbox)
+    box_caution = ((state == 1) & inbox).sum(1, keepdims=True) - ((state == 1) & inbox)
     month = np.array([datetime.fromtimestamp(h, AZ).month for h in hours])
     feats = {
         'rain_1h': m['qpe1h'], 'rain_1h_near': m['qpe1h_max3'], 'rain_prev_1h_near': prev1,
@@ -136,7 +147,8 @@ def build():
         'flash_ffg_near': m['qpe_ffg1h_max3'],
         'gauge_flow': np.log1p(flow), 'gauge_rise': np.log1p(np.maximum(0, rise)),
         'caution_now': (state == 1).astype(float), 'county_closed_now': county_closed - (state == 2),
-        'county_caution_now': county_caution - (state == 1), 'monsoon': np.repeat(((month >= 6) & (month <= 10))[:, None], P, 1).astype(float),
+        'county_caution_now': county_caution - (state == 1),
+        'box_closed_now': box_closed.astype(float), 'box_caution_now': box_caution.astype(float), 'monsoon': np.repeat(((month >= 6) & (month <= 10))[:, None], P, 1).astype(float),
     }
     # Rows: the point exists and isn't already closed.
     keep = (state != 2) & (hours[:, None] >= created[None, :])

@@ -24,6 +24,9 @@ PRODUCTS = {
     'crest_usf': 'FLASH_CREST_MAXUNITSTREAMFLOW_00.00',  # FLASH CREST max unit streamflow, m3/s/km2
     'qpe_ffg1h': 'FLASH_QPE_FFG01H_00.00',               # FLASH 1-h rain / flash flood guidance ratio
     'qpe72h': 'MultiSensor_QPE_72H_Pass1_00.00',         # rain in the last 72 hours, mm (sampled once a day)
+    # Radar-only rain in the last hour, mm. Posted about 3 minutes after its time, where the
+    # multi-sensor pass 1 above comes about 15 minutes after the hour, so the app uses this one.
+    'rqpe1h': 'RadarOnly_QPE_01H_00.00',
 }
 CACHE = Path(__file__).resolve().parent / 'cache'
 LAT0, LON0, STEP = 54.995, 230.005, 0.01

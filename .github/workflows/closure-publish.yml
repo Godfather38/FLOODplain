@@ -1,7 +1,7 @@
 name: Closure model MRMS publish
 # Copies the newest successful "Closure model MRMS samples" run's files to the closure-data
-# branch (one commit, replaced each time), so they can be fetched with git without bloating
-# main. Run by hand, or by a push that changes this file.
+# branch, on top of what is already there (a file of the same name is replaced), so they can
+# be fetched with git without bloating main. Run by hand, or by a push that changes this file.
 on:
   workflow_dispatch:
   push:
@@ -25,13 +25,14 @@ jobs:
           github-token: ${{ github.token }}
           path: out
           merge-multiple: true
-      - name: Publish (single commit, force-pushed)
-        working-directory: out
+      - name: Publish (added to the branch, one commit per run)
         run: |
-          ls -la
-          git init -q -b closure-data
+          ls -la out
+          git clone -q --depth 1 -b closure-data "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" branch
+          cp out/*.npz branch/
+          cd branch
           git config user.name "closure-data"
           git config user.email "actions@users.noreply.github.com"
           git add *.npz
           git commit -qm "MRMS samples from run ${{ steps.run.outputs.id }}"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" closure-data
+          git push -q origin closure-data
