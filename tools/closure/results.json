@@ -1,0 +1,660 @@
+{
+ "rows": 7786207,
+ "closures": 808,
+ "features": [
+  "rain_1h",
+  "rain_1h_near",
+  "rain_prev_1h_near",
+  "rain_3h_near",
+  "rain_72h",
+  "flash_crest",
+  "flash_crest_near",
+  "flash_crest_rise",
+  "flash_ffg_near",
+  "gauge_flow",
+  "gauge_rise",
+  "caution_now",
+  "county_closed_now",
+  "county_caution_now",
+  "monsoon",
+  "box_closed_now",
+  "box_caution_now"
+ ],
+ "models": {
+  "always the training rate": {
+   "build_seasons": {
+    "rows": 4952373,
+    "closures": 443,
+    "brier": 8.944655423985323e-05,
+    "brier_skill": -2.7829636235709998e-05,
+    "avg_precision": 6.77237663428587e-05,
+    "roc_auc": 0.3225608628897726,
+    "alarm_level": 0.00011318006456184552,
+    "hits": 52,
+    "misses": 391,
+    "false_alarms": 1497649,
+    "csi": 3.471081882821616e-05
+   },
+   "locked_seasons": {
+    "rows": 2833834,
+    "closures": 365,
+    "brier": 0.00012878572824030874,
+    "brier_skill": 0.0,
+    "avg_precision": 0.0001288007695581322,
+    "roc_auc": 0.5,
+    "alarm_level": 0.00011318006456184552,
+    "hits": 0,
+    "misses": 365,
+    "false_alarms": 0,
+    "csi": 0.0
+   }
+  },
+  "rain rule (1 h)": {
+   "build_seasons": {
+    "rows": 4952373,
+    "closures": 443,
+    "brier": 8.939832394528438e-05,
+    "brier_skill": 0.00051139333563055,
+    "avg_precision": 0.0006008355272543186,
+    "roc_auc": 0.33775319305810575,
+    "alarm_level": 0.03515625,
+    "hits": 2,
+    "misses": 441,
+    "false_alarms": 111,
+    "csi": 0.0036101083032490976
+   },
+   "locked_seasons": {
+    "rows": 2833834,
+    "closures": 365,
+    "brier": 0.00012878041633653195,
+    "brier_skill": 4.1246059244048894e-05,
+    "avg_precision": 0.00017651325963913132,
+    "roc_auc": 0.5013599811339252,
+    "alarm_level": 0.03515625,
+    "hits": 0,
+    "misses": 365,
+    "false_alarms": 0,
+    "csi": 0.0
+   }
+  },
+  "rain rule (3 h)": {
+   "build_seasons": {
+    "rows": 4952373,
+    "closures": 443,
+    "brier": 8.936145500820113e-05,
+    "brier_skill": 0.000923594380664361,
+    "avg_precision": 0.0011937765291792782,
+    "roc_auc": 0.36531455489828646,
+    "alarm_level": 0.015414258188824663,
+    "hits": 29,
+    "misses": 414,
+    "false_alarms": 2108,
+    "csi": 0.011368090944727557
+   },
+   "locked_seasons": {
+    "rows": 2833834,
+    "closures": 365,
+    "brier": 0.00012862662074957036,
+    "brier_skill": 0.0012354434991546093,
+    "avg_precision": 0.0015023004465704753,
+    "roc_auc": 0.5313257991606466,
+    "alarm_level": 0.015414258188824663,
+    "hits": 0,
+    "misses": 365,
+    "false_alarms": 0,
+    "csi": 0.0
+   }
+  },
+  "FLASH rule (CREST flow)": {
+   "build_seasons": {
+    "rows": 4952373,
+    "closures": 443,
+    "brier": 8.945202501166301e-05,
+    "brier_skill": -8.899380411087066e-05,
+    "avg_precision": 0.000506126283534064,
+    "roc_auc": 0.3563360240156995,
+    "alarm_level": 0.00827266710787558,
+    "hits": 33,
+    "misses": 410,
+    "false_alarms": 5195,
+    "csi": 0.0058531394111387015
+   },
+   "locked_seasons": {
+    "rows": 2833834,
+    "closures": 365,
+    "brier": 0.0001285894173378789,
+    "brier_skill": 0.0015243218725565777,
+    "avg_precision": 0.0017654461146727155,
+    "roc_auc": 0.5758069015328744,
+    "alarm_level": 0.00827266710787558,
+    "hits": 0,
+    "misses": 365,
+    "false_alarms": 0,
+    "csi": 0.0
+   }
+  },
+  "FLASH rule (rain / guidance)": {
+   "build_seasons": {
+    "rows": 4952373,
+    "closures": 443,
+    "brier": 8.94212796288106e-05,
+    "brier_skill": 0.0002547448535326069,
+    "avg_precision": 0.00034642674852415286,
+    "roc_auc": 0.3393535262916096,
+    "alarm_level": 0.012925969447708578,
+    "hits": 2,
+    "misses": 441,
+    "false_alarms": 304,
+    "csi": 0.002677376171352075
+   },
+   "locked_seasons": {
+    "rows": 2833834,
+    "closures": 365,
+    "brier": 0.00012877480749887653,
+    "brier_skill": 8.479776122261029e-05,
+    "avg_precision": 0.00021580475540520822,
+    "roc_auc": 0.5040607090286447,
+    "alarm_level": 0.012925969447708578,
+    "hits": 0,
+    "misses": 365,
+    "false_alarms": 0,
+    "csi": 0.0
+   }
+  },
+  "saved gauge model (live now)": {
+   "build_seasons": {
+    "rows": 4952373,
+    "closures": 443,
+    "brier": 0.05107485909131949,
+    "brier_skill": -570.0256914884214,
+    "avg_precision": 0.0013266770150406606,
+    "roc_auc": 0.7708243392836518,
+    "alarm_level": 0.8320160508155823,
+    "hits": 47,
+    "misses": 396,
+    "false_alarms": 8325,
+    "csi": 0.005360401459854015
+   },
+   "locked_seasons": {
+    "rows": 2833834,
+    "closures": 365,
+    "brier": 0.043990672118205114,
+    "brier_skill": -340.5803343994792,
+    "avg_precision": 0.0035035367082432997,
+    "roc_auc": 0.8010133572798418,
+    "alarm_level": 0.8320160508155823,
+    "hits": 22,
+    "misses": 343,
+    "false_alarms": 2348,
+    "csi": 0.008109104312569112
+   }
+  },
+  "gauge logistic, refit": {
+   "build_seasons": {
+    "rows": 4952373,
+    "closures": 443,
+    "brier": 8.943893953039151e-05,
+    "brier_skill": 5.730412258853068e-05,
+    "avg_precision": 0.00046871537535925163,
+    "roc_auc": 0.5254839348293592,
+    "alarm_level": 0.001854018191806972,
+    "hits": 31,
+    "misses": 412,
+    "false_alarms": 18477,
+    "csi": 0.001638477801268499
+   },
+   "locked_seasons": {
+    "rows": 2833834,
+    "closures": 365,
+    "brier": 0.00012861748109571636,
+    "brier_skill": 0.0013064114082457223,
+    "avg_precision": 0.003628596726127053,
+    "roc_auc": 0.6989387315573677,
+    "alarm_level": 0.001854018191806972,
+    "hits": 60,
+    "misses": 305,
+    "false_alarms": 7506,
+    "csi": 0.00762291957819845
+   }
+  },
+  "boosted trees, weather and gauges only": {
+   "build_seasons": {
+    "rows": 4952373,
+    "closures": 443,
+    "brier": 9.341607792872188e-05,
+    "brier_skill": -0.044407785834707836,
+    "avg_precision": 0.007773906773819112,
+    "roc_auc": 0.8515155593004327,
+    "alarm_level": 0.0420860741661079,
+    "hits": 40,
+    "misses": 403,
+    "false_alarms": 1666,
+    "csi": 0.01896633475580844
+   },
+   "locked_seasons": {
+    "rows": 2833834,
+    "closures": 365,
+    "brier": 0.00012868612286615977,
+    "brier_skill": 0.0007734193494104424,
+    "avg_precision": 0.014659726657558658,
+    "roc_auc": 0.8648567910392932,
+    "alarm_level": 0.0420860741661079,
+    "hits": 38,
+    "misses": 327,
+    "false_alarms": 849,
+    "csi": 0.03130148270181219
+   }
+  },
+  "boosted trees, no FLASH": {
+   "build_seasons": {
+    "rows": 4952373,
+    "closures": 443,
+    "brier": 9.478882955616099e-05,
+    "brier_skill": -0.05975538465820596,
+    "avg_precision": 0.0059722600326659785,
+    "roc_auc": 0.8299845153746037,
+    "alarm_level": 0.04426600830687741,
+    "hits": 41,
+    "misses": 402,
+    "false_alarms": 1665,
+    "csi": 0.019449715370018977
+   },
+   "locked_seasons": {
+    "rows": 2833834,
+    "closures": 365,
+    "brier": 0.00012898742231248593,
+    "brier_skill": -0.0015661213003419494,
+    "avg_precision": 0.014559792542349282,
+    "roc_auc": 0.8758084012193252,
+    "alarm_level": 0.04426600830687741,
+    "hits": 32,
+    "misses": 333,
+    "false_alarms": 777,
+    "csi": 0.028021015761821366
+   }
+  },
+  "boosted trees, all inputs": {
+   "build_seasons": {
+    "rows": 4952373,
+    "closures": 443,
+    "brier": 9.135934992321123e-05,
+    "brier_skill": -0.021413213701861222,
+    "avg_precision": 0.007261201699206822,
+    "roc_auc": 0.8487089702066093,
+    "alarm_level": 0.03989694247462901,
+    "hits": 36,
+    "misses": 407,
+    "false_alarms": 1670,
+    "csi": 0.017037387600567912
+   },
+   "locked_seasons": {
+    "rows": 2833834,
+    "closures": 365,
+    "brier": 0.0001289137111290505,
+    "brier_skill": -0.000993766083326797,
+    "avg_precision": 0.01873220935327996,
+    "roc_auc": 0.8738714928349336,
+    "alarm_level": 0.03989694247462901,
+    "hits": 51,
+    "misses": 314,
+    "false_alarms": 1234,
+    "csi": 0.03189493433395872
+   }
+  },
+  "boosted trees, app inputs": {
+   "build_seasons": {
+    "rows": 4952373,
+    "closures": 443,
+    "brier": 8.947339764411488e-05,
+    "brier_skill": -0.0003279435034713174,
+    "avg_precision": 0.0037198858995466906,
+    "roc_auc": 0.9164858894723124,
+    "alarm_level": 0.004998390564037252,
+    "hits": 96,
+    "misses": 347,
+    "false_alarms": 11549,
+    "csi": 0.008005336891260841
+   },
+   "locked_seasons": {
+    "rows": 2833834,
+    "closures": 365,
+    "brier": 0.00012799710568310571,
+    "brier_skill": 0.006123524461743801,
+    "avg_precision": 0.0135473521794374,
+    "roc_auc": 0.9735640614636096,
+    "alarm_level": 0.004998390564037252,
+    "hits": 132,
+    "misses": 233,
+    "false_alarms": 8707,
+    "csi": 0.01455026455026455
+   }
+  }
+ },
+ "random_row_split_demo": {
+  "rows": 990474,
+  "closures": 92,
+  "brier": 9.227961535995309e-05,
+  "brier_skill": 0.0064235637395582135,
+  "avg_precision": 0.022204081222825058,
+  "roc_auc": 0.9235929155750443,
+  "alarm_level": 0.020984209627854376,
+  "hits": 22,
+  "misses": 70,
+  "false_alarms": 651,
+  "csi": 0.029609690444145357
+ },
+ "practical": {
+  "within 1 h": {
+   "rain rule (3 h)": {
+    "alarm_level": 10.300000190734863,
+    "county": {
+     "closures": 365,
+     "warned": 231,
+     "alarm_point_days": 12220,
+     "alarm_point_days_no_closure": 11914,
+     "closure_point_days": 363,
+     "avg_precision": 0.009410480383230021,
+     "roc_auc": 0.9246670738381453
+    },
+    "metro": {
+     "closures": 110,
+     "warned": 58,
+     "alarm_point_days": 2745,
+     "alarm_point_days_no_closure": 2670,
+     "closure_point_days": 108,
+     "avg_precision": 0.006609871314235205,
+     "roc_auc": 0.8871444149964279
+    }
+   },
+   "FLASH rule (CREST flow)": {
+    "alarm_level": 0.10000000149011612,
+    "county": {
+     "closures": 365,
+     "warned": 250,
+     "alarm_point_days": 16715,
+     "alarm_point_days_no_closure": 16453,
+     "closure_point_days": 363,
+     "avg_precision": 0.0047912609148731,
+     "roc_auc": 0.824304183559069
+    },
+    "metro": {
+     "closures": 110,
+     "warned": 67,
+     "alarm_point_days": 3598,
+     "alarm_point_days_no_closure": 3525,
+     "closure_point_days": 108,
+     "avg_precision": 0.0028307145191297884,
+     "roc_auc": 0.7864557622857044
+    }
+   },
+   "saved gauge model (live now)": {
+    "alarm_level": 0.42012616991996765,
+    "county": {
+     "closures": 365,
+     "warned": 184,
+     "alarm_point_days": 22040,
+     "alarm_point_days_no_closure": 21772,
+     "closure_point_days": 363,
+     "avg_precision": 0.0035035367082432997,
+     "roc_auc": 0.8010133572798418
+    },
+    "metro": {
+     "closures": 110,
+     "warned": 55,
+     "alarm_point_days": 6649,
+     "alarm_point_days_no_closure": 6570,
+     "closure_point_days": 108,
+     "avg_precision": 0.0017356519679859461,
+     "roc_auc": 0.7814416159674028
+    }
+   },
+   "boosted trees, all inputs": {
+    "alarm_level": 0.0008327384852298995,
+    "county": {
+     "closures": 365,
+     "warned": 195,
+     "alarm_point_days": 5569,
+     "alarm_point_days_no_closure": 5352,
+     "closure_point_days": 363,
+     "avg_precision": 0.014853013085772061,
+     "roc_auc": 0.8792560938310978
+    },
+    "metro": {
+     "closures": 110,
+     "warned": 45,
+     "alarm_point_days": 1201,
+     "alarm_point_days_no_closure": 1152,
+     "closure_point_days": 108,
+     "avg_precision": 0.009215215327800839,
+     "roc_auc": 0.8473712528795835
+    }
+   },
+   "boosted trees, app inputs": {
+    "alarm_level": 0.0011296943740592407,
+    "county": {
+     "closures": 365,
+     "warned": 254,
+     "alarm_point_days": 10808,
+     "alarm_point_days_no_closure": 10503,
+     "closure_point_days": 363,
+     "avg_precision": 0.013740748048797675,
+     "roc_auc": 0.9742197212858357
+    },
+    "metro": {
+     "closures": 110,
+     "warned": 66,
+     "alarm_point_days": 2546,
+     "alarm_point_days_no_closure": 2469,
+     "closure_point_days": 108,
+     "avg_precision": 0.00917708906380115,
+     "roc_auc": 0.9622268400802629
+    }
+   }
+  },
+  "within 3 h": {
+   "rain rule (3 h)": {
+    "alarm_level": 6.700000286102295,
+    "county": {
+     "closures": 1091,
+     "warned": 666,
+     "alarm_point_days": 17043,
+     "alarm_point_days_no_closure": 16716,
+     "closure_point_days": 370,
+     "avg_precision": 0.021443433126045408,
+     "roc_auc": 0.897043312945984
+    },
+    "metro": {
+     "closures": 326,
+     "warned": 175,
+     "alarm_point_days": 4126,
+     "alarm_point_days_no_closure": 4038,
+     "closure_point_days": 109,
+     "avg_precision": 0.018106646409588003,
+     "roc_auc": 0.866629475546289
+    }
+   },
+   "FLASH rule (CREST flow)": {
+    "alarm_level": 0.10000000149011612,
+    "county": {
+     "closures": 1091,
+     "warned": 630,
+     "alarm_point_days": 16715,
+     "alarm_point_days_no_closure": 16449,
+     "closure_point_days": 370,
+     "avg_precision": 0.009115874447755188,
+     "roc_auc": 0.7690248908073594
+    },
+    "metro": {
+     "closures": 326,
+     "warned": 156,
+     "alarm_point_days": 3598,
+     "alarm_point_days_no_closure": 3524,
+     "closure_point_days": 109,
+     "avg_precision": 0.004466293672261404,
+     "roc_auc": 0.7209402644991503
+    }
+   },
+   "saved gauge model (live now)": {
+    "alarm_level": 0.3895600140094757,
+    "county": {
+     "closures": 1091,
+     "warned": 504,
+     "alarm_point_days": 29662,
+     "alarm_point_days_no_closure": 29383,
+     "closure_point_days": 370,
+     "avg_precision": 0.006806939317262313,
+     "roc_auc": 0.770043314192052
+    },
+    "metro": {
+     "closures": 326,
+     "warned": 146,
+     "alarm_point_days": 12444,
+     "alarm_point_days_no_closure": 12363,
+     "closure_point_days": 109,
+     "avg_precision": 0.003185182674339572,
+     "roc_auc": 0.7224433902794728
+    }
+   },
+   "boosted trees, all inputs": {
+    "alarm_level": 0.00076138765231208,
+    "county": {
+     "closures": 1091,
+     "warned": 525,
+     "alarm_point_days": 7459,
+     "alarm_point_days_no_closure": 7234,
+     "closure_point_days": 370,
+     "avg_precision": 0.032786176815372464,
+     "roc_auc": 0.8436285591416897
+    },
+    "metro": {
+     "closures": 326,
+     "warned": 124,
+     "alarm_point_days": 1539,
+     "alarm_point_days_no_closure": 1486,
+     "closure_point_days": 109,
+     "avg_precision": 0.014429218347295646,
+     "roc_auc": 0.8288104834465251
+    }
+   },
+   "boosted trees, app inputs": {
+    "alarm_level": 0.0005991194404392484,
+    "county": {
+     "closures": 1091,
+     "warned": 843,
+     "alarm_point_days": 26325,
+     "alarm_point_days_no_closure": 25964,
+     "closure_point_days": 370,
+     "avg_precision": 0.02695634471589884,
+     "roc_auc": 0.94266954600018
+    },
+    "metro": {
+     "closures": 326,
+     "warned": 260,
+     "alarm_point_days": 6456,
+     "alarm_point_days_no_closure": 6349,
+     "closure_point_days": 109,
+     "avg_precision": 0.019993899921137415,
+     "roc_auc": 0.9453144502910849
+    }
+   }
+  }
+ },
+ "routes": {
+  "boosted trees, app inputs": {
+   "alarm_level": 0.0011527632335779359,
+   "route_hours": 30650,
+   "closure_hours": 5,
+   "warned": 5,
+   "alarm_route_days": 198,
+   "alarm_route_days_no_closure": 194,
+   "closure_route_days": 4,
+   "roc_auc": 0.979533365965084,
+   "avg_precision": 0.0060436770558121924,
+   "calibration": [
+    {
+     "shown": "0%-1%",
+     "route_hours": 30427,
+     "mean_shown": 0.00018082919851406808,
+     "closed": 0.0001314621881881224
+    },
+    {
+     "shown": "1%-5%",
+     "route_hours": 193,
+     "mean_shown": 0.020012305216234958,
+     "closed": 0.0051813471502590676
+    },
+    {
+     "shown": "5%-20%",
+     "route_hours": 29,
+     "mean_shown": 0.08213743901023572,
+     "closed": 0.0
+    },
+    {
+     "shown": "20%-101%",
+     "route_hours": 1,
+     "mean_shown": 0.23640445067668714,
+     "closed": 0.0
+    }
+   ]
+  },
+  "saved gauge model (live now)": {
+   "alarm_level": 0.9822888900730951,
+   "route_hours": 30650,
+   "closure_hours": 5,
+   "warned": 3,
+   "alarm_route_days": 163,
+   "alarm_route_days_no_closure": 159,
+   "closure_route_days": 4,
+   "roc_auc": 0.9593930494371024,
+   "avg_precision": 0.004318752226945789,
+   "calibration": [
+    {
+     "shown": "0%-1%",
+     "route_hours": 0,
+     "mean_shown": null,
+     "closed": null
+    },
+    {
+     "shown": "1%-5%",
+     "route_hours": 0,
+     "mean_shown": null,
+     "closed": null
+    },
+    {
+     "shown": "5%-20%",
+     "route_hours": 0,
+     "mean_shown": null,
+     "closed": null
+    },
+    {
+     "shown": "20%-101%",
+     "route_hours": 30650,
+     "mean_shown": 0.7989315128594188,
+     "closed": 0.0001631321370309951
+    }
+   ]
+  },
+  "FLASH rule (CREST flow)": {
+   "alarm_level": 0.10000000149011612,
+   "route_hours": 30650,
+   "closure_hours": 5,
+   "warned": 5,
+   "alarm_route_days": 127,
+   "alarm_route_days_no_closure": 123,
+   "closure_route_days": 4,
+   "roc_auc": 0.9778789362049274,
+   "avg_precision": 0.0037795906161538603
+  },
+  "rain rule (3 h)": {
+   "alarm_level": 10.300000190734863,
+   "route_hours": 30650,
+   "closure_hours": 5,
+   "warned": 1,
+   "alarm_route_days": 158,
+   "alarm_route_days_no_closure": 156,
+   "closure_route_days": 4,
+   "roc_auc": 0.6434491760482949,
+   "avg_precision": 0.002410723182637994
+  }
+ }
+}

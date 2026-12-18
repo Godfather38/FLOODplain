@@ -1,4 +1,4 @@
-import { closureGaugeInputs, closureEstimateHtml } from './closure-predictor.js?v=dev';
+import { closureGaugeInputs, closureEstimateHtml, loadClosureRadar, routeClosureModel } from './closure-predictor.js?v=dev';
 import { projectedScore, refreshRadar } from './radar.js?v=dev';
 import { routeModelText } from './road-forecast.js?v=dev';
 import {mountDiagnostics} from './diagnostics.js?v=dev';
@@ -221,6 +221,18 @@ async function refreshSfincs() {
   view = compute(data);
   if (!['report', 'alerts'].includes(where().screen)) render();
 }
+// Radar rain and FLASH grids for the one-hour closure model, read from NOAA's MRMS archive after
+// the first screen. Until they arrive, or if they don't, the estimate reads unavailable.
+let closureRadarRun = 0;
+async function refreshClosureRadar() {
+  const run = ++closureRadarRun;
+  let radar;
+  try { radar = await loadClosureRadar(Date.now()); } catch (e) { radar = { status: 'unavailable', reason: `Radar files did not load (${e.message}).` }; }
+  if (run !== closureRadarRun || !data) return;
+  data.closureRadar = radar;
+  view = compute(data);
+  if (!['report', 'alerts'].includes(where().screen)) render();
+}
 // One rating row per route from the SFINCS forecast, while the run covers now. It can only raise
 // the route's level: worst() keeps a closure or a gauge reading where it was.
 function addSfincs(r, d) {
@@ -237,7 +249,9 @@ function compute(d) {
   const fpResults = Object.fromEntries(FAILURE_POINTS.map((fp) => [fp.id, rateFailurePoint(fp, {...d,bridgeEvidence:structureRecords}, cfg)]));
   // HAND only adds to the result, so a fault in it can't take the ratings down with it.
   try { handModel?.applyHand(fpResults, d.hand); } catch { /* ratings stand without it */ }
-  const rated = rateRoutes(routeFeatures, fpResults, FAILURE_POINTS, { closures: d.closures, radiusM: cfg.CLOSURE_RADIUS_M, roadEvents: d.roadEvents, now: d.now }).map((r) => addSfincs(r, d)).map((r) => { const score = routeScore(r); return { ...r, score: score == null ? score : Math.max(score, ...r.points.map((p) => pointScore(p) ?? 1)) }; });
+  const featureOf = Object.fromEntries(routeFeatures.map((f) => [f.properties.id, f]));
+  const closureModel = (r) => { try { return routeClosureModel(featureOf[r.id], FAILURE_POINTS, d, { radiusM: cfg.CLOSURE_RADIUS_M }); } catch { return { status: 'unavailable', hour: null, points: [] }; } };
+  const rated = rateRoutes(routeFeatures, fpResults, FAILURE_POINTS, { closures: d.closures, radiusM: cfg.CLOSURE_RADIUS_M, roadEvents: d.roadEvents, now: d.now }).map((r) => ({ ...r, closureModel: closureModel(r) })).map((r) => addSfincs(r, d)).map((r) => { const score = routeScore(r); return { ...r, score: score == null ? score : Math.max(score, ...r.points.map((p) => pointScore(p) ?? 1)) }; });
   const nwsQuiet = Array.isArray(d.nws) && !d.nws.some((a) => /flood/i.test(a.event));
   const underpasses = UNDERPASSES.map((up) => ({ ...up, result: rateFailurePoint(up, d, cfg) }));
   // Readable times and names for the screen; alerts keep the source wording.
@@ -830,6 +844,9 @@ function wireReport() {
 
 // Newest first. Add a line here whenever something people can notice changes.
 const UPDATES = [
+  ['December 17, 2026', [
+    'Changed: the one-hour closure estimate on route cards now looks at radar rain and NOAA FLASH near each county barricade the route uses, plus the two nearest river gauges and the county\'s current list. Tested on the 2025 and 2026 storm seasons, held out of training, it picked out closures with fewer false alarms than FLASH alone or the earlier gauge-only estimate.',
+  ]],
   ['November 12, 2026', [
     'Map, Live: the Live scenario now shows the live all-route model, three model areas with 6.25 m cells on the roads, covering every route instead of only the strip along the Santa Cruz. If no model area has a run from the last 3 hours, the 100 m river run shows instead and the run note says why.',
     'Flood simulator, storyline: the Crossings tab on the Map lists when modeled water reaches each road and crossing in the run you loaded, how deep it gets and when it clears. Tap one to jump to that moment and place.',
@@ -1245,6 +1262,7 @@ async function check() {
     if (data && !next.closures && !next.alert && !next.nws && !Object.values(next.flows).some((f) => f.fresh)) throw new Error('No feeds answered');
     next.hand = data?.hand ?? null; // Keep the last HAND result until the new one arrives.
     next.sfincs = data?.sfincs ?? null; // And the last SFINCS road forecast.
+    if (data?.closureRadar?.status === 'ok' && next.now - data.closureRadar.time <= 30 * 60000) next.closureRadar = data.closureRadar; // And recent radar grids.
     const nextView = compute(next);
     data = next;
     view = nextView;
@@ -1253,6 +1271,7 @@ async function check() {
     render();
     refreshHand();
     refreshSfincs();
+    refreshClosureRadar();
   } catch (e) {
     if (!view) throw e;
     $('#load-status').textContent = 'Couldn’t update conditions. Showing the previous check. Tap Check again to retry.';

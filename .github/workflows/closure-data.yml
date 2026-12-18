@@ -1,0 +1,31 @@
+name: Closure model data
+# Downloads the county barricade history and USGS 15-min flow that the closure model is
+# trained and scored on (tools/closure/fetch_labels.py) and commits them to the branch it
+# ran on. Runs on a push that changes the fetcher, or by hand.
+on:
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/closure-data.yml, tools/closure/fetch_labels.py]
+permissions:
+  contents: write
+concurrency:
+  group: closure-data-${{ github.ref_name }}
+  cancel-in-progress: true
+jobs:
+  fetch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/closure/fetch_labels.py
+      - name: Commit the data to this branch
+        run: |
+          git config user.name "closure-data"
+          git config user.email "actions@users.noreply.github.com"
+          git add tools/closure/data
+          git diff --cached --quiet && exit 0
+          git commit -qm "Closure model data $(date -u +%F)"
+          git push -q origin HEAD:${{ github.ref_name }}

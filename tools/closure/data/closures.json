@@ -1,0 +1,5262 @@
+[
+{
+"id": "318521ce-b065-47ca-8d46-5ade01b15228",
+"location": "Mile Wide Rd west of San Joaquin Rd at the Brawley Wash ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.2481,
+"lon": -111.2371,
+"created": 1593626518544,
+"edited": 1793826649156
+},
+{
+"id": "15b6c4b1-8909-47c5-bfa8-177a8ce744ee",
+"location": "Milton Rd west of Leslie Av ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.147,
+"lon": -110.9159,
+"created": 1593626540797,
+"edited": 1654904268555
+},
+{
+"id": "1ea3676a-daf3-404d-81ce-6169f88545f9",
+"location": "Milton Rd east of Leslie Av ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.147,
+"lon": -110.9154,
+"created": 1593626555152,
+"edited": 1654904266578
+},
+{
+"id": "5452270e-443d-4164-88df-157aa77541e3",
+"location": "Mission Rd north of Campus Dr ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.0917,
+"lon": -111.0219,
+"created": 1593626609897,
+"edited": 1793897654941
+},
+{
+"id": "c4136492-2e69-46b1-bbdc-60e5fd09ccd1",
+"location": "Mission Rd north of Los Reales Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1193,
+"lon": -111.0178,
+"created": 1593626672314,
+"edited": 1654904254431
+},
+{
+"id": "fd000176-a907-4c56-b480-a9197ec65227",
+"location": "Mission Rd north of MP 1 ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.88493,
+"lon": -111.06742,
+"created": 1593626682969,
+"edited": 1792533134232
+},
+{
+"id": "80e24dd4-f6d3-4017-af65-853d2042c60f",
+"location": "Mission Rd north of San Xavier Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1139,
+"lon": -111.01823,
+"created": 1593626703503,
+"edited": 1690922691616
+},
+{
+"id": "e984a2ca-8f14-46bf-a465-694f46c8f245",
+"location": "Mission Rd north of Valencia Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1341,
+"lon": -111.016,
+"created": 1593626726467,
+"edited": 1793897630691
+},
+{
+"id": "874eb176-0dca-4837-a86b-85f699f400fa",
+"location": "Mission Rd south of Drexel Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1483,
+"lon": -111.0131,
+"created": 1593626749763,
+"edited": 1793897622311
+},
+{
+"id": "f7d385de-142b-47cc-8030-8a17ba099405",
+"location": "Mission Rd south of Helmet Peak Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.9569,
+"lon": -111.0749,
+"created": 1593626780554,
+"edited": 1654904230662
+},
+{
+"id": "6c3cac5a-bf9b-4522-9364-0375ba4eced5",
+"location": "Mission Rd south of Los Reales Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.11482,
+"lon": -111.01822,
+"created": 1593626814313,
+"edited": 1760535462883
+},
+{
+"id": "13aaa4f9-fbd5-4ac7-98e4-5d2b3057ee43",
+"location": "Mission Rd south of MP 1 ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.88368,
+"lon": -111.06512,
+"created": 1593626842517,
+"edited": 1792533155558
+},
+{
+"id": "9de9d83c-1a04-4505-bce6-961cf4befb26",
+"location": "Mission Rd south of San Xavier Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1044,
+"lon": -111.0192,
+"created": 1593626859938,
+"edited": 1654904217182
+},
+{
+"id": "985cc1bf-5eee-4970-848e-22f0aca3b121",
+"location": "Mission Rd south of Valencia Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1337,
+"lon": -111.0161,
+"created": 1593626915990,
+"edited": 1760535441504
+},
+{
+"id": "80d35fe9-cb58-4408-9306-ddca841e634e",
+"location": "Mount Lemmon Short Rd east of Catalina Hy",
+"event": "Snow_Ice",
+"status": "Open",
+"lat": 32.30362,
+"lon": -110.74494,
+"created": 1593626944455,
+"edited": 1709928525587
+},
+{
+"id": "f6c715bc-ffbc-47b5-997a-341d419278e6",
+"location": "Mount Lemmon Short Rd west of Soldier Tr",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.3016,
+"lon": -110.7389,
+"created": 1593626961296,
+"edited": 1684347876437
+},
+{
+"id": "ff586e80-2d43-4d12-a988-af0275961e25",
+"location": "Neal Av north of Bopp Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1774,
+"lon": -111.1568,
+"created": 1593626985041,
+"edited": 1654904199745
+},
+{
+"id": "73d76788-211a-4d3e-9a8f-e60a35bece16",
+"location": "Neal Av south of Floyd St",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.18024,
+"lon": -111.15687,
+"created": 1593627001533,
+"edited": 1683928464815
+},
+{
+"id": "fb5c9d4b-d5db-4d56-8784-1f68f9c87552",
+"location": "Oasis Rd east of Carolanne Dr ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.3883,
+"lon": -111.0673,
+"created": 1593627020972,
+"edited": 1654904189419
+},
+{
+"id": "82d01264-ab9c-4f2e-8676-02d8368bc686",
+"location": "Oasis Rd west of Camino De Oeste to Carolanne Dr ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.3883,
+"lon": -111.0636,
+"created": 1593627035321,
+"edited": 1654904183810
+},
+{
+"id": "8e565f88-a386-4d6f-8d3b-b3ec44507679",
+"location": "Old Ajo Hy northeast of Ajo Hy ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1452,
+"lon": -111.1421,
+"created": 1593627074146,
+"edited": 1792533010039
+},
+{
+"id": "2965f34a-f01d-476a-b382-48bda7beda3a",
+"location": "Old Ajo Hy west of San Joaquin Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1543,
+"lon": -111.1273,
+"created": 1593627086390,
+"edited": 1792532983711
+},
+{
+"id": "590c11b7-e2e7-4c4a-9ab4-4d9d3d10bcbc",
+"location": "Old Nogales Hy 1st dip north of Lumber St ",
+"event": "Flooding",
+"status": "Proceed with Caution",
+"lat": 32.0452,
+"lon": -110.9476,
+"created": 1593627112233,
+"edited": 1793731503522
+},
+{
+"id": "20a4a98a-345f-46d8-b18d-9066c0642efa",
+"location": "Old Nogales Hy south of Lumber St at Pretty Ranch Wash ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.0232,
+"lon": -110.9423,
+"created": 1593627135366,
+"edited": 1654904163936
+},
+{
+"id": "18852d67-4b72-432f-b907-7c6c75f2b457",
+"location": "Old Nogales Hy south of Summit St at Flato Wash ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.0475,
+"lon": -110.9492,
+"created": 1593627146746,
+"edited": 1784755022300
+},
+{
+"id": "9fad8e97-ef99-4159-a2a6-faec6862e825",
+"location": "Old Spanish Tr 1st dip east of Coyote Creek Ranch Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.088350486289116,
+"lon": -110.66942940781752,
+"created": 1593627173856,
+"edited": 1749077414652
+},
+{
+"id": "7eca0ce2-ae51-4aed-8bd0-8fb4d2d30c5b",
+"location": "Old Spanish Tr at Colossal Cave Park entrance",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.0663,
+"lon": -110.6379,
+"created": 1593627193809,
+"edited": 1793592237467
+},
+{
+"id": "db10cb74-49db-411f-bd14-476b2c39773b",
+"location": "Old Spanish Tr east of Pistol Hill Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.0768,
+"lon": -110.6482,
+"created": 1593627205977,
+"edited": 1793592250486
+},
+{
+"id": "0faf1846-65a2-4979-901b-93b056d2fa5f",
+"location": "Old Spanish Tr north of Valencia Rd at Rincon Creek",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1343719996646,
+"lon": -110.73425405158996,
+"created": 1593627221312,
+"edited": 1796403271990
+},
+{
+"id": "35f1fb85-da67-42c6-8d23-c5605d99798b",
+"location": "Old Spanish Tr south of Alvord Rd at Jeremy Wash",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1444,
+"lon": -110.7346,
+"created": 1593627233242,
+"edited": 1654901471507
+},
+{
+"id": "c26c5c1f-fd1b-4380-8a0c-d82e355d0815",
+"location": "Old Spanish Tr east of Camino Del Garanon",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1278,
+"lon": -110.7211,
+"created": 1593627245011,
+"edited": 1793652595194
+},
+{
+"id": "59e8c4ec-694c-4b6e-877d-071cacf54169",
+"location": "Old Spanish Tr south of Thunderhead Ranch Rd at Rincon Creek ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.135,
+"lon": -110.7342,
+"created": 1593627269643,
+"edited": 1796403297134
+},
+{
+"id": "45f09570-4607-4d5c-ac8d-a0038018afa7",
+"location": "Old Spanish Tr west of S X9 Ranch Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.08798759543949,
+"lon": -110.66806138204517,
+"created": 1593627285141,
+"edited": 1761660729287
+},
+{
+"id": "9fcbc465-cbe8-4e0c-ad82-63c88c3547c6",
+"location": "Old Vail Connection Rd east of Old Nogales Hy ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.07575909180198,
+"lon": -110.95707125396733,
+"created": 1593627308880,
+"edited": 1654904129749
+},
+{
+"id": "17d18fce-addc-416b-aba8-6d945024acaa",
+"location": "Oracle Jaynes Station Rd east of San Joaquin Av ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.3141,
+"lon": -111.0162,
+"created": 1593628908929,
+"edited": 1654904124806
+},
+{
+"id": "645ccc79-19f1-43bd-abe8-3b5ad1ab4508",
+"location": "Oracle Jaynes Station Rd north of Calle Del Herto at the wash ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.31814,
+"lon": -111.02565,
+"created": 1593628919554,
+"edited": 1654904120275
+},
+{
+"id": "8b0c0449-e20c-40aa-ad83-6d0a483b83dc",
+"location": "Oracle Jaynes Station Rd south of Via Del Santo at the Wash",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.31863,
+"lon": -111.02618,
+"created": 1593628934079,
+"edited": 1683930561482
+},
+{
+"id": "f38172c1-95da-43b3-a8eb-c3c3cbac8204",
+"location": "Oracle Jaynes Station Rd west of La Cholla Bl ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.313,
+"lon": -111.0142,
+"created": 1593628964302,
+"edited": 1654904115108
+},
+{
+"id": "e2b34b99-b7f2-412e-a62d-51cc5cddd7db",
+"location": "San Xavier Rd west of Oidak WO G ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1031,
+"lon": -111.004,
+"created": 1593634740899,
+"edited": 1654904108936
+},
+{
+"id": "e69347b0-0296-43e3-9e01-28250a88f962",
+"location": "Sandario Rd south of Donaldson Ranch Rd at CAP Entrance",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.16207247653058,
+"lon": -111.21895121762893,
+"created": 1593634766877,
+"edited": 1790779087591
+},
+{
+"id": "17569b6f-7f86-4290-8d6e-d84b94ef39f1",
+"location": "Sandario Rd at Kinney Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.271168,
+"lon": -111.21815,
+"created": 1593634784608,
+"edited": 1654904103791
+},
+{
+"id": "ea4726e2-bc72-4483-b08d-7609ffaf196f",
+"location": "Sandario Rd at the Black Wash (about 1201 S. Sandario Rd) ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.201804,
+"lon": -111.21801,
+"created": 1593634800374,
+"edited": 1790026097020
+},
+{
+"id": "362a56c7-991e-42e1-9984-6c5083d3851a",
+"location": "Sandario Rd north of Donaldson Ranch Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1756,
+"lon": -111.218,
+"created": 1593634819393,
+"edited": 1792533032538
+},
+{
+"id": "688c27af-3c5a-4e82-ae71-cd869907acd1",
+"location": "Sandario Rd north of Picture Rocks Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.327827,
+"lon": -111.21812,
+"created": 1593634871612,
+"edited": 1692400551115
+},
+{
+"id": "6f3479e2-022c-4e71-a3d8-a6dde90e364b",
+"location": "Sandario Rd north of Snyder Hill Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.161909,
+"lon": -111.21794,
+"created": 1593634887773,
+"edited": 1790779118581
+},
+{
+"id": "ab31154f-1ad1-4018-8346-f24a85596308",
+"location": "Sandario Rd south of Desert Oasis Tr ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.228264,
+"lon": -111.21811,
+"created": 1593634909580,
+"edited": 1787751130193
+},
+{
+"id": "be7d79ea-455e-4350-b7e4-1c1c77b54cd1",
+"location": "Sandario Rd south of Emigh Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.3659,
+"lon": -111.2167,
+"created": 1593634923447,
+"edited": 1654904058975
+},
+{
+"id": "302ba968-8a22-46eb-85d9-daf6b732a200",
+"location": "Sandario Rd south of Golden Gate Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.27462,
+"lon": -111.21832,
+"created": 1593634937141,
+"edited": 1654904054501
+},
+{
+"id": "9c3b87c3-2cbb-4741-b7e3-0a3729841075",
+"location": "Sandario Rd south of Ina Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.335317,
+"lon": -111.21659,
+"created": 1593634951830,
+"edited": 1654904050436
+},
+{
+"id": "e64f9409-3bec-4e64-aed9-55c46ddec320",
+"location": "Overton Rd east of La Cholla Bl ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.3735546934697,
+"lon": -111.0121668174742,
+"created": 1593634967656,
+"edited": 1790953286448
+},
+{
+"id": "9310ef69-2b9f-419e-a21d-8690451034b6",
+"location": "Overton Rd west of Verch Wy ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.373500325603366,
+"lon": -111.00475522880586,
+"created": 1593634980859,
+"edited": 1760458547919
+},
+{
+"id": "b6b11350-7ccb-4d38-8c84-061666f4b03b",
+"location": "Park Rd east of Sandario Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1475,
+"lon": -111.2177,
+"created": 1593635008493,
+"edited": 1690496949807
+},
+{
+"id": "acc9e1db-a98b-4384-8b70-a9f111301673",
+"location": "Sandario Rd south of Mile Wide Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.248221,
+"lon": -111.21817,
+"created": 1593635013180,
+"edited": 1792532888092
+},
+{
+"id": "eec22aaa-137c-45f2-9863-9f7756e8c5e1",
+"location": "Park Rd east of Sandario Rd at end of pavement ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1475,
+"lon": -111.2006,
+"created": 1593635022986,
+"edited": 1654904031334
+},
+{
+"id": "6e9ca96c-7090-4e68-8607-16ddf6cf1a92",
+"location": "Pump Station Rd north of Avra Valley Rd ",
+"event": "Flooding",
+"status": "Proceed with Caution",
+"lat": 32.3712,
+"lon": -111.3725,
+"created": 1593635071383,
+"edited": 1791312429551
+},
+{
+"id": "3251291f-d433-458e-b89a-8ea55c5c8d35",
+"location": "Pump Station Rd north of El Tiro Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.4294,
+"lon": -111.3719,
+"created": 1593635084149,
+"edited": 1654904020896
+},
+{
+"id": "a6bea003-f778-40ea-aa71-47ce5ffd4c46",
+"location": "Sandario Rd south of San Joaquin Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.2339,
+"lon": -111.2182,
+"created": 1593635088166,
+"edited": 1684344213131
+},
+{
+"id": "51a00ef8-3269-4f91-8777-f14aa9b9ef18",
+"location": "Santa Rita Rd at end of pavement ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.914619,
+"lon": -110.91014,
+"created": 1593635105233,
+"edited": 1654904011956
+},
+{
+"id": "1626bd26-4c17-4dd3-a172-55a93cae6733",
+"location": "Pump Station Rd south of Silverbell Rd ",
+"event": "Flooding",
+"status": "Proceed with Caution",
+"lat": 32.4546,
+"lon": -111.3716,
+"created": 1593635111814,
+"edited": 1791313238074
+},
+{
+"id": "5b6fff94-0a4e-4f66-8c03-d7c644b6ae88",
+"location": "Santa Rita Rd at entrance to Imery's Marble Mine ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.850669,
+"lon": -110.81308,
+"created": 1593635116581,
+"edited": 1654904003929
+},
+{
+"id": "5e8898ed-99c3-4ba4-9135-3c3011291662",
+"location": "Redington Rd MP 24 ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.4143,
+"lon": -110.5021,
+"created": 1593635131100,
+"edited": 1676985917989
+},
+{
+"id": "686e03b0-bcb0-462b-8d1b-ca01a8895822",
+"location": "Santa Rita Rd north of Dawson Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.935742,
+"lon": -110.94031,
+"created": 1593635132725,
+"edited": 1654903985113
+},
+{
+"id": "21d462ed-1b3e-4550-9204-c807a78b6040",
+"location": "Redington Rd MP 26 ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.4351,
+"lon": -110.4983,
+"created": 1593635140946,
+"edited": 1676985946322
+},
+{
+"id": "436b9fea-ecf9-4303-b26c-e5509bb1a532",
+"location": "Santa Rita Rd south of Sahuarita Town Limits ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.9394,
+"lon": -110.9457,
+"created": 1593635145914,
+"edited": 1654903968695
+},
+{
+"id": "bff608c7-d80c-46bf-85a2-e4467618d668",
+"location": "Redington Rd MP 28 ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.4516,
+"lon": -110.4877,
+"created": 1593635150824,
+"edited": 1724335981965
+},
+{
+"id": "7b7c833b-c72a-4343-8e62-848d25f279fd",
+"location": "Shannon Rd north of Rudasill Rd at the wash ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.3163,
+"lon": -111.0287,
+"created": 1593635160843,
+"edited": 1654903959986
+},
+{
+"id": "25610816-12ef-4ab3-a0d5-070d7caff3e7",
+"location": "Shannon Rd south of Via Del Santo at the wash ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.318,
+"lon": -111.0287,
+"created": 1593635176234,
+"edited": 1654903955447
+},
+{
+"id": "2b93250e-c641-4434-b9fb-221b181ee1b3",
+"location": "Reservation Rd north of Mile Wide Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.2486,
+"lon": -111.2787,
+"created": 1593635177910,
+"edited": 1654903951294
+},
+{
+"id": "ee418a6a-0631-4f8e-b67a-071f48735d5a",
+"location": "Reservation Rd south of Manville Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.2917,
+"lon": -111.2785,
+"created": 1593635189389,
+"edited": 1792185296707
+},
+{
+"id": "073887e8-8c43-45a7-ab7b-861e2c352f71",
+"location": "Sierrita Mountain Rd north of Hilltop Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.043846,
+"lon": -111.26508,
+"created": 1593635192919,
+"edited": 1793898770777
+},
+{
+"id": "3ec03400-5225-4b83-8106-06a3ea8f3865",
+"location": "Sierrita Mountain Rd south of Ajo Hy ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.095634,
+"lon": -111.26578,
+"created": 1593635205794,
+"edited": 1793898751848
+},
+{
+"id": "685215a8-211d-4687-b33b-78dbaa2c53eb",
+"location": "River Rd east of Pontatoc Rd west of the Valley View Wash ",
+"event": "Flooding",
+"status": "Proceed with Caution",
+"lat": 32.2777,
+"lon": -110.903,
+"created": 1593635210514,
+"edited": 1793359469250
+},
+{
+"id": "ef99fa3b-f926-4881-8180-d194a78a0ca0",
+"location": "River Rd west of Swan Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.2798,
+"lon": -110.8932,
+"created": 1593635226830,
+"edited": 1670269518308
+},
+{
+"id": "230822b2-9166-4623-8520-260859e1c758",
+"location": "Silverbell Rd at end of pavement ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.4456,
+"lon": -111.4239,
+"created": 1593635238180,
+"edited": 1654903923679
+},
+{
+"id": "404c4b92-e00b-4acd-baaa-b20a8fc72615",
+"location": "Rudasill Rd east of Reliance Dr at the Pima Wash ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.3157,
+"lon": -110.9727,
+"created": 1593635247863,
+"edited": 1675896958271
+},
+{
+"id": "5f88cf2c-577d-418e-b0ff-ef205486c2f4",
+"location": "Silverbell Rd at Sasco Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.4831,
+"lon": -111.5149,
+"created": 1593635251558,
+"edited": 1654903913590
+},
+{
+"id": "4162664d-2a91-4668-a2e9-fa9886048267",
+"location": "Rudasill Rd west of Williams Dr at the Pima Wash ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.3156,
+"lon": -110.9711,
+"created": 1593635259215,
+"edited": 1675896903027
+},
+{
+"id": "89177583-cd3e-461c-b229-6e4c53188845",
+"location": "Silverbell Rd at Sweetwater Dr ",
+"event": "Flooding",
+"status": "Proceed with Caution",
+"lat": 32.279751,
+"lon": -111.03394,
+"created": 1593635264546,
+"edited": 1793584069006
+},
+{
+"id": "745aef71-e0e7-4ff0-86ea-5eba26efc9d9",
+"location": "Sage St east of Romero Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.3591,
+"lon": -111.0039,
+"created": 1593635270231,
+"edited": 1683928519388
+},
+{
+"id": "cdfa2d4b-2710-4d16-bb23-ba102d96576b",
+"location": "Sage St west of La Canada Dr ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.3591,
+"lon": -110.9962,
+"created": 1593635279176,
+"edited": 1654903894714
+},
+{
+"id": "b731ef51-1f32-406c-9fbe-6b6f8242ffd5",
+"location": "Silverbell Rd east of Pump Station Rd ",
+"event": "Flooding",
+"status": "Proceed with Caution",
+"lat": 32.454714,
+"lon": -111.37158,
+"created": 1593635287449,
+"edited": 1790790354323
+},
+{
+"id": "af66e6e2-37f6-4a9e-968b-eb632e172d75",
+"location": "Silverbell Rd north of El Camino Del Cerro ",
+"event": "Flooding",
+"status": "Proceed with Caution",
+"lat": 32.2946,
+"lon": -111.0439,
+"created": 1593635303727,
+"edited": 1793584045515
+},
+{
+"id": "2e11693b-a8a5-401e-bc5b-d0ea1e005dfa",
+"location": "Silverbell Rd north of Mallow Ln south of Idle Hour Wash ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.31795,
+"lon": -111.06262,
+"created": 1593635322770,
+"edited": 1654903881408
+},
+{
+"id": "ff542b61-59b5-44e5-b0ec-56ca809be54d",
+"location": "Silverbell Rd north of Sunset Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.3054,
+"lon": -111.0511,
+"created": 1593635342831,
+"edited": 1654903877310
+},
+{
+"id": "98ab2009-d003-41e3-9e91-c8574aaa4879",
+"location": "Silverbell Rd one lane bridge over Blanco Wash (East End)",
+"event": "Bridge Construction",
+"status": "Open",
+"lat": 32.46643125386941,
+"lon": -111.3384888637542,
+"created": 1593635361593,
+"edited": 1744835160225
+},
+{
+"id": "4b6f9bee-53a3-4f00-84fe-288226c1542b",
+"location": "Silverbell Rd south of Belmont Rd ",
+"event": "Flooding",
+"status": "Proceed with Caution",
+"lat": 32.326767,
+"lon": -111.07652,
+"created": 1593635380140,
+"edited": 1789620675594
+},
+{
+"id": "7609733c-e0b5-4cf8-9899-0dfa889cba90",
+"location": "Sahuarita Rd east of Alvernon Wy ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.9576,
+"lon": -110.9102,
+"created": 1593635394241,
+"edited": 1793635702185
+},
+{
+"id": "184a8be6-5940-46ce-a503-5011618293e7",
+"location": "Silverbell Rd south of Benjamin Rd north of Idle Hour Wash ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.31858,
+"lon": -111.06386,
+"created": 1593635397236,
+"edited": 1654903862573
+},
+{
+"id": "53e4a6ba-b1d3-477d-83da-10f56cbe949c",
+"location": "Sahuarita Rd east of Comsoft Dr ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.9576,
+"lon": -110.8753,
+"created": 1593635407404,
+"edited": 1793635724594
+},
+{
+"id": "81fc9e9f-a3c1-4f21-bd28-d7a303488a8e",
+"location": "Silverbell Rd south of El Camino Del Cerro ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.2939,
+"lon": -111.0434,
+"created": 1593635414771,
+"edited": 1654903855216
+},
+{
+"id": "975ff27d-e1ae-492e-b843-75f2a9a71352",
+"location": "Sahuarita Rd east of Davidson Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.9631,
+"lon": -110.6875,
+"created": 1593635421883,
+"edited": 1790878037275
+},
+{
+"id": "0e2afa0a-df2f-4798-9e3a-58186896f0da",
+"location": "Silverbell Rd south of Ina Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.3373,
+"lon": -111.088,
+"created": 1593635429100,
+"edited": 1654903846334
+},
+{
+"id": "59fa895b-f815-4f33-9382-5d9206006d2b",
+"location": "Sahuarita Rd east of Houghton Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.962940897756017,
+"lon": -110.77200646431014,
+"created": 1593635445016,
+"edited": 1790284432990
+},
+{
+"id": "63675b06-663b-4c52-8eb1-dca117f0bfdf",
+"location": "Silverbell Rd west of Avra Valley Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.379169,
+"lon": -111.48803,
+"created": 1593635449752,
+"edited": 1654903833789
+},
+{
+"id": "2100a499-044a-4c59-a91d-1d40a761b07d",
+"location": "Sahuarita Rd east of Langley Av ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.96304,
+"lon": -110.8445,
+"created": 1593635459993,
+"edited": 1724367898432
+},
+{
+"id": "f9cc3eb9-0720-45d4-a00e-ef4f5027ceec",
+"location": "Silverbell Rd west of Cocio Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.464,
+"lon": -111.3454,
+"created": 1593635463942,
+"edited": 1793732440012
+},
+{
+"id": "364fc4be-ed07-4e95-8382-294c91d6b78a",
+"location": "Sahuarita Rd east of Melpomene Wy ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.96298382214021,
+"lon": -110.75540899438955,
+"created": 1593635476571,
+"edited": 1749077246501
+},
+{
+"id": "bab11179-ec48-4c16-9f6f-0296a29d7150",
+"location": "Sahuarita Rd east of Petrified Forest Dr ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.9631,
+"lon": -110.8368,
+"created": 1593635487607,
+"edited": 1761660921368
+},
+{
+"id": "ad564a39-a855-4ef5-8f8f-51a5282d2f5a",
+"location": "Snyder Hill Rd east of Sandario Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1617,
+"lon": -111.2175,
+"created": 1593635491285,
+"edited": 1793897126031
+},
+{
+"id": "cb523943-b1b0-458e-b891-0d7b7807356c",
+"location": "Sahuarita Rd east of Wilmot Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.963075330477537,
+"lon": -110.85874930597846,
+"created": 1593635501978,
+"edited": 1793635756982
+},
+{
+"id": "8d31a349-7f26-41e6-a9ee-5a93e22d5cd5",
+"location": "Snyder Hill Rd at end of pavement ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1621,
+"lon": -111.1797,
+"created": 1593635505521,
+"edited": 1793897878923
+},
+{
+"id": "399a6f1d-9791-4161-a24b-11dd2548711d",
+"location": "Snyder Hill Rd west of Desert Sunrise Tr ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1623,
+"lon": -111.1667,
+"created": 1593635519649,
+"edited": 1793897081382
+},
+{
+"id": "e538a465-d750-44a9-aa84-6c6ca5718d71",
+"location": "Snyder Rd east of Catalina Hy ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.294845,
+"lon": -110.7545,
+"created": 1593635535394,
+"edited": 1796913791715
+},
+{
+"id": "c8ce8a04-28ae-47b0-82e9-b0d2751610f3",
+"location": "Sahuarita Rd west of Alvernon Wy ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.957626,
+"lon": -110.91044,
+"created": 1593635536225,
+"edited": 1790794384605
+},
+{
+"id": "58d51e4a-7663-49c7-b8c7-66a74c84418c",
+"location": "Snyder Rd east of Homestead Av ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.2948,
+"lon": -110.743,
+"created": 1593635547055,
+"edited": 1796913677566
+},
+{
+"id": "399df3cc-994b-462f-99bc-ce111261909d",
+"location": "Sahuarita Rd west of Comsoft Dr ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.9576,
+"lon": -110.8775,
+"created": 1593635547070,
+"edited": 1793635786521
+},
+{
+"id": "8adb599c-c3c0-426f-9fd3-083ea50eec75",
+"location": "Sahuarita Rd west of Davidson Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.9631,
+"lon": -110.6882,
+"created": 1593635557275,
+"edited": 1790794413856
+},
+{
+"id": "633dbdac-635d-4e38-8781-2393079bcbdf",
+"location": "Snyder Rd east of Scenic Mountain Dr at Ventana Wash ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.29423,
+"lon": -110.82828,
+"created": 1593635559907,
+"edited": 1719350120491
+},
+{
+"id": "3f98cb33-c472-41e7-abb9-e11e586a3dec",
+"location": "Sahuarita Rd west of Houghton Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.96307736899532,
+"lon": -110.77318700790354,
+"created": 1593635565811,
+"edited": 1790293953940
+},
+{
+"id": "b00bc4d5-c8fd-4d1c-9427-228a715f147c",
+"location": "Snyder Rd west of Homestead Av ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.294837,
+"lon": -110.74661,
+"created": 1593635572800,
+"edited": 1796913688584
+},
+{
+"id": "dfafe976-deed-4b25-af96-5de711dfdaae",
+"location": "Sahuarita Rd west of Langley Av ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.9631,
+"lon": -110.8448,
+"created": 1593635578238,
+"edited": 1660269093713
+},
+{
+"id": "30927b43-b087-41b0-96f8-daca87ce55d2",
+"location": "Snyder Rd west of Placita Ventana del Rio at Ventana Wash ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.294,
+"lon": -110.83,
+"created": 1593635591224,
+"edited": 1719350195629
+},
+{
+"id": "d3c37207-4807-45e8-a4b3-207ebe3ff622",
+"location": "Sahuarita Rd west of Melpomene Wy ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.962986836499816,
+"lon": -110.756176245172,
+"created": 1593635596900,
+"edited": 1749077235321
+},
+{
+"id": "42cd73a0-232f-43a5-b72b-572a286237ba",
+"location": "Snyder Rd west of Soldier Tr ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.2947,
+"lon": -110.7384,
+"created": 1593635604400,
+"edited": 1712597880382
+},
+{
+"id": "3c09653d-70b6-4b92-ac23-846c1ebeb304",
+"location": "Sahuarita Rd west of Wentworth Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.96314248565001,
+"lon": -110.72210957134058,
+"created": 1593635606849,
+"edited": 1789505337886
+},
+{
+"id": "d321f51a-9dd2-4f6d-864a-10994b5f29c1",
+"location": "Sahuarita Rd west of Wilmot Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.96307357595155,
+"lon": -110.85904770879029,
+"created": 1593635620881,
+"edited": 1790794343768
+},
+{
+"id": "9dacd9b6-5164-49b4-b6bb-b03e6053265a",
+"location": "Sorrel Ln north of Calle Torim ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.11234,
+"lon": -111.04601,
+"created": 1593635637882,
+"edited": 1654903722761
+},
+{
+"id": "4657cc31-f3ed-4b6d-a1e9-6e5a260875fa",
+"location": "Sorrel Ln south of Calle Torim ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1118,
+"lon": -111.04601,
+"created": 1593635648861,
+"edited": 1654903716758
+},
+{
+"id": "575cd8f9-9bbb-4d69-b3ab-7cb07a28dd75",
+"location": "San Joaquin Rd north of Old Ajo Hy",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.158795,
+"lon": -111.11901,
+"created": 1593635649955,
+"edited": 1787751033313
+},
+{
+"id": "8c5785fb-ca8c-4bde-b0f3-622873a1f52c",
+"location": "San Joaquin Rd south of Bopp Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.177197,
+"lon": -111.14564,
+"created": 1593635657696,
+"edited": 1787750959806
+},
+{
+"id": "1969983d-b505-4f1d-822a-86c8944e75ff",
+"location": "Speedway Bl east of Houghton Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.2354,
+"lon": -110.7726,
+"created": 1593635664385,
+"edited": 1793722655331
+},
+{
+"id": "4fac37b8-aa4d-4a9c-a1d2-205f73b00f07",
+"location": "San Pedro River Rd MP 1 at San Pedro River ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.4874,
+"lon": -110.4939,
+"created": 1593635672522,
+"edited": 1654903697844
+},
+{
+"id": "233bc548-5fa0-4ea8-b7c2-2ce62b47c6c9",
+"location": "San Pedro River Rd MP 3 at San Pedro River ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.4323,
+"lon": -110.4842,
+"created": 1593635683476,
+"edited": 1654903692125
+},
+{
+"id": "42180097-2448-4c02-8922-7257eae8d00f",
+"location": "Speedway Bl east of Wentworth Rd east of Monument Wash ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.235496,
+"lon": -110.704,
+"created": 1593635684520,
+"edited": 1760473318594
+},
+{
+"id": "291e0254-86ec-4198-a556-6d63d0997262",
+"location": "Speedway Bl east of Wentworth Rd west of Monument Wash ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.2355,
+"lon": -110.7054,
+"created": 1593635697178,
+"edited": 1675882234332
+},
+{
+"id": "f487dc95-05c6-475a-ae0d-9f43261a3b67",
+"location": "San Xavier Rd east of J Stock Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1138,
+"lon": -110.9802,
+"created": 1593635707058,
+"edited": 1760565450604
+},
+{
+"id": "f8d410d7-e168-4270-9c6c-564f44f09ede",
+"location": "Summer Tr east of Homestead Av ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.2875,
+"lon": -110.7445,
+"created": 1593635709777,
+"edited": 1654903673162
+},
+{
+"id": "79c09167-70a9-4284-a104-49d6d9cd7e03",
+"location": "San Xavier Rd east of Little Nogales Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.103,
+"lon": -111.0059,
+"created": 1593635714767,
+"edited": 1654903668254
+},
+{
+"id": "bd38a709-9eb8-4347-9a67-db15d9426d42",
+"location": "Summer Tr west of Soldier Tr ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.287435,
+"lon": -110.739,
+"created": 1593635723954,
+"edited": 1654903662238
+},
+{
+"id": "12887e37-8250-4215-a9b9-54b15384192b",
+"location": "San Xavier Rd east of Mission Rd at the Cemetery ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1067,
+"lon": -111.0144,
+"created": 1593635729892,
+"edited": 1793897646363
+},
+{
+"id": "c422694c-e4e1-4f1d-acca-b389551be3e3",
+"location": "San Xavier Rd west of Community Ln ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1067,
+"lon": -111.0126,
+"created": 1593635739969,
+"edited": 1793898678587
+},
+{
+"id": "47cddd2f-c89e-4521-81b5-cf66c83595cf",
+"location": "Summit St east of Summit Point Dr at Franco Wash ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.0668,
+"lon": -110.9324,
+"created": 1593635750994,
+"edited": 1654903646646
+},
+{
+"id": "8e32dc85-654b-49ab-b0a1-d142345ce7a5",
+"location": "San Xavier Rd west of El Paso Natural Gas Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1146,
+"lon": -110.9781,
+"created": 1593635757866,
+"edited": 1760565397419
+},
+{
+"id": "e7afe427-551b-4209-9f0f-e06677c251c8",
+"location": "Sunrise Dr east of Kolb Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.308874,
+"lon": -110.84443,
+"created": 1593635761869,
+"edited": 1676497727623
+},
+{
+"id": "b12b5537-7177-41c1-a61e-f40e02556287",
+"location": "Sunrise Dr west of Sabino Canyon Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.308955,
+"lon": -110.82414,
+"created": 1593635776999,
+"edited": 1654903632971
+},
+{
+"id": "bbdea719-838f-4caf-a5ad-25afbebb3616",
+"location": "Tanque Verde Loop Rd north of Speedway Bl at the Tanque Verde Creek",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.24072,
+"lon": -110.75565,
+"created": 1593635791709,
+"edited": 1796839357035
+},
+{
+"id": "79c3f955-a875-4961-b317-5acec90fd77b",
+"location": "Tanque Verde Loop Rd south of Linden St at the Tanque Verde Creek ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.2414,
+"lon": -110.7556,
+"created": 1593635801844,
+"edited": 1796839333551
+},
+{
+"id": "cc459f87-5da7-49eb-a8c1-22f441ab2368",
+"location": "Tanque Verde Rd at Conestoga Av ",
+"event": "Flooding",
+"status": "Proceed with Caution",
+"lat": 32.251014,
+"lon": -110.74648,
+"created": 1593635813954,
+"edited": 1793722607516
+},
+{
+"id": "4c0c8c1e-5d47-4c95-a284-8a5fec0da194",
+"location": "Thornydale Rd north of Hardy Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.3666,
+"lon": -111.0468,
+"created": 1593635832276,
+"edited": 1654903613685
+},
+{
+"id": "9f6b5977-ac04-4a29-91b4-2b6438859122",
+"location": "Thornydale Rd south of Hardydale Ci ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.3694,
+"lon": -111.0469,
+"created": 1593635843438,
+"edited": 1654903608588
+},
+{
+"id": "f3d44203-8e3c-4ae2-a4a1-8fb3794658f3",
+"location": "Trico Marana Rd east of Trico Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.4511,
+"lon": -111.3038,
+"created": 1593635861406,
+"edited": 1654903603172
+},
+{
+"id": "f78863c2-c8b2-48b9-9841-7c021d5798a1",
+"location": "Trico Marana Rd west of Marana Town Limit ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.4548,
+"lon": -111.2789,
+"created": 1593635882516,
+"edited": 1654903598682
+},
+{
+"id": "f6b6bd99-aa28-4f47-98d3-81c6116e859f",
+"location": "Trico Rd south of Hardin Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.4803,
+"lon": -111.3042,
+"created": 1593635916092,
+"edited": 1793816912774
+},
+{
+"id": "2df1ac5c-835f-41ea-bfa4-965a1de0daf0",
+"location": "Trico Rd south of the Santa Cruz River Bridge ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.4687,
+"lon": -111.3042,
+"created": 1593635927528,
+"edited": 1756305088326
+},
+{
+"id": "6a4a2527-305c-4c9c-b192-02ac030fbaf2",
+"location": "Tucson Estates Pw at Oklahoma St ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.164681,
+"lon": -111.09692,
+"created": 1593635941708,
+"edited": 1654903583765
+},
+{
+"id": "2a888e47-0ee7-44e5-8933-27149f82bd6d",
+"location": "Wentworth Rd north of Andrada Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.991,
+"lon": -110.7216,
+"created": 1593635964061,
+"edited": 1789505291795
+},
+{
+"id": "d2b29091-6be5-4867-9712-f06b9f2916b9",
+"location": "Wentworth Rd north of Sahuarita Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.9641,
+"lon": -110.7217,
+"created": 1593635982576,
+"edited": 1753241533562
+},
+{
+"id": "8c5dfdc3-227e-47e0-b589-b60099bd07f4",
+"location": "Wentworth Rd north of Speedway Bl ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.2356,
+"lon": -110.7209,
+"created": 1593635994813,
+"edited": 1761588018352
+},
+{
+"id": "9da66869-7539-4f6f-ab7c-0f630ef712ce",
+"location": "Wentworth Rd south of Cape Horn Dr ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.2459,
+"lon": -110.7209,
+"created": 1593636010533,
+"edited": 1793818079568
+},
+{
+"id": "1e6324b6-6c2e-4587-a9ab-be224b6efc50",
+"location": "Wentworth Rd south of I-10 ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.0257,
+"lon": -110.7212,
+"created": 1593636023808,
+"edited": 1790783772283
+},
+{
+"id": "e31a1cbd-81e1-4dfa-a287-d63766c42f1e",
+"location": "Westover Av north of Valencia Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1341,
+"lon": -111.0203,
+"created": 1593636038039,
+"edited": 1793909334648
+},
+{
+"id": "289ed4e6-43ac-465e-9523-e6c809991696",
+"location": "Westover Av south of Drexel Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1481,
+"lon": -111.0202,
+"created": 1593636063782,
+"edited": 1654903546551
+},
+{
+"id": "66b59499-1c7c-40ea-862f-454cefd610e1",
+"location": "Westover Av south of San Paulus Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1359,
+"lon": -111.0203,
+"created": 1593636074596,
+"edited": 1793909342784
+},
+{
+"id": "d7efdc27-d598-4c95-b1c2-fc9e987319be",
+"location": "Whitehouse Canyon Rd - 1st dip south of Valle De Las Rosas ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.85312,
+"lon": -110.97513,
+"created": 1593636094131,
+"edited": 1784755232182
+},
+{
+"id": "634b96a6-da01-4a72-bfd4-331604e70c42",
+"location": "Whitehouse Canyon Rd at Continental School ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.841992,
+"lon": -110.96034,
+"created": 1593636107580,
+"edited": 1654903530025
+},
+{
+"id": "1bfbace6-3279-4798-ad5d-76b6728c029c",
+"location": "Whitehouse Canyon Rd at the last cattleguard east of the Continental School ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.809308,
+"lon": -110.90537,
+"created": 1593636119464,
+"edited": 1654903523582
+},
+{
+"id": "c063f9f0-d616-42e6-aecb-0e9fa131e058",
+"location": "Whitehouse Canyon Rd east of Madera Canyon Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.789978,
+"lon": -110.87651,
+"created": 1593636133300,
+"edited": 1790878009012
+},
+{
+"id": "c5faa6a8-da0b-4c7c-948f-992b02243b48",
+"location": "Whitehouse Canyon Rd north of Campbell Av ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.85244,
+"lon": -110.97502,
+"created": 1593636145378,
+"edited": 1786658549171
+},
+{
+"id": "1c8ed66d-9d08-4593-b10d-9e634503ee72",
+"location": "Wilds Rd east of Lago del Oro Pw at the CDO Wash ",
+"event": "Flooding",
+"status": "Closed",
+"lat": 32.474552,
+"lon": -110.90078,
+"created": 1593636158369,
+"edited": 1793588289265
+},
+{
+"id": "409d18c7-c945-4529-b14c-46032f134c5f",
+"location": "Wilmot Rd north of Noyes St",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.973892,
+"lon": -110.85894,
+"created": 1593636171176,
+"edited": 1689354887490
+},
+{
+"id": "e2b6e3d0-95a1-4b9f-9be1-f0aff9128fcf",
+"location": "Wilmot Rd north of Sahuarita Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.96317993032112,
+"lon": -110.85888687132636,
+"created": 1593636181038,
+"edited": 1790792518394
+},
+{
+"id": "7c26b029-05c6-4707-a360-f6d9a91db48a",
+"location": "Wilmot Rd south of Andrada Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.990611,
+"lon": -110.859,
+"created": 1593636194779,
+"edited": 1793635854231
+},
+{
+"id": "c0c0fd53-6d6c-4130-946b-8939a5622c78",
+"location": "Wilmot Rd south of Valencia Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1415,
+"lon": -110.858,
+"created": 1593636209305,
+"edited": 1654903486759
+},
+{
+"id": "bc7008f8-976b-45a6-89ef-c1abbdd43cd8",
+"location": "Drexel Rd west of Brosius Av ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.14887,
+"lon": -110.91842,
+"created": 1593644353470,
+"edited": 1793726359000
+},
+{
+"id": "dbb926b5-5b77-4392-ae07-da0a06137317",
+"location": "Duval Mine Rd north of Continental Rd (north of the wash) ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.87501,
+"lon": -111.03595,
+"created": 1593644744645,
+"edited": 1654903476278
+},
+{
+"id": "de7585e2-2821-46ba-ac39-c19065a80d0b",
+"location": "Duval Mine Rd north of Continental Rd (south of the wash) ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.87435,
+"lon": -111.03682,
+"created": 1593644794769,
+"edited": 1654903471354
+},
+{
+"id": "c7b6d37f-e395-4aaa-85af-0cd60bf25047",
+"location": "El Tiro Rd east of Pump Station Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.4293,
+"lon": -111.3717,
+"created": 1593644851692,
+"edited": 1654903456480
+},
+{
+"id": "3776b5da-1394-4188-9a7f-ec8da8dc988c",
+"location": "El Tiro Rd east of Star Cluster Dr ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.42933,
+"lon": -111.33768,
+"created": 1593644889845,
+"edited": 1790105042115
+},
+{
+"id": "ec487464-7cd0-4fa1-9b54-8a75c7af2363",
+"location": "El Tiro Rd west of Cocio Rd ",
+"event": "Flooding",
+"status": "Proceed with Caution",
+"lat": 32.4293,
+"lon": -111.3473,
+"created": 1593644920938,
+"edited": 1791313780008
+},
+{
+"id": "dc5b023a-17d8-4897-aa6c-88eca859537e",
+"location": "El Tiro Rd west of Musket Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.42943,
+"lon": -111.33515,
+"created": 1593644956102,
+"edited": 1790105034715
+},
+{
+"id": "5b34d2b3-6d29-489a-8b18-ba9636ca863a",
+"location": "Elephant Head Rd east of I-19 Frontage Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.7487,
+"lon": -111.0442,
+"created": 1593644992618,
+"edited": 1753241868949
+},
+{
+"id": "5f2df312-905f-4c77-be73-cea1ae1b2151",
+"location": "Elephant Head Rd west of the Santa Cruz River ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.74419,
+"lon": -111.03538,
+"created": 1593645023668,
+"edited": 1751569877391
+},
+{
+"id": "65ff91e2-c6d3-41e2-b012-e584ef5127ce",
+"location": "Emigh Rd west of Sanders Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.36618,
+"lon": -111.23411,
+"created": 1593645055798,
+"edited": 1654903429507
+},
+{
+"id": "64204df1-5ba2-4daa-a567-9d4201d49c50",
+"location": "Fort Lowell Rd east of Melpomene Wy ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.2657,
+"lon": -110.7548,
+"created": 1593645087087,
+"edited": 1793648852126
+},
+{
+"id": "3f030493-6e57-46bd-9332-d5e764385e46",
+"location": "Fort Lowell Rd east of Showdown Pl ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.2657,
+"lon": -110.7524,
+"created": 1593645122053,
+"edited": 1793648952326
+},
+{
+"id": "fad2b61d-028b-494d-9200-c867a8d4bf66",
+"location": "Fort Lowell Rd west of Conestoga Av ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.26565,
+"lon": -110.75061,
+"created": 1593645145802,
+"edited": 1793648786751
+},
+{
+"id": "de4a175a-7ce5-49a3-a1db-a6bca84db1ad",
+"location": "Fort Lowell Rd west of Showdown Pl ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.2657,
+"lon": -110.7537,
+"created": 1593645169926,
+"edited": 1793648979943
+},
+{
+"id": "c3aaa5e4-c662-445f-8a6d-f2d8578437ed",
+"location": "Fuller Rd north of Ajo Hy ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.07682,
+"lon": -111.34414,
+"created": 1593645191508,
+"edited": 1654903403068
+},
+{
+"id": "a9187574-fe39-4473-bf69-9bef2b42c20e",
+"location": "Gates Pass Rd east of Kinney Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.2217,
+"lon": -111.1317,
+"created": 1593645217223,
+"edited": 1654903397936
+},
+{
+"id": "9f7d7957-1e8a-4413-a12e-a7b38a7e98dc",
+"location": "Gates Pass Rd west of Camino De Oeste ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.2354,
+"lon": -111.0631,
+"created": 1593645235734,
+"edited": 1654903393191
+},
+{
+"id": "abe2cd89-880a-4a46-8db9-4fa311a60044",
+"location": "Gates Pass Rd west of Gates Pl ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.2303,
+"lon": -111.0713,
+"created": 1593645261974,
+"edited": 1654903389161
+},
+{
+"id": "fe14c4a0-72fa-4350-b3aa-71b569185fae",
+"location": "Gates Pass Rd west of Via Roma ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.2297,
+"lon": -111.072,
+"created": 1593645328892,
+"edited": 1654903381985
+},
+{
+"id": "80a0762c-964b-4107-af04-b2c9f46cb59e",
+"location": "General Hitchcock Hy at base of Mountain ",
+"event": "Landslide ",
+"status": "Open",
+"lat": 32.30449422258185,
+"lon": -110.74491235847464,
+"created": 1593645360891,
+"edited": 1793579513561
+},
+{
+"id": "10986dea-6851-4326-992e-3abd55f3f42f",
+"location": "General Hitchcock Hy at MP 16 ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.3861,
+"lon": -110.6956,
+"created": 1593645405019,
+"edited": 1654903372892
+},
+{
+"id": "cfea1724-7ce0-47aa-911d-820ae6083cee",
+"location": "General Hitchcock Hy MP 13 - Chains ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.373321,
+"lon": -110.70383,
+"created": 1593645444879,
+"edited": 1654903367523
+},
+{
+"id": "a032af3e-186e-4069-9d35-66e676d21dd6",
+"location": "General Hitchcock Hy MP 15 ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.3757,
+"lon": -110.7028,
+"created": 1593645585962,
+"edited": 1654903362861
+},
+{
+"id": "50ec837e-056b-4415-b1ff-16f782f70bc9",
+"location": "General Hitchcock Hy Restrictions at MP 14 chains or 4WD ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.3688,
+"lon": -110.7165,
+"created": 1593645611675,
+"edited": 1654903358409
+},
+{
+"id": "9dd881ba-9c4c-4bf3-b2c6-2f648b71e1a9",
+"location": "Gila Av north of Calle Torim ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.112,
+"lon": -111.0503,
+"created": 1593645632030,
+"edited": 1654903353707
+},
+{
+"id": "6e7e8123-6d3c-454a-a407-3c9110411e1f",
+"location": "Hartman Ln north of Marana Town Limits ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.3666,
+"lon": -111.0803,
+"created": 1593645654641,
+"edited": 1790778223846
+},
+{
+"id": "950fb6ab-8c38-4a65-8af4-ef10185b6462",
+"location": "Hartman Ln south of Linda Vista Bl ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.3809,
+"lon": -111.0803,
+"created": 1593645677910,
+"edited": 1722887217187
+},
+{
+"id": "09f559b4-a67b-4c1d-aca3-321f8c3e7450",
+"location": "Hartman Ln south of Eaglestone Lp at Hardy Wash ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.369,
+"lon": -111.0803,
+"created": 1593645699268,
+"edited": 1790778261674
+},
+{
+"id": "0721245b-19f3-4754-b787-14a9cc1638e5",
+"location": "Hawser St east of Twin Lakes Dr ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.4891,
+"lon": -110.9126,
+"created": 1593645723319,
+"edited": 1793715547038
+},
+{
+"id": "db3fa963-9859-4c8a-955c-9b726c460167",
+"location": "Hawser St west of Coronado Forest Dr ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.48911,
+"lon": -110.9061,
+"created": 1593645744343,
+"edited": 1793715559146
+},
+{
+"id": "ead464d5-3775-4c8f-a22c-127954268bb1",
+"location": "Helmet Peak Rd east of Mission Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.9573,
+"lon": -111.0745,
+"created": 1593645764868,
+"edited": 1654903324906
+},
+{
+"id": "7ce62c4d-9881-44b7-a4e7-36012ec1f48f",
+"location": "Sahuarita Rd west of La Canada Dr ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.95791,
+"lon": -110.99721,
+"created": 1593645792354,
+"edited": 1654903320894
+},
+{
+"id": "3d8a508c-5bbb-4b36-9ed0-5e19983d352c",
+"location": "Houghton Rd north of Sahuarita Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.96325258677306,
+"lon": -110.7725275803566,
+"created": 1593645836912,
+"edited": 1721422862413
+},
+{
+"id": "8d30f2af-f637-4f46-bf1d-5e5334c1e67b",
+"location": "Houghton Rd south of Andrada Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.989,
+"lon": -110.7724,
+"created": 1593645865262,
+"edited": 1722743874045
+},
+{
+"id": "0da21054-015a-4630-bd98-c1fa114c4096",
+"location": "Ironwood Hill Dr east of El Moraga Dr ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.25076,
+"lon": -111.04554,
+"created": 1593645890167,
+"edited": 1654903308166
+},
+{
+"id": "34222374-39ea-41d2-a00a-e381649c25a8",
+"location": "Ironwood Hill Dr west of El Moraga Dr ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.25069,
+"lon": -111.04681,
+"created": 1593645911675,
+"edited": 1654903303773
+},
+{
+"id": "0c06aeb3-3965-4f25-ae91-44f9a49aaa6b",
+"location": "Irvington Rd west of Joseph Av ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.16277,
+"lon": -111.0706,
+"created": 1593645939335,
+"edited": 1654903299889
+},
+{
+"id": "a2464208-eb39-4053-9545-ece4c004567b",
+"location": "Irvington Rd east of Sunset Bl ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.16265,
+"lon": -111.08385,
+"created": 1593645969104,
+"edited": 1654903296468
+},
+{
+"id": "fcbe2451-fa09-4db7-b379-4219db88de9a",
+"location": "Joseph Av north of Mossman Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1543,
+"lon": -111.0696,
+"created": 1593645988425,
+"edited": 1654903292188
+},
+{
+"id": "0fd42938-acd7-45c6-973b-9a6b9b881cf6",
+"location": "Joseph Av south of Irvington Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.16151,
+"lon": -111.06972,
+"created": 1593646008408,
+"edited": 1654903288632
+},
+{
+"id": "cc7efff7-7f2e-48ae-9a9f-36ab713d4a5b",
+"location": "Kinney Rd at southern end of McCain Loop Rd (Gilbert Ray Campground) ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.227117,
+"lon": -111.14047,
+"created": 1593646044465,
+"edited": 1787268648266
+},
+{
+"id": "1b7f6468-cc9f-4bdf-a0f0-2c55d9417915",
+"location": "Kinney Rd north of Ajo Hy ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1713,
+"lon": -111.0715,
+"created": 1593646065389,
+"edited": 1654903280027
+},
+{
+"id": "b454bbbc-7809-41b9-a25a-e824cb92354c",
+"location": "Kinney Rd north of Hal Gras Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.20343,
+"lon": -111.12387,
+"created": 1593646084024,
+"edited": 1654903276537
+},
+{
+"id": "f095e7f7-0270-41e0-b2d1-f78dfc53d9cc",
+"location": "Kinney Rd north of Mile Wide Rd (Tucson Mountain Park) ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.25402,
+"lon": -111.19836,
+"created": 1593646116505,
+"edited": 1654902995940
+},
+{
+"id": "c16980fa-68e0-4f32-a371-2a445f8e8612",
+"location": "Kinney Rd northern end of McCain Loop Rd (Desert Museum) ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.2463,
+"lon": -111.1789,
+"created": 1593646159278,
+"edited": 1787268623471
+},
+{
+"id": "8a7594dd-1381-4e22-8d02-d9dd9221b7c9",
+"location": "Kinney Rd south of Hohokam Rd (Tucson Mountain Park) ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.2546,
+"lon": -111.199,
+"created": 1593646198235,
+"edited": 1654902987767
+},
+{
+"id": "f4bf5b75-5688-452f-a783-3e6a68be7fcf",
+"location": "Kinney Rd south of Mile Wide Rd (Desert Musuem) ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.2479,
+"lon": -111.1837,
+"created": 1593646225002,
+"edited": 1654902983219
+},
+{
+"id": "750ca8f1-492f-4b42-aa8c-c61b85522378",
+"location": "Kinney Rd south of Old Tucson Entrance ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.21447,
+"lon": -111.13097,
+"created": 1593646252249,
+"edited": 1654902978769
+},
+{
+"id": "78064267-789b-4d09-801a-215ceb9d0c3c",
+"location": "La Canada Dr north of Calle Lecho ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.8491,
+"lon": -110.99966,
+"created": 1593646284018,
+"edited": 1666904035474
+},
+{
+"id": "c7f843ef-87c5-4f95-bf04-f32e4448edb9",
+"location": "La Cholla Bl north of Overton Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.3739,
+"lon": -111.01277,
+"created": 1593646338222,
+"edited": 1654902966488
+},
+{
+"id": "0d34421b-c8fa-49bd-bf20-96b0f3a45b5b",
+"location": "La Cholla Bl south of Lucero Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.3815,
+"lon": -111.0128,
+"created": 1593646361298,
+"edited": 1654902962030
+},
+{
+"id": "11562d03-d233-4c43-be82-161bc5d33400",
+"location": "Limberlost Rd east of Homestead Av at Agua Caliente Wash ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.2819,
+"lon": -110.7445,
+"created": 1593646390597,
+"edited": 1796913353159
+},
+{
+"id": "a0615118-b262-4b59-996d-1b869380bd41",
+"location": "Limberlost Rd west of Soldier Tr at Agua Caliente Wash ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.2819,
+"lon": -110.7383,
+"created": 1593646413320,
+"edited": 1796913289955
+},
+{
+"id": "ee4fd8e5-b5cf-4b2c-91f6-a406f03fff73",
+"location": "Linda Vista Bl east of Camino De Oeste ",
+"event": "Flooding",
+"status": "Proceed with Caution",
+"lat": 32.3809,
+"lon": -111.0629,
+"created": 1593646437623,
+"edited": 1793584139661
+},
+{
+"id": "e984f559-0fa6-4b88-8713-ffed92052ce8",
+"location": "Linda Vista Bl east of Marana Town Limits ",
+"event": "Flooding",
+"status": "Proceed with Caution",
+"lat": 32.3811,
+"lon": -111.0927,
+"created": 1593646465113,
+"edited": 1793584177327
+},
+{
+"id": "3d732b12-c8aa-4e9d-b97a-3c616c2a9266",
+"location": "Linda Vista Bl west of Hartman Ln ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.3811,
+"lon": -111.0805,
+"created": 1593646523914,
+"edited": 1790780807029
+},
+{
+"id": "c49152fb-1896-4865-9d2a-62a595ff43ec",
+"location": "Linda Vista Bl west of Thornydale Rd ",
+"event": "Flooding",
+"status": "Proceed with Caution",
+"lat": 32.3808,
+"lon": -111.0504,
+"created": 1593646553105,
+"edited": 1793584122175
+},
+{
+"id": "d81d5430-2edb-4e03-a1f1-42a48b61a42d",
+"location": "Los Reales Rd west end of Rocking K Subdivision ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1214,
+"lon": -110.7324,
+"created": 1593646582655,
+"edited": 1654902926012
+},
+{
+"id": "32691e66-a61a-4b70-a100-b0d455d45ca0",
+"location": "Madera Canyon Rd at Proctor Ranch Rd. Road closure is due to the Sheriffs department requesting it remain closed ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.7536,
+"lon": -110.8871,
+"created": 1593646606635,
+"edited": 1706559490071
+},
+{
+"id": "c3432f03-5d7a-4aba-bd8f-e5c786c2b83f",
+"location": "Madera Canyon Rd at Whitehouse Canyon Rd / Box Canyon Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.792,
+"lon": -110.8815,
+"created": 1593646643609,
+"edited": 1790877949976
+},
+{
+"id": "490314ce-1dab-47b9-a7c6-62ae968baff7",
+"location": "Madera Canyon Rd at county line near Bog Springs Rd road closure is due by Sheriffs department requesting it remain closed ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.7273,
+"lon": -110.8807,
+"created": 1593646671435,
+"edited": 1706559455966
+},
+{
+"id": "64420f74-f1c4-46a9-bca0-8c720fffa896",
+"location": "Madera Canyon Rd MP 11 ",
+"event": "Snow_Ice",
+"status": "Open",
+"lat": 31.7409,
+"lon": -110.8858,
+"created": 1593646696100,
+"edited": 1654902860015
+},
+{
+"id": "70f61c16-ebd3-4747-ba00-f1a082ea6a99",
+"location": "Magee Rd east of La Cholla Bl ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.35099704037197,
+"lon": -111.00865556812288,
+"created": 1593646720480,
+"edited": 1654902854655
+},
+{
+"id": "45fdcf70-f67f-4fcb-a31f-1fc3dc6606db",
+"location": "Magee Rd west of Zarragoza Dr ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.3518531113195,
+"lon": -111.00524483928682,
+"created": 1593646741626,
+"edited": 1654902850187
+},
+{
+"id": "a17cb0c5-e9d6-4bec-9568-2f324eaf6b0f",
+"location": "Mainsail Bl east of Avenida Del Canada ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.49616,
+"lon": -110.9226,
+"created": 1593646763822,
+"edited": 1654902844810
+},
+{
+"id": "9a91e194-7724-41bf-ba6f-cb47297364c2",
+"location": "Mainsail Bl west of Vernon Dr ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.49633,
+"lon": -110.92138,
+"created": 1593646789718,
+"edited": 1654902839775
+},
+{
+"id": "8dea04bd-d4d3-46fd-87eb-840b9de48d41",
+"location": "Manville Rd east of Reservation Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.2918,
+"lon": -111.2783,
+"created": 1593646811162,
+"edited": 1793825920745
+},
+{
+"id": "ecf170f8-d215-48a7-b04e-bdb4a0574ff4",
+"location": "Manville Rd east of Sanders Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.2917,
+"lon": -111.2352,
+"created": 1593646834199,
+"edited": 1654902826887
+},
+{
+"id": "78bfc267-db51-4327-9e0d-8073779de869",
+"location": "Manville Rd east of Trico Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.2917,
+"lon": -111.3041,
+"created": 1593646852440,
+"edited": 1793825892404
+},
+{
+"id": "c6b779c5-081d-48e3-97b8-3e2b1d4bec70",
+"location": "Manville Rd west of Avra Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.2917,
+"lon": -111.2527,
+"created": 1593646881312,
+"edited": 1793825903654
+},
+{
+"id": "948ef753-baae-43fc-96db-01db5e075a78",
+"location": "Manville Rd west of Sandario Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.2916,
+"lon": -111.2229,
+"created": 1593646900165,
+"edited": 1792185384086
+},
+{
+"id": "e5734b35-715d-4743-885b-b70bd559d21d",
+"location": "Mark Rd north of Los Reales Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.119,
+"lon": -111.0718,
+"created": 1593646917993,
+"edited": 1793897936720
+},
+{
+"id": "1d1da94e-e070-4709-b393-36c6d3eeebf8",
+"location": "Mark Rd south of Camino Tierra ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.12361,
+"lon": -111.07186,
+"created": 1593646946600,
+"edited": 1792532855242
+},
+{
+"id": "fd3ca364-d529-4cdb-b5e3-42bb61a05ef6",
+"location": "Mark Rd north of Elvado Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.12278750561564,
+"lon": -111.07183144717132,
+"created": 1593646964270,
+"edited": 1793897920299
+},
+{
+"id": "df639989-2486-4d9c-88a8-83021b6de661",
+"location": "Mark Rd south of Jeffrey Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1259,
+"lon": -111.0718,
+"created": 1593646986974,
+"edited": 1691007072142
+},
+{
+"id": "c63402eb-682e-444c-b996-f9221b612d4e",
+"location": "Masterson Av north of Behan St ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1534,
+"lon": -110.9221,
+"created": 1593647005982,
+"edited": 1654902791579
+},
+{
+"id": "6be2ed8e-020f-4fd6-89da-6e4d55f77921",
+"location": "Masterson Av south of Benson Hy ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1542,
+"lon": -110.9216,
+"created": 1593647035405,
+"edited": 1654902787820
+},
+{
+"id": "f59c9897-84cf-44c9-a786-375ff79ebc61",
+"location": "Mile Wide Rd east of Reservation Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.2482,
+"lon": -111.2785,
+"created": 1593647057675,
+"edited": 1654902781854
+},
+{
+"id": "7c8e36c2-17a5-4a78-a082-c4aa29aa0dc0",
+"location": "Mile Wide Rd west of Sandario Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.2482,
+"lon": -111.2185,
+"created": 1593647076553,
+"edited": 1654902777126
+},
+{
+"id": "c3f251c9-7884-4751-910e-17d9fb9dd76c",
+"location": "Mile Wide Rd east of Avra Rd at the Brawley Wash ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.2483,
+"lon": -111.2524,
+"created": 1593647151284,
+"edited": 1654902771573
+},
+{
+"id": "1893e4da-d1ad-45e4-b91d-f4fd056820ce",
+"location": "Alvernon Wy north of Dawson Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.9358,
+"lon": -110.9102,
+"created": 1593648421810,
+"edited": 1793652676153
+},
+{
+"id": "2c4d8e48-139b-458a-b448-030c2291e4f8",
+"location": "Box Canyon Rd at Madera Canyon Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.7923,
+"lon": -110.8808,
+"created": 1593648421946,
+"edited": 1654902759364
+},
+{
+"id": "cf874866-12d2-4fc0-9983-ce6173727547",
+"location": "Alvernon Wy south of Sahuarita Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.953269864572263,
+"lon": -110.91045103523204,
+"created": 1593648468989,
+"edited": 1793652711766
+},
+{
+"id": "c97b8edd-d1ca-4eb1-b35c-26a85480060d",
+"location": "Alvord Rd east of Garrett Av ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1452,
+"lon": -110.9134,
+"created": 1593648504288,
+"edited": 1786722185550
+},
+{
+"id": "6fa4c6c3-e5d1-46d1-bf5e-5c179cde525a",
+"location": "Alvord Rd west of Garrett Av ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1452,
+"lon": -110.9145,
+"created": 1593648534502,
+"edited": 1786722172609
+},
+{
+"id": "f4bbab49-e00d-42d5-9c37-63d816ab6b16",
+"location": "Andrada Rd east of Wentworth Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.9903,
+"lon": -110.7212,
+"created": 1593648556489,
+"edited": 1789505252681
+},
+{
+"id": "279d48c8-1e0e-4dc0-8448-3838bd0749ef",
+"location": "Calle Rinconado north of Wiley Ln ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.98822420816931,
+"lon": -110.7060271152145,
+"created": 1593648659179,
+"edited": 1796330374177
+},
+{
+"id": "6bdbaf39-b643-44b4-9277-26be4654b93c",
+"location": "Andrada Rd west of Calle Rinconado ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.99025170061128,
+"lon": -110.70674678370068,
+"created": 1593648681634,
+"edited": 1796330337506
+},
+{
+"id": "581b37a8-44d6-4875-acca-63d83f810efc",
+"location": "Calle Rinconado south of Andrada Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.988837829939797,
+"lon": -110.70625999463132,
+"created": 1593648682692,
+"edited": 1796330357856
+},
+{
+"id": "ab963fba-b22f-4968-8d9f-01d4046afa48",
+"location": "Camino A Los Vientos east of Campbell Av ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.30103,
+"lon": -110.937,
+"created": 1593648712290,
+"edited": 1654902721577
+},
+{
+"id": "4c6707fd-87e1-4154-9f6f-ac2dcf73e697",
+"location": "Anway Rd north of Jaguar Ln ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.4081,
+"lon": -111.3214,
+"created": 1593648722420,
+"edited": 1790776703650
+},
+{
+"id": "3eda040a-bc70-43fd-b8f3-13d65ae67833",
+"location": "Camino A Los Vientos west of Camino Escuela ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.30105,
+"lon": -110.93587,
+"created": 1593648734615,
+"edited": 1654902713071
+},
+{
+"id": "8ed7fff9-a552-43d3-bfad-abe35fd471a5",
+"location": "Anway Rd north of Magee Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.3498,
+"lon": -111.3213,
+"created": 1593648749676,
+"edited": 1654902709463
+},
+{
+"id": "43eee923-deed-4305-b680-056092f95a1d",
+"location": "Camino De La Tierra north of Valencia Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1339,
+"lon": -111.0373,
+"created": 1593648760065,
+"edited": 1793897736860
+},
+{
+"id": "6b82e21d-eb37-41a5-9836-4f9ec3f7b556",
+"location": "Anway Rd south of Avra Valley Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.3786,
+"lon": -111.3213,
+"created": 1593648774818,
+"edited": 1654902699808
+},
+{
+"id": "c6ce1357-3ad9-424b-a280-3cd62a453d33",
+"location": "Camino De La Tierra south of Tumbleweed Dr ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.136795,
+"lon": -111.03724,
+"created": 1593648783651,
+"edited": 1793897830257
+},
+{
+"id": "dfd2563b-b024-4c4d-8d42-377ad3ee952f",
+"location": "Anway Rd south of El Camino de Tres Arroyos ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.422,
+"lon": -111.3214,
+"created": 1593648801329,
+"edited": 1790776730367
+},
+{
+"id": "15b05050-19d4-4708-8a6d-b251481c47a9",
+"location": "Camino Loma Alta north of Piedemonte Wy at the wash",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.09667,
+"lon": -110.68756,
+"created": 1593648805367,
+"edited": 1761660714384
+},
+{
+"id": "b727ab22-1028-4b2a-a43f-3f03d610ce58",
+"location": "Arivaca Rd east of MP 8.2 ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.6562,
+"lon": -111.2749,
+"created": 1593648824113,
+"edited": 1793898841704
+},
+{
+"id": "d2df6162-ecd9-4695-bec5-80f0244ed4b8",
+"location": "Camino Loma Alta north of Lazy R Ranch Rd at Rincon Creek",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1156,
+"lon": -110.6872,
+"created": 1593648833023,
+"edited": 1796408763642
+},
+{
+"id": "5388943f-41a2-4a72-bd8d-bfb2e5816cc5",
+"location": "Arivaca Rd west of MP 8.5 ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.6577,
+"lon": -111.271,
+"created": 1593648849336,
+"edited": 1793898810497
+},
+{
+"id": "0f032338-b2e4-4208-ad96-d883e34608e8",
+"location": "Camino Loma Alta south of Camino De Ruiz at Rincon Creek",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.12076961919949,
+"lon": -110.6870668308951,
+"created": 1593648862121,
+"edited": 1796408745553
+},
+{
+"id": "ddc5bc70-c4ef-4d92-bc01-43ffb119a4df",
+"location": "Arivaca Rd at MP 9.8 ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.6666,
+"lon": -111.2496,
+"created": 1593648871404,
+"edited": 1667320600299
+},
+{
+"id": "015d464d-d313-4234-bd28-82d48d9ac61c",
+"location": "Camino Loma Alta south of Old Spanish Tr at the wash",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.09724,
+"lon": -110.68753,
+"created": 1593648887979,
+"edited": 1761660704415
+},
+{
+"id": "3344e6ee-a244-4d5e-abf8-1fe50df1e056",
+"location": "Arivaca Rd at MP 10 ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.667,
+"lon": -111.2482,
+"created": 1593648896493,
+"edited": 1667320609994
+},
+{
+"id": "8ae76ea8-96c8-4e1d-9392-9441e2e1e6db",
+"location": "Camino Verde north of Old Ajo Hy ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1616,
+"lon": -111.10545,
+"created": 1593648913429,
+"edited": 1793897444590
+},
+{
+"id": "1d8fd23d-74cd-4cc7-85d6-becf5460fb7f",
+"location": "Arivaca Rd at MP 17.4 ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.7171,
+"lon": -111.1531,
+"created": 1593648927987,
+"edited": 1667320556373
+},
+{
+"id": "d3bfed19-c646-4792-b5a1-bc6c96d31a1e",
+"location": "Camino Verde north of Valencia Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.13820607175015,
+"lon": -111.1060687357924,
+"created": 1593648930689,
+"edited": 1793897568231
+},
+{
+"id": "15c1a18b-b833-481d-a6b0-8db81fc135e6",
+"location": "Camino Verde south of Ajo Hy ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1583,
+"lon": -111.106,
+"created": 1593648950652,
+"edited": 1690218127069
+},
+{
+"id": "f9c9a81c-0a7a-457e-9795-4aa5021ce5bb",
+"location": "Arivaca Rd at MP 17.5 ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.7177,
+"lon": -111.1516,
+"created": 1593648955835,
+"edited": 1654902637060
+},
+{
+"id": "cab0ba7c-db11-4227-a2eb-844b8aad4e10",
+"location": "Camino Verde south of Kay Lynn Dr ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.17133,
+"lon": -111.1055,
+"created": 1593648969331,
+"edited": 1792532819393
+},
+{
+"id": "47598d46-850e-4bfc-8132-d1c73960ed03",
+"location": "Arivaca Rd at MP 18.3 ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.7252,
+"lon": -111.1294,
+"created": 1593648976132,
+"edited": 1793898829276
+},
+{
+"id": "23ad0994-1bdc-480a-a533-761cdb08365a",
+"location": "Cardinal Av north of Alaska St at Dakota Wash ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1541,
+"lon": -111.0287,
+"created": 1593648986383,
+"edited": 1654902622075
+},
+{
+"id": "631f7be7-ea7b-4467-92f9-41e54ae87069",
+"location": "Arivaca Rd at MP 18.5 at cattleguard ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.7255,
+"lon": -111.1287,
+"created": 1593649002232,
+"edited": 1793898858250
+},
+{
+"id": "13f0fab6-fcdf-461f-9014-41874074da88",
+"location": "Cardinal Av south of Dakota St at Dakota Wash ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1546,
+"lon": -111.0287,
+"created": 1593649004320,
+"edited": 1654902612311
+},
+{
+"id": "30b6112c-f6f4-4b01-b249-2ba296bb9c6e",
+"location": "Cerius Sv north of Calle Paint ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.35565,
+"lon": -111.08248,
+"created": 1593649025349,
+"edited": 1753293497523
+},
+{
+"id": "4b8bcb5a-f26e-4792-b3a6-8ea0ab232c62",
+"location": "Arivaca Rd at MP 19.8 ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.7278,
+"lon": -111.1116,
+"created": 1593649027374,
+"edited": 1654902600665
+},
+{
+"id": "f7fd9648-9c6a-4094-ab85-319639a03601",
+"location": "Cerius Sv south of Calle Maverick ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.35606,
+"lon": -111.0828,
+"created": 1593649040236,
+"edited": 1753293509786
+},
+{
+"id": "a891394e-4c53-4856-9d68-2db88ba47f7a",
+"location": "Arivaca Rd at MP 21 ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.7263,
+"lon": -111.0935,
+"created": 1593649052387,
+"edited": 1654902591691
+},
+{
+"id": "5c37c31e-da32-43d3-86bd-61cfb1a34156",
+"location": "Clayton Rd north of Twin Peaks Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.3808,
+"lon": -111.2424,
+"created": 1593649060288,
+"edited": 1791316087085
+},
+{
+"id": "cde7c582-57cb-4eee-b797-53af9f48d312",
+"location": "Clayton Rd south of Avra Valley Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.395042,
+"lon": -111.25085,
+"created": 1593649073268,
+"edited": 1791316099683
+},
+{
+"id": "80779664-3885-40f6-9c01-53176196234f",
+"location": "Arivaca Rd NE side of Marley's Ranch ",
+"event": "Flooding",
+"status": "Proceed with Caution",
+"lat": 31.7226,
+"lon": -111.1349,
+"created": 1593649077913,
+"edited": 1788061864086
+},
+{
+"id": "429653be-efa2-4d77-95bc-b99ac776a698",
+"location": "Cocio Rd north of El Tiro Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.4295,
+"lon": -111.347,
+"created": 1593649091536,
+"edited": 1790794061080
+},
+{
+"id": "77aef34e-6406-43c1-ad33-eb2a93a40b41",
+"location": "Arivaca Rd SW side of Marley's Ranch ",
+"event": "Flooding",
+"status": "Proceed with Caution",
+"lat": 31.7224,
+"lon": -111.1357,
+"created": 1593649103790,
+"edited": 1788061894117
+},
+{
+"id": "15000cb4-1168-4481-91d9-6f0d0a7ea5ef",
+"location": "Cocio Rd south of Picacho Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.4416,
+"lon": -111.3465,
+"created": 1593649111980,
+"edited": 1790777173606
+},
+{
+"id": "fef047ff-9aa1-49b4-abdb-5577662590d0",
+"location": "Contractors Wy north of Ajo Wy ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1755,
+"lon": -110.90828,
+"created": 1593649130371,
+"edited": 1793727010954
+},
+{
+"id": "0361474b-41c4-4e08-b01b-7da5d782e711",
+"location": "Avenida De La Potranca north of Camino Del Garanon ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1278,
+"lon": -110.72817,
+"created": 1593649136067,
+"edited": 1654902461240
+},
+{
+"id": "aa5b687d-175f-4a70-b99d-c9c94d929a57",
+"location": "Contractors Wy north of Irvington Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.16367,
+"lon": -110.908,
+"created": 1593649151126,
+"edited": 1793727212927
+},
+{
+"id": "5f6f7aae-dd1b-42dc-98fa-ebfeb860b0f7",
+"location": "Contractors Wy south of Ajo Wy ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.17495,
+"lon": -110.90825,
+"created": 1593649168583,
+"edited": 1793726998050
+},
+{
+"id": "f14c4150-3d30-46df-a323-fed5382b6870",
+"location": "Avenida De La Potranca south of Old Spanish Tr ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.12878,
+"lon": -110.72827,
+"created": 1593649182834,
+"edited": 1654902446561
+},
+{
+"id": "33ae7cbe-e279-4db7-8f69-373dfbfa5345",
+"location": "Contractors Wy south of Illinois St ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.16868,
+"lon": -110.90812,
+"created": 1593649187146,
+"edited": 1793727198651
+},
+{
+"id": "5de0a480-8a4b-4bec-9481-b68056bfd59c",
+"location": "Country Club Rd north of Dawson Rd at the Gunnery Range Wash A",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.9365,
+"lon": -110.9273,
+"created": 1593649207181,
+"edited": 1790891219020
+},
+{
+"id": "33799978-075e-459c-a2e5-459140848ecd",
+"location": "Avenida Tres south of Helmet Peak Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.9573,
+"lon": -111.0464,
+"created": 1593649209173,
+"edited": 1654902380311
+},
+{
+"id": "cdf582f0-e3c6-48c3-bf93-83d78bbeffc6",
+"location": "Country Club Rd south of Dawson Rd at the Gunnery Range Wash A",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.93561381197348,
+"lon": -110.92728927116396,
+"created": 1593649224829,
+"edited": 1784828113930
+},
+{
+"id": "d009c998-6574-4e2a-a529-1676ea789ed0",
+"location": "Avenida Tres north of Curly Horn Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.95031270941625,
+"lon": -111.04632986658915,
+"created": 1593649233369,
+"edited": 1654901054612
+},
+{
+"id": "41fe2834-50fd-4cb9-98cd-49d03528806f",
+"location": "Avra Valley Rd east of Trico Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.3923,
+"lon": -111.3035,
+"created": 1593649263959,
+"edited": 1791311729450
+},
+{
+"id": "699712da-ca46-4e0a-943c-ecd22af6f139",
+"location": "Davidson Rd north of Sahuarita Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.9635,
+"lon": -110.6878,
+"created": 1593649268514,
+"edited": 1724367163862
+},
+{
+"id": "e5b5b610-24be-49fa-a0f1-92af0f7b8844",
+"location": "Avra Valley Rd east of Clayton Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.39532,
+"lon": -111.2508,
+"created": 1593649284597,
+"edited": 1654902364775
+},
+{
+"id": "421160ae-c908-4e34-a9bb-13bcac1de23b",
+"location": "Dawson Rd east of Columbus Bl",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.935667753878253,
+"lon": -110.90140633607996,
+"created": 1593649288443,
+"edited": 1790891367949
+},
+{
+"id": "e3f47c9b-e9af-4e59-a320-1a02461001f0",
+"location": "Avra Valley Rd west of the Brawley Wash ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.39324,
+"lon": -111.29558,
+"created": 1593649305496,
+"edited": 1793731494203
+},
+{
+"id": "bd5d50e6-27a2-414a-a93b-b4c9ee8ab3c9",
+"location": "Dawson Rd west of Alvernon Wy ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.9357,
+"lon": -110.9105,
+"created": 1593649305794,
+"edited": 1793652659694
+},
+{
+"id": "7046a5e2-dc87-4f00-9d74-ea23c0095f00",
+"location": "Dawson Rd east of Country Club Rd at the Gunnery Range Wash A",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.93573,
+"lon": -110.92683,
+"created": 1593649331032,
+"edited": 1790891275467
+},
+{
+"id": "6c0d2da1-779a-4a46-a50f-f52baabc2013",
+"location": "Avra Valley Rd west of El Paso Gas Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.3933,
+"lon": -111.2766,
+"created": 1593649334090,
+"edited": 1793731502245
+},
+{
+"id": "cad12b34-84ac-47cb-a46a-4e250e516c09",
+"location": "Dawson Rd east of Irving Av ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.9357,
+"lon": -110.9056,
+"created": 1593649355001,
+"edited": 1730929675971
+},
+{
+"id": "44d00d7a-ba68-4c8f-9586-e7538b38b0a0",
+"location": "Avra Valley Rd west of Sanders Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.4025,
+"lon": -111.2339,
+"created": 1593649363625,
+"edited": 1654902338184
+},
+{
+"id": "b38837c0-1b4a-419c-9325-d9241cc66dcd",
+"location": "Dawson Rd west of Country Club Rd at the Gunnery Range Wash A",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.93571,
+"lon": -110.92766,
+"created": 1593649374469,
+"edited": 1784828132831
+},
+{
+"id": "58c00704-da0b-4e27-8f48-77848126bfbc",
+"location": "Bonney Av north of Behan St south of the Earp Wash ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1549,
+"lon": -110.9242,
+"created": 1593649391667,
+"edited": 1675099228212
+},
+{
+"id": "91afc8ba-b3d4-4e53-addc-06393c8701c8",
+"location": "Desert Ridge Dr north of Via Del Pardillo",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.8281,
+"lon": -111.0046,
+"created": 1593649404127,
+"edited": 1675963856384
+},
+{
+"id": "2f428130-1fb5-4258-bebd-e2ab99ea42f3",
+"location": "Desert Ridge Dr south of La Calandria ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.8287,
+"lon": -111.0045,
+"created": 1593649422582,
+"edited": 1675963865042
+},
+{
+"id": "647d8382-1c11-4ab9-8e9f-06dfcca53401",
+"location": "Bonney Av south of Benson Hy north of the Earp Wash ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1551,
+"lon": -110.9241,
+"created": 1593649424109,
+"edited": 1675099247944
+},
+{
+"id": "46ff8f56-fa7b-4e19-afc3-86b1514fc74c",
+"location": "Dover Sv east of Irving Dr ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.15195,
+"lon": -110.90635,
+"created": 1593649438595,
+"edited": 1654902300998
+},
+{
+"id": "af75e647-0b25-4caf-9371-6d1c03f08d07",
+"location": "Bopp Rd east of Rena Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1756,
+"lon": -111.1837,
+"created": 1593649446204,
+"edited": 1654902293073
+},
+{
+"id": "4640e4aa-42cb-4b0f-8066-c03f9625d7a7",
+"location": "Dover Sv west of Bryant Av ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.15187,
+"lon": -110.90453,
+"created": 1593649455563,
+"edited": 1654902289225
+},
+{
+"id": "9ab823ed-c2b4-4652-a2d2-9bd485540627",
+"location": "Bopp Rd at end of pavement ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1772,
+"lon": -111.1653,
+"created": 1593649470700,
+"edited": 1654902279884
+},
+{
+"id": "d9c44555-a76b-4586-a081-3c1d887ff5f5",
+"location": "Drexel Rd east of Palo Verde Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.14886,
+"lon": -110.91737,
+"created": 1593649477199,
+"edited": 1793726374055
+},
+{
+"id": "4440a5e1-f455-4687-8569-01ef20baab5c",
+"location": "Bopp Rd east of Lead Flower Av ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1772,
+"lon": -111.1396,
+"created": 1593649496163,
+"edited": 1719183451871
+},
+{
+"id": "348ff8d4-d367-4c54-875e-7b4ed830ae76",
+"location": "Bopp Rd east of Neal Av ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.17718837422494,
+"lon": -111.15629989977995,
+"created": 1593649522751,
+"edited": 1749077073387
+},
+{
+"id": "44bd807a-20bd-4c83-ae70-af4366c0207d",
+"location": "Bopp Rd east of San Joaquin Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1772,
+"lon": -111.1453,
+"created": 1593649546603,
+"edited": 1787750927358
+},
+{
+"id": "f15b364b-e925-4fcd-8f89-0e372b239287",
+"location": "Bopp Rd west of Aldon Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1773,
+"lon": -111.1207,
+"created": 1593649574245,
+"edited": 1760535695657
+},
+{
+"id": "bde401b7-4f0e-4e70-b321-c83faa54e9be",
+"location": "Bopp Rd west of Draper Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1772,
+"lon": -111.1248,
+"created": 1593649594242,
+"edited": 1719183502506
+},
+{
+"id": "3a3b0aad-8c32-418a-9d2c-b37f756a4d7a",
+"location": "Bopp Rd west of Neal Av ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.17718,
+"lon": -111.15712,
+"created": 1593649618729,
+"edited": 1654902224133
+},
+{
+"id": "597dde7b-873d-49e1-97c1-300a476e7ce2",
+"location": "Bopp Rd west of Spiney Lizard Ln ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1772,
+"lon": -111.1389,
+"created": 1593649638988,
+"edited": 1719183475926
+},
+{
+"id": "ab2af3d2-1e67-4917-ae56-c86b8cd37da4",
+"location": "Mission Rd north of Duval Mine Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.8702,
+"lon": -111.056,
+"created": 1595535321464,
+"edited": 1654902213210
+},
+{
+"id": "eb9d7867-117b-4982-9040-dd51339255ec",
+"location": "Silverbell Rd south of Hills of Gold Dr",
+"event": "Test",
+"status": "Open",
+"lat": 32.286241604660056,
+"lon": -111.03831992223618,
+"created": 1595535715460,
+"edited": 1793807824665
+},
+{
+"id": "d6da7810-843b-4799-98df-85ee861933a4",
+"location": "Camino Verde south of Valencia Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.13303898082807,
+"lon": -111.10602983912756,
+"created": 1595547842496,
+"edited": 1690218172047
+},
+{
+"id": "1623c38b-87d4-4c0c-828b-fcaed83c4708",
+"location": "Nebraska St east of Hildreth Av at the Dakota Wash",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.15550001577817,
+"lon": -111.0240700787816,
+"created": 1595548065992,
+"edited": 1654884033237
+},
+{
+"id": "cf15d09c-b5c8-49d9-b67f-985ec202fee6",
+"location": "Lago del Oro Pw south of Rail N Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.50414126761528,
+"lon": -110.887492873348,
+"created": 1598756504703,
+"edited": 1784240281708
+},
+{
+"id": "cff8ae09-34a2-4f15-86d6-820529d03a17",
+"location": "Lago del Oro Pw north of Golder Ranch Dr",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.47975918094428,
+"lon": -110.9009943349618,
+"created": 1598756875695,
+"edited": 1784240290779
+},
+{
+"id": "af0ac08b-119d-4e60-b22d-f054aa0c452b",
+"location": "Jamie Av north of Albert Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1864268756081,
+"lon": -111.1119061979,
+"created": 1626206345738,
+"edited": 1654884234748
+},
+{
+"id": "735147e6-eefa-4268-be63-355a2117ec2d",
+"location": "Aldon Rd north of Bopp Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.178354457316104,
+"lon": -111.12043900910352,
+"created": 1626276508055,
+"edited": 1683928369271
+},
+{
+"id": "7a519ffe-91cc-4605-aa76-b2bc83cfb714",
+"location": "Calle Rinconado north of Calle Agassiz",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.97040574047186,
+"lon": -110.70492357012739,
+"created": 1627032724500,
+"edited": 1654886206900
+},
+{
+"id": "15ed4523-a079-4459-96db-6556fa0c2add",
+"location": "Camino de Oeste south of Snow Leopard Dr",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.3762323995203,
+"lon": -111.06326175449574,
+"created": 1627033556332,
+"edited": 1654886319496
+},
+{
+"id": "e2ebf4d3-e524-4c7d-90f4-8450524391c5",
+"location": "Bald Eagle Av south of Cheetah St",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.37272059647129,
+"lon": -111.06948283571565,
+"created": 1627038027916,
+"edited": 1654884330932
+},
+{
+"id": "86ee32ab-0d5e-4edb-9b06-f6a229b1358e",
+"location": "Old Spanish Tr east of Valencia Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.13210061188905,
+"lon": -110.73277114334417,
+"created": 1627048304438,
+"edited": 1654886458721
+},
+{
+"id": "68040cac-024a-4569-b1fc-dacf58e9b62f",
+"location": "Calle Rinconado north of Sahuarita Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.96333421367323,
+"lon": -110.70491797456087,
+"created": 1627064628732,
+"edited": 1789505383365
+},
+{
+"id": "a876ab38-a774-4cc7-8b39-951862bb58e1",
+"location": "Dawson Rd west of Myrick Ln",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.935665109823137,
+"lon": -110.89959082379502,
+"created": 1627067562108,
+"edited": 1790891592033
+},
+{
+"id": "01ddf22e-dbb1-4af4-bc1d-a1ccea8d2982",
+"location": "Country Club Rd north of Santa Rita Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.92472075663686,
+"lon": -110.92728137966937,
+"created": 1627067697107,
+"edited": 1654887188865
+},
+{
+"id": "953a7a7e-eefb-449f-9786-f208fc18eec8",
+"location": "Old Spanish Tr north of Thunderhead Ranch Rd at the Jeremy Wash",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.14350714179854,
+"lon": -110.73426892497022,
+"created": 1627077030503,
+"edited": 1684351417450
+},
+{
+"id": "cd027bca-7bd8-4c2b-ade9-60a4bff3d3d8",
+"location": "Old Spanish Tr south of Escalante Rd at Escalante Wash",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.177005287701476,
+"lon": -110.73803326506615,
+"created": 1627149231147,
+"edited": 1654887572349
+},
+{
+"id": "d593c183-eee3-40eb-b657-e3e41292d14f",
+"location": "Dawson Rd east of Santa Rita Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.93573039505976,
+"lon": -110.93999266887711,
+"created": 1627210749896,
+"edited": 1790891322953
+},
+{
+"id": "f57febdc-3d81-4896-8481-2aa9559e9bec",
+"location": "Country Club Rd south of El Toro Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.942682481911532,
+"lon": -110.92731152348728,
+"created": 1627212668215,
+"edited": 1654884422513
+},
+{
+"id": "906610dd-4755-4cea-bedf-bf399404e5c3",
+"location": "Bopp Rd west of Hogan Dr",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1772584130635,
+"lon": -111.12810641524337,
+"created": 1627235190255,
+"edited": 1693946027961
+},
+{
+"id": "80d7503d-0c8a-45da-8f5c-7dae184daef9",
+"location": "Orange Grove Rd east of 1st Av at the Geronimo Wash",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.32281956436144,
+"lon": -110.95847977937645,
+"created": 1627240536625,
+"edited": 1655140957430
+},
+{
+"id": "e87a433d-f388-4c2b-af42-cb8333ae049e",
+"location": "Drexel Rd east of Arcadia Av at wash",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.14878895950073,
+"lon": -110.88541288848992,
+"created": 1627249324007,
+"edited": 1787418019536
+},
+{
+"id": "45f86d95-2f25-4715-bd69-9bbf56ef3cee",
+"location": "Sahuarita Rd east of Country Club Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.957653647272064,
+"lon": -110.929499566526,
+"created": 1627249776457,
+"edited": 1790794268887
+},
+{
+"id": "397a821c-ce7b-4772-81b8-fe6346b2a6e8",
+"location": "Havasu Rd east of Columbus Bl ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.33120219142417,
+"lon": -110.90292104100836,
+"created": 1627400806620,
+"edited": 1661458258445
+},
+{
+"id": "5f521da3-aabf-4670-9dc8-724bb4d14df0",
+"location": "Andrada Rd east of Reta Dr",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.99018918615232,
+"lon": -110.71061842800847,
+"created": 1628690715209,
+"edited": 1796330264498
+},
+{
+"id": "b45147ad-18ca-4411-ad1c-0797e37c9514",
+"location": "Mile Wide Rd west of Via Loma Roja",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.2481366,
+"lon": -111.1994916,
+"created": 1628761306608,
+"edited": 1654884894454
+},
+{
+"id": "cf23d393-ea9f-4408-b145-e7f8ab3bbc76",
+"location": "Bear Canyon Rd north of Indian Hills Wash",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.270023670044864,
+"lon": -110.80226320230398,
+"created": 1628989486152,
+"edited": 1654889268120
+},
+{
+"id": "f69b4f10-6676-4106-9be6-f0b10cdfb16b",
+"location": "Jamie Av south of Naomi Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.18663,
+"lon": -111.1119,
+"created": 1655139133694,
+"edited": 1655139133694
+},
+{
+"id": "b9e12661-b7e7-41c1-a90e-2de84e4dde1f",
+"location": "Bear Canyon Rd south of Indian Hills Wash",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.269477889183264,
+"lon": -110.8022663052748,
+"created": 1655139363751,
+"edited": 1655139363751
+},
+{
+"id": "0833b21b-2a26-4177-908a-a1b6c156026a",
+"location": "Drexel Rd east of Beverly Av at wash",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1487,
+"lon": -110.88044,
+"created": 1655139504017,
+"edited": 1655139504017
+},
+{
+"id": "735df502-ee71-45ef-a766-37fbeaa0d7f7",
+"location": "Havasu Rd 400 feet east of Columbus Bl",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.3309,
+"lon": -110.90171,
+"created": 1655139747755,
+"edited": 1661458269809
+},
+{
+"id": "9a776ea3-edc9-4e28-a71e-de7cf109eea0",
+"location": "Bald Eagle Av north of Camino de Oeste",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.37072,
+"lon": -111.0672,
+"created": 1655139921462,
+"edited": 1655139921462
+},
+{
+"id": "9ca81dcb-7949-49a3-b34b-afe4e286b9eb",
+"location": "Camino de Oeste north of Snow Leopard Dr",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.37657,
+"lon": -111.06328,
+"created": 1655140117326,
+"edited": 1655140117326
+},
+{
+"id": "25a3c5f7-7122-4dc7-81c8-09ee5fd24aaa",
+"location": "Nebraska St west of Kerry Dr at the Dakota Wash",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.15555,
+"lon": -111.02366,
+"created": 1655140235549,
+"edited": 1655140235549
+},
+{
+"id": "be247e18-7d90-42a0-a0c4-bcbcfe6abfc1",
+"location": "Orange Grove Rd west of Camino de Michael at the Geronimo Wash",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.32279,
+"lon": -110.95755,
+"created": 1655140512057,
+"edited": 1655140512057
+},
+{
+"id": "01749f83-05ee-411a-894b-15a9a3c0e4bc",
+"location": "Old Spanish Tr west of Pistol Hill Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.07728981679329,
+"lon": -110.6486298900005,
+"created": 1655140641379,
+"edited": 1749077390412
+},
+{
+"id": "a3b6947b-a1b0-47cc-81b9-8d3dd9c9555c",
+"location": "Silverbell Rd one lane bridge over Blanco Wash (West End)",
+"event": "Bridge Construction",
+"status": "Open",
+"lat": 32.46627,
+"lon": -111.33897,
+"created": 1655140830041,
+"edited": 1744835227821
+},
+{
+"id": "475675d4-0a46-4058-a509-2c0077dde736",
+"location": "Arivaca Rd south of Universal Ranch Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.594192849259656,
+"lon": -111.3157213004564,
+"created": 1656552236559,
+"edited": 1667320625122
+},
+{
+"id": "02386693-2404-47eb-acc0-bbeba62950bf",
+"location": "Arivaca Sasabe Rd at MP 2",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.64196377,
+"lon": -111.46561349,
+"created": 1656656670477,
+"edited": 1683921241903
+},
+{
+"id": "10ece8cb-a284-44a1-a0f2-e3a757d24567",
+"location": "Orange Grove Rd west of Camino de Corozal",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.323139641761024,
+"lon": -111.00315874836856,
+"created": 1656721777320,
+"edited": 1683922714635
+},
+{
+"id": "f603cf3a-0f94-491c-8de3-8f2b6513bffc",
+"location": "Orange Grove Rd east of Montebella Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.323132480194516,
+"lon": -111.00370089118124,
+"created": 1656721868855,
+"edited": 1684347832110
+},
+{
+"id": "d1c041dd-44db-44d0-9eea-fc8a30daae4c",
+"location": "Camino Verde north of Missouri St",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.16699176,
+"lon": -111.10556009,
+"created": 1656787296191,
+"edited": 1793897359346
+},
+{
+"id": "78b3a888-f643-4b0f-a060-c207b0e64a71",
+"location": "Sheridan Av south of Bopp Ranch Pl",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.176922420542205,
+"lon": -111.0798497396178,
+"created": 1658779946445,
+"edited": 1661878733500
+},
+{
+"id": "5130f75e-03fe-4e3e-a14c-21c1c42e8bea",
+"location": "Wentworth Rd south of Wentworth Wy",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.979806770269853,
+"lon": -110.72162306034078,
+"created": 1658885852686,
+"edited": 1722038973044
+},
+{
+"id": "1d5f7fbb-ad53-468b-ae58-df0d93cc2592",
+"location": "Mission Rd north of MP 3.5",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.912178909944657,
+"lon": -111.07234038476984,
+"created": 1658895968683,
+"edited": 1683923987307
+},
+{
+"id": "3943f332-bb18-4888-a8d5-ec3d0d2e9de3",
+"location": "Mission Rd south of MP 4",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.912735652656348,
+"lon": -111.07185874849678,
+"created": 1658896195691,
+"edited": 1683924991822
+},
+{
+"id": "48f8362a-6d6a-45db-ad76-019547753857",
+"location": "Flecha Dr west Of Calle Barril",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.29275831998261,
+"lon": -110.8982886385428,
+"created": 1659229159016,
+"edited": 1675886676266
+},
+{
+"id": "25960aef-fd26-436c-87b3-ce774082bb28",
+"location": "Flecha Dr north of Caida Pl at the Valley View Wash",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.29241615093497,
+"lon": -110.89938187809508,
+"created": 1659229359677,
+"edited": 1675886606334
+},
+{
+"id": "30c20b0c-535a-498e-9b39-9cc6c96112f7",
+"location": "Pontatoc Rd south of Skyline Dr",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.32144326470521,
+"lon": -110.8972410284371,
+"created": 1659325653472,
+"edited": 1660233782035
+},
+{
+"id": "4e0ae375-19a3-432c-99c0-1149cca97654",
+"location": "Pontatoc Rd north of Blue Mountain Dr ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.3187886482434,
+"lon": -110.89734752421222,
+"created": 1659325814647,
+"edited": 1660233827495
+},
+{
+"id": "b1978456-0122-4393-aab5-efe8c309a1e7",
+"location": "Coronado Dr east of Montezuma Dr at the Finger Rock Wash",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.33372872404344,
+"lon": -110.90664628498388,
+"created": 1659334698773,
+"edited": 1670270183057
+},
+{
+"id": "73087a87-696e-4aa9-a9b8-c49f9ed1eda2",
+"location": "Zorro Rd east of Vahalla Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.10788991685232,
+"lon": -111.12928219115037,
+"created": 1660595717022,
+"edited": 1683928314552
+},
+{
+"id": "a9cf2031-c108-4efc-808d-fd63948055d7",
+"location": "Zorro Rd west of Victor Dr",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.10797468269845,
+"lon": -111.12853848039032,
+"created": 1660595814488,
+"edited": 1684344322569
+},
+{
+"id": "8cc28615-a8f6-4e32-80c0-26b224c7ad7f",
+"location": "Coronado Dr west of Columbus Bl at Finger Rock Wash",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.3336428351975,
+"lon": -110.90636189133586,
+"created": 1660660959917,
+"edited": 1683930686385
+},
+{
+"id": "8e1261be-038a-4d6d-bfc0-71af0994c1ed",
+"location": "Sandario Rd north of Eagles Wing Wy",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.16065857937744,
+"lon": -111.2179787727382,
+"created": 1660947057036,
+"edited": 1790779135798
+},
+{
+"id": "862742da-e380-48c2-b883-363554d31ae7",
+"location": "Camino Verde south of East Arrow",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.14244031299807,
+"lon": -111.10605960698584,
+"created": 1660948994929,
+"edited": 1793897592273
+},
+{
+"id": "e6911dc6-38b4-4b1a-bbe3-def4f03d6c1e",
+"location": "Sunrise Dr west of Ventana Vista Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.308920463939835,
+"lon": -110.83094242685036,
+"created": 1661013969348,
+"edited": 1684347377007
+},
+{
+"id": "d043ff3d-13ef-4ada-939a-c30fcc269a12",
+"location": "Lago del Oro Pw south of Wilds Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.47224912098904,
+"lon": -110.90322898015448,
+"created": 1661020253650,
+"edited": 1684346428385
+},
+{
+"id": "05b1c479-fb32-4b92-939c-a0d242b99b94",
+"location": "Columbus Bl north of Cocopas Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.33110524606892,
+"lon": -110.90309542292638,
+"created": 1661021936416,
+"edited": 1683921780174
+},
+{
+"id": "2c3bf5ac-0c0f-4016-8bb1-5858be56fc7c",
+"location": "Alvernon Wy south of San Simeon Dr",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.28069295945113,
+"lon": -110.90967444100578,
+"created": 1661025104328,
+"edited": 1683924727817
+},
+{
+"id": "856fc446-5d7d-4208-a513-5473d5cd85ef",
+"location": "Alvernon Wy north of River Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.27889126828568,
+"lon": -110.90967329591724,
+"created": 1661025229938,
+"edited": 1721965679009
+},
+{
+"id": "b3334b5f-b0d8-492e-8204-3185a9be1702",
+"location": "Camino Llanoso east of Alvernon Wy",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.289296017805064,
+"lon": -110.90889498170311,
+"created": 1661025381351,
+"edited": 1689712540631
+},
+{
+"id": "db048a79-09d0-4730-bb0c-c0dba9695fd5",
+"location": "Soldier Tr north of Limberlost Rd at the Agua Caliente Wash",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.28315548171616,
+"lon": -110.73807160658536,
+"created": 1661189967501,
+"edited": 1796913117638
+},
+{
+"id": "bdbfe229-6510-4349-b21f-4bd47c48fa5c",
+"location": "Soldier Tr south of Thunderbird Tr at the Agua Caliente Wash",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.28447648593628,
+"lon": -110.73804229799993,
+"created": 1661190146621,
+"edited": 1796913132757
+},
+{
+"id": "0dcc60a6-086a-4d72-8b3f-8ba5ee40cf00",
+"location": "Mission Rd south of Los Reales Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.11892867263818,
+"lon": -111.01791697302228,
+"created": 1661314058391,
+"edited": 1760535528075
+},
+{
+"id": "4e9f3e42-8beb-4214-8a98-27bbcebd1292",
+"location": "Mission Rd north of San Xavier Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.106870356543666,
+"lon": -111.01892611010848,
+"created": 1661317878441,
+"edited": 1683926569269
+},
+{
+"id": "6f5defb8-c43a-4663-945a-a8dc28fd6217",
+"location": "Mission Rd south of Twin Buttes Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.925337293591465,
+"lon": -111.05991274100002,
+"created": 1661319178085,
+"edited": 1683928074611
+},
+{
+"id": "62c6b819-48e5-47b7-a530-4b5528f1b810",
+"location": "Mission Rd north of MP 5",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.924180779379647,
+"lon": -111.059642983371,
+"created": 1661319528476,
+"edited": 1683927477743
+},
+{
+"id": "024ee722-aebe-4db4-b30e-ee6a063538de",
+"location": "Camino del Sol north of Quail Dr",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.848672168946003,
+"lon": -111.00979200085024,
+"created": 1662954047630,
+"edited": 1683921386711
+},
+{
+"id": "5b557a89-d80c-4370-8cd1-f980e49a7abc",
+"location": "Camino del Sol at Paseo del Canto",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.85035210305493,
+"lon": -111.0089113289735,
+"created": 1662954112869,
+"edited": 1663007507303
+},
+{
+"id": "9d94562f-9ca7-4ee3-bed8-6da622bfbd91",
+"location": "La Canada Dr south of Paseo del Canto",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.849932884822923,
+"lon": -110.99997231077698,
+"created": 1662954730338,
+"edited": 1684355519935
+},
+{
+"id": "330d2144-407a-4b62-b57b-dc8c10d41980",
+"location": "Abrego Dr south of Santa Inez",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.845393679844893,
+"lon": -110.99078856980243,
+"created": 1662955462889,
+"edited": 1683924852017
+},
+{
+"id": "cfafa02a-cc0f-4880-a7f4-c60c24afb867",
+"location": "Abrego Dr north of San Vincent Dr",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.844877619818764,
+"lon": -110.9909996641733,
+"created": 1662955520552,
+"edited": 1684346220650
+},
+{
+"id": "729d7a47-4505-451a-b5a4-dfc145bcab1b",
+"location": "Abrego Dr south of Desert Meadows Ci",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.850635582833995,
+"lon": -110.98817978953666,
+"created": 1662957035067,
+"edited": 1683928265762
+},
+{
+"id": "688435ab-310b-46f6-b7f5-22e847f4f0de",
+"location": "Abrego Dr north of Santa Belia",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.85015052949307,
+"lon": -110.9881600665579,
+"created": 1662957090800,
+"edited": 1683927806422
+},
+{
+"id": "972d7838-d76a-49c7-a6f6-285a9607a3fe",
+"location": "San Vincent Dr north of Santa Norma Dr",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.84461100551973,
+"lon": -110.99477866015656,
+"created": 1663014055919,
+"edited": 1683931216087
+},
+{
+"id": "56ef2015-0afa-4afa-869a-948a53b88c48",
+"location": "Vahalla Rd south of Long Cast Dr",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1303893186271,
+"lon": -111.13191269780675,
+"created": 1663021902672,
+"edited": 1793906271351
+},
+{
+"id": "dc65ec55-d330-4865-8f5d-a60563484027",
+"location": "Tight Line Dr east of Vahalla Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.12879599885175,
+"lon": -111.13183084859944,
+"created": 1663025908577,
+"edited": 1684347022723
+},
+{
+"id": "d34cf6d0-8f70-413a-9ebb-4e73a8723f2d",
+"location": "Vahalla Rd south of Tight Line Dr",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1284686789776,
+"lon": -111.13184285497644,
+"created": 1663025970679,
+"edited": 1684346670329
+},
+{
+"id": "cfac7ce7-0700-4a07-a9de-7d38b5206d9a",
+"location": "Iberia Av south of Iberia Ci",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1319758125827,
+"lon": -111.1255255591396,
+"created": 1663026673083,
+"edited": 1684346155361
+},
+{
+"id": "9595ee81-c382-416d-815a-201969182960",
+"location": "Redington Rd MP 2.8 west of Canyon del Salto Wash",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.25375154180184,
+"lon": -110.67569217708562,
+"created": 1673853466229,
+"edited": 1760644615349
+},
+{
+"id": "2061a5b5-50bd-4820-bd34-4bbb073aed12",
+"location": "Redington Rd at MP 3 east of Canyon del Salto Wash",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.25371750302787,
+"lon": -110.67243126951932,
+"created": 1676172922682,
+"edited": 1760644549619
+},
+{
+"id": "f03c6a04-de9a-4571-8031-1fda9baac7fe",
+"location": "Houghton Rd northbound approaching I-10 westbound on ramp",
+"event": "Crash",
+"status": "Open",
+"lat": 32.06218220988734,
+"lon": -110.7739905481992,
+"created": 1676426940953,
+"edited": 1684347709217
+},
+{
+"id": "8dbf1532-b4e9-4cf1-a0c6-319fd784c44d",
+"location": "Houghton Rd southbound approaching I-10 westbound on ramp",
+"event": "Crash",
+"status": "Open",
+"lat": 32.06314837981489,
+"lon": -110.77342419039157,
+"created": 1676427353999,
+"edited": 1683930899982
+},
+{
+"id": "d7042641-fc39-4a94-b8b4-768ccc8f7e2e",
+"location": "Blue Bonnet Rd north of Sumter Dr",
+"event": null,
+"status": "Open",
+"lat": 32.38492357316313,
+"lon": -111.08026402374506,
+"created": 1677036250943,
+"edited": 1684346871809
+},
+{
+"id": "219dfe03-809d-4a4e-bb7f-e3c554964ebe",
+"location": "E Sahuarita Rd west of S Kolb Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.963095625183335,
+"lon": -110.84097282585702,
+"created": 1690170120735,
+"edited": 1790293983249
+},
+{
+"id": "0d668fd3-8536-4a45-bf78-a438ba427001",
+"location": "Bilby Road west of Sorrel Lane",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1409311020926,
+"lon": -111.04735141946784,
+"created": 1690176732660,
+"edited": 1690838595554
+},
+{
+"id": "cf9dbb03-b81b-43e0-ba6c-79eaa2d33113",
+"location": "Caballo Road south of Dakota Street ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.15358757291379,
+"lon": -111.05208994005469,
+"created": 1690176961512,
+"edited": 1690838545336
+},
+{
+"id": "597eb9ff-20bc-48b4-8a1c-9c6cc5432716",
+"location": "Bilby Road east of Palomino Road",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.14102776254615,
+"lon": -111.05111814320983,
+"created": 1690181607001,
+"edited": 1690838525633
+},
+{
+"id": "b745bb88-49a6-4042-abdf-42ff208efd12",
+"location": "Mission Road North from Pima Mine Road",
+"event": null,
+"status": "Open",
+"lat": 32.000715726151874,
+"lon": -111.08721879546592,
+"created": 1690862018505,
+"edited": 1691006999561
+},
+{
+"id": "698e79e9-d3f5-452c-8935-15b4d2a98908",
+"location": "Mission Road South from Campus Drive",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.09145867542489,
+"lon": -111.02197032879673,
+"created": 1690862167495,
+"edited": 1793898603412
+},
+{
+"id": "6ea04c18-cee0-43f3-be97-9dd8e3546345",
+"location": "S SANDARIO RD S/O MAGEE RD ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.3518851,
+"lon": -111.21660893,
+"created": 1692328207874,
+"edited": 1692400586566
+},
+{
+"id": "8d950525-1a60-4feb-ba7d-95950b4531ef",
+"location": "E Dawson Rd East of S Palo Verde Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.935774813829994,
+"lon": -110.91814041134715,
+"created": 1719796393964,
+"edited": 1790891538625
+},
+{
+"id": "bfb995e1-ddf6-49bc-ace9-120c7538dadc",
+"location": "S Houghton Rd North of W Camino Del Toro ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.94906705954909,
+"lon": -110.77229261395415,
+"created": 1719798356937,
+"edited": 1789505427687
+},
+{
+"id": "9bf5f9c7-85b4-4438-be44-f4c6f503205d",
+"location": "N Wentworth rd @  E Calle Bacardi",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.984910508011012,
+"lon": -110.7215914718322,
+"created": 1721014540636,
+"edited": 1753241588134
+},
+{
+"id": "afd33194-04a1-4edf-9da0-324986694126",
+"location": "S Old Nogales Hwy (south bound lane )",
+"event": "Flooding",
+"status": "Proceed with Caution",
+"lat": 32.063126253872625,
+"lon": -110.95209258594471,
+"created": 1721965073874,
+"edited": 1796234026274
+},
+{
+"id": "1841578a-43bf-40ae-b123-b746a84f4f05",
+"location": "S old Nogales hwy northbound lane",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.04553534857063,
+"lon": -110.94793397235544,
+"created": 1721965892917,
+"edited": 1722018876365
+},
+{
+"id": "4f697bd8-5bc1-43c3-98ee-f162d3e80de6",
+"location": "Overton Rd east of Canada Del Oro Wash",
+"event": "Flooding",
+"status": "Proceed with Caution",
+"lat": 32.37356057,
+"lon": -111.0088065,
+"created": 1721967018195,
+"edited": 1793652916948
+},
+{
+"id": "a2c79dcc-16e5-4a24-97e7-4b2e8eae7ede",
+"location": "Overton Rd west of Canada Del Oro Wash",
+"event": "Flooding",
+"status": "Proceed with Caution",
+"lat": 32.37356504247765,
+"lon": -111.010644449953,
+"created": 1721967145550,
+"edited": 1793652939753
+},
+{
+"id": "dfa3872f-aa5b-4f50-a4cb-2f2e463fb77f",
+"location": "Manville Rd east of N Reservation Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.29183535814258,
+"lon": -111.2777366403082,
+"created": 1721970977538,
+"edited": 1793825884061
+},
+{
+"id": "0a68a476-4bc6-4a09-983e-8d6a7c8a1bb1",
+"location": "W Manville Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.29157485241172,
+"lon": -111.2568114668683,
+"created": 1721971155509,
+"edited": 1790190121562
+},
+{
+"id": "e83659fd-c229-4eeb-a422-68aa99e898d3",
+"location": "Contractors Wy south of Alvernon Wy",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.17653258500488,
+"lon": -110.9083401325248,
+"created": 1722465731822,
+"edited": 1787246139785
+},
+{
+"id": "239e2b1c-c981-4b6c-9385-adea08b399c1",
+"location": "Irvington east of Contractors ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.16298666263265,
+"lon": -110.90601353226155,
+"created": 1722467162311,
+"edited": 1722470591837
+},
+{
+"id": "586044ec-cfcf-486c-9a5f-afbb65aee9d2",
+"location": "Craycroft Rd north of Valencia Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.14661328211533,
+"lon": -110.8750411908728,
+"created": 1722467728518,
+"edited": 1761660653744
+},
+{
+"id": "4bbe6ad1-1eef-4f75-8d1d-c070fbb3a6d3",
+"location": "Drexel Rd west of Craycroft Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1486417314732,
+"lon": -110.87691414686866,
+"created": 1722467916230,
+"edited": 1787418007461
+},
+{
+"id": "0b1aae5b-0078-4eb2-bec1-6b01adfd832d",
+"location": "Craycroft Rd south of Drexel Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.147849599809255,
+"lon": -110.87512016634406,
+"created": 1722468012453,
+"edited": 1749077146431
+},
+{
+"id": "d7cc7dd9-be3d-4152-a0f1-97324c620929",
+"location": "Drexel Rd east of Arcadia Av",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.14887632190294,
+"lon": -110.88755359313501,
+"created": 1722468169003,
+"edited": 1761660638603
+},
+{
+"id": "36ec7bfc-2986-4bfe-a0e8-11387e6257e1",
+"location": "Swan Rd north of Cindrich St",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.154842069670686,
+"lon": -110.89217797033454,
+"created": 1722468399171,
+"edited": 1749076809516
+},
+{
+"id": "7106a608-ddf5-4f45-8249-d92c5443aced",
+"location": "Swan Rd south of Irvington Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.162962510986205,
+"lon": -110.8921522480675,
+"created": 1722470774503,
+"edited": 1749076838531
+},
+{
+"id": "5f050b5b-b5da-4a52-8aa7-1c75d1beac30",
+"location": "Wyoming St east of Swan Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.159543315468184,
+"lon": -110.8918612425549,
+"created": 1722470923124,
+"edited": 1749076409267
+},
+{
+"id": "ac58d8bb-541d-4e60-b003-b733c32b1dc7",
+"location": "Linda Vista Blvd west of Camino de Oeste",
+"event": "Flooding",
+"status": "Proceed with Caution",
+"lat": 32.38103666044192,
+"lon": -111.06390642182392,
+"created": 1722658681312,
+"edited": 1793584156243
+},
+{
+"id": "12194508-19cb-47fc-9bbc-dcdb29f7e9fc",
+"location": "Linda Vista Blvd west of Quail Ln",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.381030965169266,
+"lon": -111.07614055770895,
+"created": 1722658795931,
+"edited": 1786634731512
+},
+{
+"id": "03292228-b57a-4df2-a8ca-64cfd3c6b047",
+"location": "Linda Vista Blvd east of Blue Bonnet Rd",
+"event": "Flooding",
+"status": "Proceed with Caution",
+"lat": 32.38104993817648,
+"lon": -111.08007278173812,
+"created": 1722658853682,
+"edited": 1790740090259
+},
+{
+"id": "a5c40d8f-856d-4e6b-a58e-45b964402190",
+"location": "Sahuarita Rd east of Calle Rinconado",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.963208400723794,
+"lon": -110.6878164473574,
+"created": 1724359151405,
+"edited": 1789448749364
+},
+{
+"id": "13e68ffd-7894-4811-a69a-c38e9ee11629",
+"location": "Sahuarita Rd west of Sonoita Hwy",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.963174011863472,
+"lon": -110.68780585475895,
+"created": 1724359295632,
+"edited": 1787251410048
+},
+{
+"id": "1c190c02-bfa2-480b-8c2f-a4c7fcf7ce46",
+"location": "Davidson Rd south of Slate Dr",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.963262492279913,
+"lon": -110.68778762043782,
+"created": 1724359508595,
+"edited": 1749076648971
+},
+{
+"id": "fd8d7e57-8746-4659-994a-1c0efa9fbcb3",
+"location": "Sahuarita Rd East of Comsoft Dr",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.957531271202342,
+"lon": -110.87611197473589,
+"created": 1724368418756,
+"edited": 1787249620143
+},
+{
+"id": "9b09fe40-8d48-47bd-9219-ad0c8b946770",
+"location": "E Ina Rd at E Camino Cielo",
+"event": "Underground Utility Break",
+"status": "Open",
+"lat": 32.33278518505647,
+"lon": -110.94511263802139,
+"created": 1729879336346,
+"edited": 1730159526820
+},
+{
+"id": "a8721f52-1669-4e4a-8879-afa6e4f9e54a",
+"location": "E Ina Rd at E Chula Vista Rd",
+"event": "Underground Utility Break",
+"status": "Open",
+"lat": 32.33128650273241,
+"lon": -110.94367197904577,
+"created": 1729879423782,
+"edited": 1730173229121
+},
+{
+"id": "580754ae-3e9f-40bf-a9cc-dad2b41b5d48",
+"location": "Ski Run Rd at General Hitchcock Hy",
+"event": "Snow_Ice",
+"status": "Open",
+"lat": 32.446715262596854,
+"lon": -110.75860147761162,
+"created": 1730850576641,
+"edited": 1730850576641
+},
+{
+"id": "82bcd738-7731-419f-9e4e-9fb7cbeb93e0",
+"location": "W. Hawk Way",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.76608695498,
+"lon": -110.964880804981,
+"created": 1751499086503,
+"edited": 1751571915596
+},
+{
+"id": "4d234236-de0f-43a9-b1e4-3434188e8008",
+"location": "Hawk Wy west of Purple Finch Ln",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.766151290571067,
+"lon": -110.98597121250096,
+"created": 1751499380137,
+"edited": 1751579480559
+},
+{
+"id": "841700c8-5645-49ba-8972-3b94759629ea",
+"location": "S. Mount Hopkins Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.736835398678704,
+"lon": -111.02238936109666,
+"created": 1751501725273,
+"edited": 1753241892015
+},
+{
+"id": "b1bc456e-0387-47cd-9390-632d0c3ed56e",
+"location": "S. Mount Hopkins Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.73015105679913,
+"lon": -111.01691755437301,
+"created": 1751501782826,
+"edited": 1753241845591
+},
+{
+"id": "831e4ab1-3c20-4ecd-ba7b-1194df932cdd",
+"location": "Od Nogales HWY N/O Lumber",
+"event": "Flooding",
+"status": "Proceed with Caution",
+"lat": 32.04524197150022,
+"lon": -110.94763934612274,
+"created": 1751582264344,
+"edited": 1793731561833
+},
+{
+"id": "dab591fc-a6f6-4c3c-807c-3ecbffd8b0fe",
+"location": "Old Nogales Hwy S/O Lumber ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.034524094708054,
+"lon": -110.94510650835149,
+"created": 1751584328819,
+"edited": 1752849720857
+},
+{
+"id": "a02b66ae-1ec7-426b-a809-ef40af410940",
+"location": "S. Old Nogales hwy ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.02161300930383,
+"lon": -110.9410799202611,
+"created": 1751635946148,
+"edited": 1751979411323
+},
+{
+"id": "c573ebc3-ccc8-443f-b257-83d16fe9b4d2",
+"location": "Overton west of la Canada ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.36655361352351,
+"lon": -110.99672963009787,
+"created": 1752675748891,
+"edited": 1790953301081
+},
+{
+"id": "29f8bac7-0722-40c7-84a7-70f1ad4eb385",
+"location": "Wanda Rd north of Oleta Dr",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.35906641032264,
+"lon": -110.99140421065997,
+"created": 1752700020190,
+"edited": 1752775800999
+},
+{
+"id": "cc3994e7-78a9-4739-a9b8-121c10ace8d9",
+"location": "Wanda Rd north of Oleta Dr",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.359202427574125,
+"lon": -110.99142078571948,
+"created": 1752700171433,
+"edited": 1752775812778
+},
+{
+"id": "13f4f6d7-ada1-467d-93df-08ae6646b3b1",
+"location": "Elephant head Rd E/O Mount Hopkins Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.73741541618861,
+"lon": -111.02185249674928,
+"created": 1755309581998,
+"edited": 1755813381516
+},
+{
+"id": "c79200bb-4408-4c31-a5f4-a37b08486631",
+"location": "Elephant head W/O Canoa Dr",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.736292087624477,
+"lon": -111.01969217107523,
+"created": 1755309672656,
+"edited": 1755813354821
+},
+{
+"id": "56018369-8407-4510-9a32-4b9ce0fe3323",
+"location": "Mann Ave & Drexel Rd ",
+"event": "Non hazardous Chemical spill",
+"status": "Open",
+"lat": 32.148572711616794,
+"lon": -110.8495738581109,
+"created": 1755648074085,
+"edited": 1755726961800
+},
+{
+"id": "eab7a2e5-df9e-438a-9a0e-05c874522395",
+"location": "Drexel Rd & Wilmot Rd",
+"event": "Non hazardous chemical spill",
+"status": "Open",
+"lat": 32.14851662315352,
+"lon": -110.85794471419841,
+"created": 1755648162517,
+"edited": 1755726850527
+},
+{
+"id": "4609325f-13d0-42ae-bb6e-7b64e7e25eef",
+"location": "Trico Rd south of Trico Marana Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.45112652226325,
+"lon": -111.30429098657586,
+"created": 1756196541993,
+"edited": 1793816902070
+},
+{
+"id": "1a5b79e9-a5c8-41a5-8fb1-16ed8676169d",
+"location": "Houghton Rd south of Forest Feezor St",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.95148887578398,
+"lon": -110.77277868054807,
+"created": 1758250754132,
+"edited": 1780516088326
+},
+{
+"id": "c5803c13-fe57-4814-82cf-176336ec1854",
+"location": "Old Spanish Tr west of Rainwater Ln",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.11263101743607,
+"lon": -110.70326657545064,
+"created": 1758877572829,
+"edited": 1793652500799
+},
+{
+"id": "6661cf94-fb06-4ba1-a774-1384a31bb087",
+"location": "Old Spanish Tr east of Camino del Garanon (Westbound)",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.12601669487183,
+"lon": -110.71817122330764,
+"created": 1758877891944,
+"edited": 1793652565105
+},
+{
+"id": "aefb00d6-f6e1-4422-95bb-5c1bfa8f2f79",
+"location": "Tanque Verde Loop Rd south of Tanque Verde Creek",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.24077338136711,
+"lon": -110.75558884770177,
+"created": 1760315506446,
+"edited": 1796839371015
+},
+{
+"id": "fe50d751-57ea-4be7-9ad1-6d63f4f05195",
+"location": "Tanque Verde Loop Rd north of Tanque Verde Creek",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.2419979713563,
+"lon": -110.75563442566025,
+"created": 1760316363849,
+"edited": 1796839236838
+},
+{
+"id": "14063dd4-698a-4689-8840-2dd99614f231",
+"location": "Speedway Bl west of Wentworth Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.235419484521714,
+"lon": -110.72177136556968,
+"created": 1760317063385,
+"edited": 1780515703454
+},
+{
+"id": "ac8fe9f8-51ad-4b9e-b715-fc7ed2ca5bd0",
+"location": "Speedway Bl east of and Wentworth Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.23549629395023,
+"lon": -110.72006457650869,
+"created": 1760317225418,
+"edited": 1780509382876
+},
+{
+"id": "66674b12-a38d-41ff-bbc3-17f4bf0bf2fa",
+"location": "Speedway Bl east of Houghton Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.23546177171113,
+"lon": -110.7710086227529,
+"created": 1760317909131,
+"edited": 1797269425025
+},
+{
+"id": "fa7ce8b3-e898-47ee-b703-986f38e6effd",
+"location": "Wentworth Rd north of Tanque Verde Wash",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.23851749180018,
+"lon": -110.72094736529283,
+"created": 1760324241764,
+"edited": 1797269399788
+},
+{
+"id": "0386d55b-3b68-4da3-b0a1-ef40092a3063",
+"location": "Wentworth Rd north of Tanque Verde Wash",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.24152567854968,
+"lon": -110.72095772778356,
+"created": 1760325370959,
+"edited": 1797269347858
+},
+{
+"id": "b9888555-483f-4732-9f8d-a48fd2cfb9ef",
+"location": "Redington Rd at mile marker 2.5 ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.25391441221292,
+"lon": -110.67553454886118,
+"created": 1760327147599,
+"edited": 1787058953723
+},
+{
+"id": "1b03172b-80bf-46ba-8df2-d3a8dff30bf2",
+"location": "Speedway Bl west of Spud Rock Pl",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.23542734880511,
+"lon": -110.76195345241665,
+"created": 1760384053797,
+"edited": 1793913311289
+},
+{
+"id": "4e5e7a6f-0751-4836-b94e-b8ed87f3f42d",
+"location": "Redington Rd west of El Camino Rinconado",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.25026973105758,
+"lon": -110.70403273397453,
+"created": 1760384602136,
+"edited": 1763505669420
+},
+{
+"id": "451770ae-55f2-441f-9023-054ef7d57a01",
+"location": "Manville Rd west of River Rock Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.29171652812511,
+"lon": -111.25712620094419,
+"created": 1760388089416,
+"edited": 1793825870966
+},
+{
+"id": "fdc11969-aa76-4cf6-85f8-3bd999494831",
+"location": "Freeman and broadway blvd",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.22084821561446,
+"lon": -110.7393490799576,
+"created": 1783831297477,
+"edited": 1785173805156
+},
+{
+"id": "6823ee15-bd1f-4180-8674-75766d0ae90a",
+"location": "Broadway blvd and mustang ranch pl",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.22083491670007,
+"lon": -110.73936147247689,
+"created": 1783831394526,
+"edited": 1785173786369
+},
+{
+"id": "595341ee-8208-4464-95e3-e0e97b3674b4",
+"location": "Tanque verde loop and speedway",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.24085353743745,
+"lon": -110.75561992421382,
+"created": 1783831999898,
+"edited": 1796842469781
+},
+{
+"id": "b2a3ec7a-36c0-4412-8bfe-552e9a69b9e3",
+"location": "Tanque verde loop and Tanque verde",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.240849599895355,
+"lon": -110.75562138207422,
+"created": 1783832045853,
+"edited": 1796842372364
+},
+{
+"id": "1264cc57-5c32-44ee-be1f-a3413e854618",
+"location": "Old Nogales Hy south of Summit Wash",
+"event": "Flooding",
+"status": "Proceed with Caution",
+"lat": 32.0623339924103,
+"lon": -110.95189369839646,
+"created": 1783903461142,
+"edited": 1793731798266
+},
+{
+"id": "f3705aff-3621-46b9-9bd6-c2a714fb2105",
+"location": "W Old Ajo Wy",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.14884735669614,
+"lon": -111.137457478724,
+"created": 1783999592750,
+"edited": 1792533062246
+},
+{
+"id": "de08de7d-9384-460e-ba8e-edbf14c53afa",
+"location": "Old Ajo Hwy",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.14162342742298,
+"lon": -111.14366913203004,
+"created": 1784254384453,
+"edited": 1787750652754
+},
+{
+"id": "eb248701-30df-4318-90f0-a21c8e9b956c",
+"location": "W Old Ajo Hy east of unknown wash",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.14886856666667,
+"lon": -111.13729095,
+"created": 1784255140440,
+"edited": 1792532921214
+},
+{
+"id": "1b1f3e39-3fed-40c5-be2e-b01d0b835470",
+"location": "W Silverbell Rd east of Cocio Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.464141096042106,
+"lon": -111.34450949681859,
+"created": 1784647611247,
+"edited": 1793732402698
+},
+{
+"id": "95f28922-c4c4-4225-b908-3849f9911651",
+"location": "White House Canyon rd ",
+"event": "Flooding",
+"status": "Proceed with Caution",
+"lat": 31.814915301107565,
+"lon": -110.91341838516591,
+"created": 1784682312973,
+"edited": 1793568694416
+},
+{
+"id": "298034ab-92a2-4045-bb28-8a7c916a3b15",
+"location": "White House canyon rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.813653620310205,
+"lon": -110.91155265135721,
+"created": 1784682379054,
+"edited": 1784755306516
+},
+{
+"id": "cae9d44c-813e-4713-b9a6-c97bdc0f20e3",
+"location": "Wentworth road",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.99648411380288,
+"lon": -110.72316720021006,
+"created": 1785998556508,
+"edited": 1786034176972
+},
+{
+"id": "1330d2b1-3dc6-4c0a-aee5-08c5c879afb1",
+"location": "Wentworth rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.998032334797983,
+"lon": -110.72320869505906,
+"created": 1785999335229,
+"edited": 1786034134804
+},
+{
+"id": "3e17dcc7-8da3-4b61-957a-8213166ba1d1",
+"location": "Old Spanish tr west of rocking K lp",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.114080186924866,
+"lon": -110.70471737157592,
+"created": 1786002018603,
+"edited": 1793652522163
+},
+{
+"id": "25874cb5-4218-4476-bfcb-3121d902e1ab",
+"location": "Old spanish trail east of potrillo",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.1260751,
+"lon": -110.71816635,
+"created": 1786004172090,
+"edited": 1793652622734
+},
+{
+"id": "c5aa21d6-6144-42dd-878b-57fdc62d5546",
+"location": "Old spanish trail ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.127732910433366,
+"lon": -110.72109747927936,
+"created": 1786004353296,
+"edited": 1786033275861
+},
+{
+"id": "4f4c7b68-e7f6-48d4-a4f3-0d0508bbac9c",
+"location": "W Magee Ranch Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.90235404,
+"lon": -111.09935806,
+"created": 1786052209274,
+"edited": 1787751367729
+},
+{
+"id": "b4c6f28b-1d55-4c94-9477-3e8bc92c273c",
+"location": "W Mcgee Ranch Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.90254906,
+"lon": -111.10440229,
+"created": 1786052553246,
+"edited": 1787751330157
+},
+{
+"id": "89a842a5-0384-46cf-9052-c0bfa5d7b94e",
+"location": "S Kinney Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.19243877,
+"lon": -111.10387348,
+"created": 1786621280183,
+"edited": 1787751081191
+},
+{
+"id": "dbdcd86f-d6de-46c4-909e-9c7e201f264e",
+"location": "Madera Canyon Rd at railroad crossing southbound ",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.852001669697596,
+"lon": -110.97494612961636,
+"created": 1786622274222,
+"edited": 1786639563884
+},
+{
+"id": "e41a8b35-92a4-4819-8859-7a68fcae6f53",
+"location": "Camino de la canoa south of Madera canyon rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.843428532831044,
+"lon": -110.9724650516761,
+"created": 1786623204433,
+"edited": 1790877832715
+},
+{
+"id": "fae38dac-7a54-478a-935a-68b4875dd2a9",
+"location": "Camino de la canoa North of Madera Foothills Pl",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.843754151537972,
+"lon": -110.97634620595726,
+"created": 1786623542279,
+"edited": 1790877880668
+},
+{
+"id": "c047dda1-9910-4808-a6b8-191d8cc0b459",
+"location": "Pistol Hill Rd North of Old Spanish Trail ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.077084239935,
+"lon": -110.64842576497801,
+"created": 1787331539338,
+"edited": 1787433551551
+},
+{
+"id": "32b38fc4-69cd-480f-82d7-87d19a335966",
+"location": "Pistol Hill Rd South of Gila Monster Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.10763280128588,
+"lon": -110.6167036225457,
+"created": 1787331691615,
+"edited": 1787433543532
+},
+{
+"id": "0bf834a9-3ae4-41e1-859c-7562c6aa29b9",
+"location": "W Gates pass Rd East of Kinney Rd ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.2217567607941,
+"lon": -111.13127130576002,
+"created": 1787545746875,
+"edited": 1787691199245
+},
+{
+"id": "1174b717-50ce-4160-a7de-16cfe0b73b73",
+"location": "W Gates Pass West of W Via Scarmuzzo",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.22883067284615,
+"lon": -111.0746304704413,
+"created": 1787546287139,
+"edited": 1787691209588
+},
+{
+"id": "1c665f78-2919-4e68-9ac0-67973b52beec",
+"location": "W Gates Pass Rd",
+"event": null,
+"status": null,
+"lat": 32.22650297079469,
+"lon": -111.08560396486892,
+"created": 1787548227623,
+"edited": 1787770081789
+},
+{
+"id": "f5fa4cfe-3aef-424d-a005-3f796991f123",
+"location": "S Cardinal Av north Via San Andrea",
+"event": "Flooding",
+"status": "Proceed with Caution",
+"lat": 32.11035313823783,
+"lon": -111.02881129174649,
+"created": 1788210532418,
+"edited": 1788210532418
+},
+{
+"id": "fe530f85-b83c-4e3b-b296-31a50945c148",
+"location": "S Cardinal Av south of W Partridge St",
+"event": "Flooding",
+"status": "Proceed with Caution",
+"lat": 32.11423654825828,
+"lon": -111.02888837523143,
+"created": 1788210844501,
+"edited": 1788210844501
+},
+{
+"id": "f5884936-b5a8-41d2-9820-c39ea9b6f402",
+"location": "Colossal cave rd N\\O I10",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.02892211529117,
+"lon": -110.72019914727508,
+"created": 1789248937776,
+"edited": 1789456791405
+},
+{
+"id": "f17843d2-bdc4-4b2c-99fd-a097e2d21ca2",
+"location": "Colossal Cave road S/O Success road ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.046816987939,
+"lon": -110.713022970926,
+"created": 1789249094235,
+"edited": 1789456770441
+},
+{
+"id": "9051a10d-eaeb-43e6-9cb6-3113a130b303",
+"location": "E wilds rd west of n Gwynn\u2019s run ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.474576429941955,
+"lon": -110.91187126324482,
+"created": 1789258835377,
+"edited": 1789273696272
+},
+{
+"id": "ae27ecfa-2102-4dd4-9c2f-9a6cc64e0652",
+"location": "E wilds rd east of n twin lakes ",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.47445791396631,
+"lon": -110.9142825671587,
+"created": 1789258892445,
+"edited": 1789273669943
+},
+{
+"id": "4324d4b4-a79b-4d7d-adbb-296c56e0ffac",
+"location": "N twin lakes north of 15560 twin lakes ",
+"event": "Flooding",
+"status": "Proceed with Caution",
+"lat": 32.488721375817974,
+"lon": -110.9142850545227,
+"created": 1789273629265,
+"edited": 1793555706193
+},
+{
+"id": "5c5d31e0-c887-48db-9233-d50774f044be",
+"location": "Sahuarita Rd west of Calle Rinconado",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.963139425235546,
+"lon": -110.71204353897022,
+"created": 1789440926754,
+"edited": 1789673555139
+},
+{
+"id": "b12706d6-fed1-410a-b665-af06acccc32a",
+"location": "Sahuarita Rd East of Vail Veiw Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.963220413506797,
+"lon": -110.71199944471428,
+"created": 1789441333258,
+"edited": 1789673510452
+},
+{
+"id": "0700e113-0a1c-4027-a2e8-ec1db16a53ab",
+"location": "W Snyder Hill Road",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.162315547398016,
+"lon": -111.15582015740002,
+"created": 1789444718092,
+"edited": 1793897215512
+},
+{
+"id": "4e5a6b34-39d4-4ef4-8042-b2ae6c398056",
+"location": "W Milewide Rd East of Brawley Wash",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.248073274510894,
+"lon": -111.24262195100462,
+"created": 1789445239713,
+"edited": 1793642730366
+},
+{
+"id": "23206459-d2af-4d78-b966-3a74159b0010",
+"location": "W Avra Valley Rd West of I 10 Frontage",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.39943848506753,
+"lon": -111.13295710764108,
+"created": 1789621016091,
+"edited": 1790100957859
+},
+{
+"id": "3f0ad3d3-34ea-4494-a533-41ff008950d2",
+"location": "W Avra Valley Rd East of Portland Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.402697842414355,
+"lon": -111.15690356051046,
+"created": 1789621266856,
+"edited": 1793745321231
+},
+{
+"id": "8cf14dbe-f85e-40d6-ac06-eefc8a18fb7c",
+"location": "W Avra Valley Rd West of Sanders Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.401085728818316,
+"lon": -111.24524943550607,
+"created": 1789649944707,
+"edited": 1790100916455
+},
+{
+"id": "4fd57ce8-7c65-4093-80a7-4c1710d9efa7",
+"location": "W Avra Valley Rd East of N Clayton Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.397205207176455,
+"lon": -111.24691785778596,
+"created": 1789650021520,
+"edited": 1790100926516
+},
+{
+"id": "0f11a174-6a69-440e-9086-9e2558899fdf",
+"location": "N Cocio Rd S/O W Silverbell Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.463805667767375,
+"lon": -111.34489995273306,
+"created": 1790699821106,
+"edited": 1793732419236
+},
+{
+"id": "e6264ce4-72f9-4318-95f9-96f6c18201ab",
+"location": "N Cocio Rd S/O W White Eagle Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.437013245116994,
+"lon": -111.34705234062986,
+"created": 1790706369920,
+"edited": 1790777090447
+},
+{
+"id": "e2f13fc5-31cb-4ed4-a8ca-aa25cb90ca87",
+"location": "W Silverbell Rd W/O N Cocio Rd W/O Wash",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.463296120613165,
+"lon": -111.34759588660404,
+"created": 1790777718066,
+"edited": 1793732385522
+},
+{
+"id": "efdabb4d-6b5c-48c5-a02d-568f2bb7a44a",
+"location": "N Silverbell Rd east of W Belmont Rd",
+"event": "Flooding",
+"status": "Proceed with Caution",
+"lat": 32.32677531561267,
+"lon": -111.0764108749784,
+"created": 1793558761389,
+"edited": 1794933891213
+},
+{
+"id": "9ccc0e72-c1e3-43b6-ba1c-8785c7efeb7e",
+"location": "Andrada Rd east of Reta Dr",
+"event": "Flooding",
+"status": "Open",
+"lat": 31.99002271662134,
+"lon": -110.71022493755356,
+"created": 1793572823096,
+"edited": 1796758697692
+},
+{
+"id": "f44b4893-ae8f-4385-ae9e-34de7d2643b5",
+"location": null,
+"event": "Flooding",
+"status": "Proceed with Caution",
+"lat": 31.990307416923734,
+"lon": -110.71956211703305,
+"created": 1793572998234,
+"edited": 1793572998234
+},
+{
+"id": "380d24e5-820a-43c1-897c-f1654cdae9a2",
+"location": "Manville Rd West of Avra Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.29176806104499,
+"lon": -111.26217776787097,
+"created": 1793724133238,
+"edited": 1793825856419
+},
+{
+"id": "f4d15dc2-a521-4a0a-b0c1-f5e3b1b59f4a",
+"location": "W Manvile Rd East of Reservation Rd",
+"event": "Flooding",
+"status": "Open",
+"lat": 32.29172565042125,
+"lon": -111.27661566963299,
+"created": 1793724522552,
+"edited": 1793825957090
+},
+{
+"id": "278a4543-a963-4dc3-975c-3da122f810a2",
+"location": "Greasewood N of School",
+"event": null,
+"status": "Proceed with Caution",
+"lat": 32.212266944537554,
+"lon": -111.02030043668492,
+"created": 1793737064293,
+"edited": 1793737064293
+},
+{
+"id": "ba5dd869-ccd0-4513-a620-2ffdf5a75f4a",
+"location": "Greasewood N of School",
+"event": null,
+"status": "Proceed with Caution",
+"lat": 32.20815908752681,
+"lon": -111.0203230990269,
+"created": 1793737846576,
+"edited": 1793737846576
+}
+]

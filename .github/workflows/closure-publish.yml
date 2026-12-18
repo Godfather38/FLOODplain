@@ -1,0 +1,39 @@
+name: Closure model MRMS publish
+# Copies the newest successful "Closure model MRMS samples" run's files to the closure-data
+# branch, on top of what is already there (a file of the same name is replaced), so they can
+# be fetched with git without bloating main. Run by hand, or by a push that changes this file.
+on:
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/closure-publish.yml]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Find the newest successful sampling run
+        id: run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: echo "id=$(gh run list -R ${{ github.repository }} -w closure-mrms.yml -s success -L 1 --json databaseId -q '.[0].databaseId')" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ steps.run.outputs.id }}
+          github-token: ${{ github.token }}
+          path: out
+          merge-multiple: true
+      - name: Publish (added to the branch, one commit per run)
+        run: |
+          ls -la out
+          git clone -q --depth 1 -b closure-data "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" branch
+          cp out/*.npz branch/
+          cd branch
+          git config user.name "closure-data"
+          git config user.email "actions@users.noreply.github.com"
+          git add *.npz
+          git diff --cached --quiet && { echo "No new samples"; exit 0; }
+          git commit -qm "MRMS samples from run ${{ steps.run.outputs.id }}"
+          git push -q origin closure-data
