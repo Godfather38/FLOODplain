@@ -393,13 +393,16 @@ function metresToLine(p, line) {
   }
   return best;
 }
-export function barricadesOnRoute(feature, closures) {
+// With anyStatus, every county point on the route counts, open ones included (the closure model
+// scores each barricade point the route uses, not only the ones flagged right now).
+export function barricadesOnRoute(feature, closures, { anyStatus = false } = {}) {
   const g = feature.geometry;
   if (!g || !closures?.length) return [];
   const lines = g.type === 'LineString' ? [g.coordinates] : g.coordinates;
   const roads = new Set((feature.properties.legs ?? []).map((l) => roadKey(l.road)));
   return closures.filter((c) => {
-    if (c.statusKnown === false || !/clos|caution/i.test(c.status ?? '') || !roads.has(barricadeRoad(c.location))) return false;
+    if (!anyStatus && (c.statusKnown === false || !/clos|caution/i.test(c.status ?? ''))) return false;
+    if (!roads.has(barricadeRoad(c.location))) return false;
     if (!lines.some((line) => metresToLine(c, line) <= ROUTE_BARRICADE_M)) return false;
     const run = routeRunAlongLeg(lines, c);
     return run == null || run >= USES_LEG_M;

@@ -7,7 +7,7 @@ fetch_labels.py, and the MRMS samples (mrms-hourly-YYYY.npz, mrms-daily-YYYY.npz
 closure-mrms workflow, which closure-publish copies to the closure-data branch. Everything here is known at the hour the row is issued:
 nothing from after it goes into a feature. Needs numpy.
 """
-import csv, gzip, json
+import csv, gzip, json, sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import numpy as np
@@ -56,7 +56,20 @@ def load_mrms():
     for p in parts + dparts:
         assert (p['ids'] == ids).all()
     order = np.argsort(hours)
-    return ids, hours[order], {k: v[order] for k, v in cols.items()}, dhours, dcols
+    hours, cols = hours[order], {k: v[order] for k, v in cols.items()}
+    # Radar-only hourly rain posts within minutes, so it is the rain the app can read live; it
+    # replaces the gauge-corrected MultiSensor rain (posted about 15 minutes after the hour).
+    radar = [z for z in map(np.load, sorted(DATA.glob('mrms-radar-*.npz'))) if len(z['hours'])]
+    if radar:
+        rh = np.concatenate([z['hours'] for z in radar]); pos = {h: i for i, h in enumerate(rh)}
+        for z in radar:
+            assert (z['ids'] == ids).all()
+        idx = np.array([pos.get(h, -1) for h in hours])
+        for k in ('rqpe1h', 'rqpe1h_max3'):
+            v = np.concatenate([z[k] for z in radar])
+            cols[k.replace('rqpe1h', 'qpe1h')] = np.where(idx[:, None] >= 0, v[np.clip(idx, 0, None)], np.nan)
+        print(f'rain: radar-only for {(idx >= 0).sum()} of {len(hours)} hours', file=sys.stderr)
+    return ids, hours, cols, dhours, dcols
 
 
 def usgs(site):

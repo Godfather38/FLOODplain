@@ -20,7 +20,7 @@ import numpy as np
 from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score, brier_score_loss, roc_auc_score
-from dataset import APP_FEATURES, FEATURES, build
+from dataset import APP_FEATURES, DATA, FEATURES, build
 
 HERE = Path(__file__).resolve().parent
 TEST_YEARS = (2025, 2026)
@@ -143,6 +143,7 @@ def main():
     # The leak, shown: the same trees scored on a random row split of the build seasons.
     if '--practical-only' in sys.argv:
         results['practical'] = practical(t, rng)
+        results['routes'] = routes(t, rng)
         (HERE / 'results.json').write_text(json.dumps(results, indent=1))
         return
     perm = rng.permutation(dev); half = len(perm) // 5
@@ -150,6 +151,7 @@ def main():
     results['random_row_split_demo'] = score(y[perm[:half]], p, best_cut(y[perm[:half]], p), y[perm[half:]].mean())
     print('random row split (leaky):', {k: round(v, 3) for k, v in results['random_row_split_demo'].items() if isinstance(v, float)}, file=sys.stderr)
     results['practical'] = practical(t, rng)
+    results['routes'] = routes(t, rng)
     (HERE / 'results.json').write_text(json.dumps(results, indent=1))
 
 
@@ -192,6 +194,70 @@ def practical(t, rng, catch=0.5):
             print(f"{label} {name:34s} county warned {c['warned']}/{c['closures']} false point-days {c['alarm_point_days_no_closure']} "
                   f"AUC {c['roc_auc']:.3f} | metro warned {m_['warned']}/{m_['closures']} false point-days {m_['alarm_point_days_no_closure']} AUC {m_['roc_auc']:.3f}",
                   file=sys.stderr)
+    return out
+
+
+ROUTE_MODELS = ['boosted trees, app inputs', 'saved gauge model (live now)', 'FLASH rule (CREST flow)', 'rain rule (3 h)']
+
+
+def route_hours(t, rows, p, route_ids, combine):
+    """One row per route and hour: the route's figure from its open points, and whether any
+    of them was reported Closed within the hour. Probabilities combine as 1 - prod(1 - p),
+    as the app does; raw rule values take the most of the route's points."""
+    ids = np.array([str(i) for i in t['ids']])
+    out = []
+    for route, members in route_ids.items():
+        on = np.isin(ids[t['point'][rows]], [str(m) for m in members])
+        if not on.any():
+            continue
+        r = rows[on]; hrs, inv = np.unique(t['hour'][r], return_inverse=True)
+        if combine == 'prob':
+            keep = np.zeros(len(hrs)); np.add.at(keep, inv, np.log1p(-np.clip(p[on], 0, 1 - 1e-12)))
+            score = 1 - np.exp(keep)
+        else:
+            score = np.full(len(hrs), -np.inf); np.maximum.at(score, inv, p[on])
+        hit = np.zeros(len(hrs), bool); np.logical_or.at(hit, inv, t['y'][r])
+        day = np.zeros(len(hrs), np.int64); day[inv] = t['day'][r]
+        out.append((route, hrs, day, score, hit))
+    return out
+
+
+def routes(t, rng, catch=0.5):
+    """Scored per route, as a driver reads the app. Alarm level: the one that catches about half
+    the route closure-hours in the build seasons (each season held out in turn), then applied once
+    to the locked 2025-2026 seasons. Also: the figure the app shows against what happened."""
+    route_ids = json.loads((DATA / 'route-points.json').read_text())
+    year = t['year']; dev = np.flatnonzero(~np.isin(year, TEST_YEARS)); test = np.flatnonzero(np.isin(year, TEST_YEARS))
+    tt = dict(t, raw_scores=True)
+    out = {}
+    for name in ROUTE_MODELS:
+        combine = 'max' if 'rule' in name else 'prob'
+        oof = np.zeros(len(dev))
+        for yr in sorted(set(year[dev])):
+            te = np.flatnonzero(year[dev] == yr); tr = np.flatnonzero(year[dev] != yr)
+            oof[te] = fit_predict(name, tt, dev[tr], dev[te], rng)
+        dv = route_hours(t, dev, oof, route_ids, combine)
+        ds, dh = np.concatenate([d[3] for d in dv]), np.concatenate([d[4] for d in dv])
+        cut = float(np.quantile(ds[dh], 1 - catch))
+        p = fit_predict(name, tt, dev, test, rng)
+        ts = route_hours(t, test, p, route_ids, combine)
+        score_, hit = np.concatenate([d[3] for d in ts]), np.concatenate([d[4] for d in ts])
+        alarm_days, closed_days = set(), set()
+        for route, hrs, day, sc, h in ts:
+            alarm_days |= {(route, d) for d in day[sc >= cut]}; closed_days |= {(route, d) for d in day[h]}
+        row = {'alarm_level': cut, 'route_hours': int(len(hit)), 'closure_hours': int(hit.sum()), 'warned': int((hit & (score_ >= cut)).sum()),
+               'alarm_route_days': len(alarm_days), 'alarm_route_days_no_closure': len(alarm_days - closed_days),
+               'closure_route_days': len(closed_days), 'roc_auc': float(roc_auc_score(hit, score_)),
+               'avg_precision': float(average_precision_score(hit, score_))}
+        if combine == 'prob':   # the shown figure against what happened, in bands
+            bands = [0, .01, .05, .2, 1.01]
+            row['calibration'] = [{'shown': f'{lo:.0%}-{hi:.0%}', 'route_hours': int(((score_ >= lo) & (score_ < hi)).sum()),
+                                   'mean_shown': float(score_[(score_ >= lo) & (score_ < hi)].mean()) if ((score_ >= lo) & (score_ < hi)).any() else None,
+                                   'closed': float(hit[(score_ >= lo) & (score_ < hi)].mean()) if ((score_ >= lo) & (score_ < hi)).any() else None}
+                                  for lo, hi in zip(bands, bands[1:])]
+        out[name] = row
+        print(f"routes {name:34s} warned {row['warned']}/{row['closure_hours']} route-hours, alarm route-days {row['alarm_route_days']} "
+              f"({row['alarm_route_days_no_closure']} with no closure), AUC {row['roc_auc']:.3f}", file=sys.stderr)
     return out
 
 

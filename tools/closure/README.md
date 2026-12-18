@@ -23,18 +23,23 @@ scored once. The table has 7.8 million point-hours and 808 closure reports.
 ## What it found (locked 2025 and 2026 seasons, 365 closures)
 
 Alarm level set so each model would have warned of half the closures in the build seasons.
-"False point-days" are barricade points warned about on a day they never closed.
+"False point-days" are barricade points warned about on a day they never closed. Rain is
+radar-only MRMS (`rqpe1h`, sampled by `closure-mrms.yml` with `radar_only`), the rain the app
+can read live.
 
 | Model | Closures warned within the hour | False point-days |
 |---|---|---|
-| Rain over the last 3 hours, as a threshold | 237 | 11,441 |
+| Rain over the last 3 hours, as a threshold | 231 | 11,914 |
 | FLASH CREST flow, as a threshold | 250 | 16,453 |
 | Live gauge model (`closure-status-model.js`) | 184 | 21,772 |
-| Boosted trees, all inputs | 194 | 4,786 |
+| Boosted trees, all inputs (with each point's own history) | 195 | 5,352 |
+| Boosted trees, app inputs (shipped, `closure-tree-model.js`) | 254 | 10,503 |
 
-The boosted trees warn about roughly as many closures as the live model with less than a
-quarter of its false alarms. The live model's probabilities are far too high county-wide
-(it was fit on 69 hand-picked rows), so its numbers should not be read as chances.
+Each point's own closure history hurt on unseen seasons (AUC 0.88 with it, 0.97 without), so
+the shipped model leaves it out. It catches about as many closures as FLASH alone with 36% fewer
+false point-days. `results.json` also has a per-route check (`routes`): only 5 closure-hours
+fell on the app's routes in the locked seasons, too few to rank models that way.
+`route_points.mjs` lists which county points each route uses.
 
 ## When training goes wrong: checks, in order
 

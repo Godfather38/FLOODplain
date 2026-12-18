@@ -1,13 +1,57 @@
 # One-hour closure model on route cards
 
-The home recommendation and route detail cards display the selected 0.140-Brier pilot using the app's existing USGS readings. No extra API request or training occurs. Its exact saved weights are in public/closure-status-model.js.
+The home recommendation and each route screen show "Chances of closure (model): 1 hour". Since
+December 17, 2026 the figure comes from boosted trees (`public/closure-tree-model.js`, 171 trees,
+57 KB) trained on every county barricade report from 2021 through 2026. The earlier gauge-only
+logistic model (`closure-status-model.js`, fit on 69 hand-picked reports) is no longer shown.
 
-The raw-series feature adapter matches training: the most recent valid flow and its change from a reading at least one hour earlier, with the original two-hour tolerances. The existing app trend uses a different regression; it is intentionally not reused as the model feature. Missing rise, future readings, or stale observations do not become zero.
+## What it reads
 
-The percentage is explicitly a model estimate. Details identify its experimental reported-status target and explain that it is not a calibrated whole-route probability. It does not predict any new closure throughout a day. Today therefore displays unavailable. The screenshot's 10% and 50% are not hardcoded.
+For each county barricade point the route uses (on the route's own road, any status, or within
+the radius a crossing reads), inside the box the app queries:
 
-County or regional official closure checks suppress the estimate and retain the existing closure report. Model output does not alter route ratings, navigation, official status, SFINCS, HAND, texts or alerts.
+- Radar-only rain, last hour and last three hours, most in the 3x3 km around the point
+  (NOAA MRMS `RadarOnly_QPE_01H`, posted about 3 minutes after each 2-minute step).
+- NOAA FLASH CREST max unit streamflow now and its change over the hour, and FLASH rain over
+  flash flood guidance (`FLASH_CREST_MAXUNITSTREAMFLOW`, `FLASH_QPE_FFG01H`).
+- The two nearest USGS gauges: highest flow and highest rise of the pair (same rules as before).
+- The county list: is this point at Proceed with Caution, and how many other points in the box
+  are Closed or at Caution.
+- Monsoon months (June to October).
 
-Selected pilot: 46 training records and 23 later held-out records; Brier 0.13999087597280133 versus training-rate baseline 0.25; 6/9 Closed reports detected and 0/14 Open reports falsely flagged at 0.5. The sample is report-selected and historical publication latency is unrecorded. These are development results, not an operational calibration claim.
+The browser reads the MRMS files straight from NOAA's public archive (`public/mrms.js` unpacks
+the PNG-packed GRIB2 rows for the box only). Points already Closed are left out; the route figure
+is the chance at least one of the rest is reported Closed within the hour, treating the points as
+separate (it overstates when they close together). Missing radar or no county point on the route
+reads unavailable, never 0%. An official closure still replaces the figure.
 
-Focused verification uses the existing node:test runner: saved held-out score parity, future/stale/missing data, and official-closure precedence.
+## How it scored (tools/closure, locked 2025 and 2026 seasons)
+
+Trained on 2021 to 2024, scored once on 2025 and 2026 (365 closures within the hour). Alarm level
+set to catch half the closures in the build seasons:
+
+| Model | Closures caught | Warned point-days with a closure |
+|---|---|---|
+| Boosted trees, app inputs (this model) | 254 (70%) | 1 in 35 |
+| FLASH CREST flow alone | 250 (68%) | 1 in 64 |
+| Earlier gauge-only model | 184 (50%) | 1 in 82 |
+| Rain over 3 hours alone | 231 (63%) | 1 in 40 |
+
+Ranking skill (ROC AUC) 0.974 county-wide, 0.962 in the metro box.
+
+## Limits
+
+- Only 5 closure-hours fell on the app's own routes in 2025 and 2026 (4 route-days), too few to
+  rank models route by route. The model caught all 5; so did FLASH alone, with fewer alarm days.
+- Closures are rare, so most came while the figure was under 1%. On the routes, figures of 1 to
+  5% were followed by a closure about 0.5% of the time, and figures above 5% (30 route-hours)
+  never were. The figure overstates; a rise matters more than its size.
+- Training assumes each file and gauge reading is in hand at its own timestamp. Live, the newest
+  radar file at the time of the check is used, which is close to but not the same lag.
+- County statuses in training are flood events only; the live list may include other closures.
+- Model output does not change route ratings, navigation, official status, SFINCS, HAND, texts
+  or alerts.
+
+Retrain: `python tools/closure/train_app_model.py` (after the data steps in tools/closure/README.md).
+Tests: `test/closure-predictor.test.js` (tree walk matches scikit-learn, inputs, route figure,
+official-closure precedence, unavailable never 0%) and `test/mrms.test.js` (GRIB2 decoding).
