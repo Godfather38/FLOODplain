@@ -1,0 +1,29 @@
+{
+ "schemaVersion": 1,
+ "cases": {
+  "northern": {
+   "hrrrCycle": "2026-12-19T11:00:00Z",
+   "requestedAt": "2026-12-19T12:58:07Z",
+   "reason": "refresh_before_expiry",
+   "coordinatorRun": "50473714464",
+   "workflowRef": "experiment/all-route-models",
+   "dispatchStatus": "accepted"
+  },
+  "picture-rocks": {
+   "hrrrCycle": "2026-12-19T11:00:00Z",
+   "requestedAt": "2026-12-19T12:58:07Z",
+   "reason": "refresh_before_expiry",
+   "coordinatorRun": "50473714464",
+   "workflowRef": "experiment/all-route-models",
+   "dispatchStatus": "accepted"
+  },
+  "gates": {
+   "hrrrCycle": "2026-12-19T11:00:00Z",
+   "requestedAt": "2026-12-19T12:58:07Z",
+   "reason": "refresh_before_expiry",
+   "coordinatorRun": "50473714464",
+   "workflowRef": "experiment/all-route-models",
+   "dispatchStatus": "accepted"
+  }
+ }
+}
