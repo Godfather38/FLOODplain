@@ -1,0 +1,31 @@
+name: Keep the live SFINCS chain running
+# The hourly live model (live-sfincs.yml on experiment/live-sfincs) keeps itself going: each job
+# starts the next one as its last step. If a job dies before that step (the hosted runner lost
+# contact on Dec 19, 2026), nothing starts the next one, the live model goes stale and "Check the
+# alert service" fails on the SFINCS road forecast. This restarts the chain when no live run is
+# queued or running and the newest one was not cancelled. Scheduled workflows only run on the
+# default branch, so the watchdog lives here. It only reads runs and starts that one workflow.
+on:
+  workflow_dispatch:
+  # Best effort: GitHub's scheduler often runs late.
+  schedule:
+    - cron: '41 */2 * * *'
+permissions:
+  actions: write
+  contents: read
+concurrency:
+  group: live-sfincs-watchdog
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/live_sfincs_watchdog.mjs
+          sparse-checkout-cone-mode: false
+      - name: Restart the live SFINCS chain if it stopped
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node tools/live_sfincs_watchdog.mjs
