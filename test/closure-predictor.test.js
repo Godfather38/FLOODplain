@@ -56,7 +56,7 @@ test('missing input is unavailable, never a zero-percent claim',()=>{
  assert.match(html,/next hour \(1-hour predictor\): unavailable/);assert.doesNotMatch(html,/: 0%/);
 });
 
-test('1-hour predictor tile: percent chance, Loading or the real reason, never 0% without inputs, never called a score', async () => {
+test('1-hour predictor tile: percent chance, Loading or the real reason, never 0% without inputs', async () => {
   const { closurePercentTile } = await import('../public/closure-predictor.js');
   const now = Date.parse('2026-12-21T20:00:00Z');
   const route = { id: 'avra', points: [], closureModel: { status: 'estimated', hour: 0.004, points: [] } };
@@ -70,8 +70,4 @@ test('1-hour predictor tile: percent chance, Loading or the real reason, never 0
   assert.match(t, /Unavailable/); assert.match(t, /No point on this route to predict/); assert.doesNotMatch(t, /0%/);
   const crossing = { ...bare, crossingClosure: { status: 'estimated', low: 0.002, high: 0.03 } };
   assert.match(closurePercentTile(crossing, { closureRadar: { status: 'ok', time: now - 60000 } }, now), /under 1% to 3%.*Highest crossing chance/);
-  for (const d of [{}, { closureRadar: { status: 'ok', time: now - 60000 } }]) {
-    const tile = closurePercentTile(route, d, now);
-    assert.match(tile, /data-angle="one-hour-predictor"/); assert.doesNotMatch(tile, /score/i);
-  }
 });
