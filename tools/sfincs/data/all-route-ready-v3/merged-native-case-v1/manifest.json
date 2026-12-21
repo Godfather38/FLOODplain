@@ -1,0 +1,65 @@
+{
+  "modelVersion": "all-routes-merged-v1",
+  "kind": "prepared_native_case",
+  "caseId": "merged-native-case-v1",
+  "runReady": true,
+  "solverExecuted": false,
+  "approvedExecutionCapSeconds": 10800,
+  "archiveBytes": 302590121,
+  "archiveSha256": "e66d6a2f829306f19671332258dea31150945203d56404d899438963b1ce6f04",
+  "parts": [
+    {
+      "path": "case.part01",
+      "bytes": 40000000,
+      "sha256": "590a1c926e612899323e4a02e0ef910b2c4544c4eac1b0f0f9f694ac24fdb262"
+    },
+    {
+      "path": "case.part02",
+      "bytes": 40000000,
+      "sha256": "c18a893557de2f6c466c7ff32a40d01e5b564bf79a563edc40a6374d12e29515"
+    },
+    {
+      "path": "case.part03",
+      "bytes": 40000000,
+      "sha256": "23f1f3b027e1a014b6db176f52bb70b15a8501eda81c6331c508662698663439"
+    },
+    {
+      "path": "case.part04",
+      "bytes": 40000000,
+      "sha256": "ce351e9d8c517936b422c67c7b622189efc657f95fee3889f06caa7963bfe1e8"
+    },
+    {
+      "path": "case.part05",
+      "bytes": 40000000,
+      "sha256": "e7516b49f7dba894e28175bd82206d92bbcafec1a2e953820bd914b7f8062cbf"
+    },
+    {
+      "path": "case.part06",
+      "bytes": 40000000,
+      "sha256": "ec2320273d675575684963b5ad56c219d5dadcb001af23bc4c76b2e13928d733"
+    },
+    {
+      "path": "case.part07",
+      "bytes": 40000000,
+      "sha256": "2d1cf8f371aeb0daabd39b24bf1fb7f4f119816c9715a345b6a67546aa602a1c"
+    },
+    {
+      "path": "case.part08",
+      "bytes": 22590121,
+      "sha256": "b9d55b5609743d6122b23e6004004335896fd7f33d1be85462aa2ced32d229ca"
+    }
+  ],
+  "forecastIssue": "2026-11-01T13:00:00Z",
+  "start": "2026-10-30T16:00:00Z",
+  "end": "2026-11-02T07:00:00Z",
+  "gridCells": 1300493,
+  "inlets": 22,
+  "scope": {
+    "status": "one_model_all_eight_routes",
+    "domain": "../../all-routes-merged-v1/active-domain.geojson",
+    "registry": "../../all-routes-merged-v1/boundary-registry.json",
+    "builtFrom": "union of the northern v3, picture-rocks v2 and gates-full v3 domains and refinement zones",
+    "limitation": "Comparison case beside the three live models; not used by the live run"
+  },
+  "executionAuthorization": "owner_request_one_merged_model_frozen_comparison"
+}

@@ -1,0 +1,253 @@
+{
+  "registryVersion": "all-routes-connected-v2",
+  "case": "all-routes-merged-v1",
+  "inlets": [
+    {
+      "reachId": "15876623",
+      "receivingReachId": "15876621",
+      "linkField": "dnhydroseq",
+      "fromCase": "northern",
+      "x": 468257.569063494,
+      "y": 3587202.2363541024,
+      "nativeFaceIndexZeroBased": 1343,
+      "downstreamOffsetM": 1.0,
+      "placement": "First active native face along verified directed receiving river, no elevation-based relocation"
+    },
+    {
+      "reachId": "15876639",
+      "receivingReachId": "15876633",
+      "linkField": "dnhydroseq",
+      "fromCase": "northern",
+      "x": 468487.06371988135,
+      "y": 3585347.209937898,
+      "nativeFaceIndexZeroBased": 1484,
+      "downstreamOffsetM": 1.0,
+      "placement": "First active native face along verified directed receiving river, no elevation-based relocation"
+    },
+    {
+      "reachId": "15876641",
+      "receivingReachId": "15876625",
+      "linkField": "dnhydroseq",
+      "fromCase": "northern",
+      "x": 468319.40546276764,
+      "y": 3586904.716557233,
+      "nativeFaceIndexZeroBased": 1417,
+      "downstreamOffsetM": 1.0,
+      "placement": "First active native face along verified directed receiving river, no elevation-based relocation"
+    },
+    {
+      "reachId": "15876653",
+      "receivingReachId": "15876633",
+      "linkField": "dnhydroseq",
+      "fromCase": "northern",
+      "x": 468487.06371988135,
+      "y": 3585347.209937898,
+      "nativeFaceIndexZeroBased": 1484,
+      "downstreamOffsetM": 1.0,
+      "placement": "First active native face along verified directed receiving river, no elevation-based relocation"
+    },
+    {
+      "reachId": "15876707",
+      "receivingReachId": "945050510",
+      "linkField": "dnhydroseq",
+      "fromCase": "northern",
+      "x": 472430.92875501385,
+      "y": 3580900.0487128533,
+      "nativeFaceIndexZeroBased": 5826,
+      "downstreamOffsetM": 6.0,
+      "placement": "First active native face along verified directed receiving river, no elevation-based relocation"
+    },
+    {
+      "reachId": "15876711",
+      "receivingReachId": "945050510",
+      "linkField": "dnhydroseq",
+      "fromCase": "northern",
+      "x": 472430.92875501385,
+      "y": 3580900.0487128533,
+      "nativeFaceIndexZeroBased": 5826,
+      "downstreamOffsetM": 6.0,
+      "placement": "First active native face along verified directed receiving river, no elevation-based relocation"
+    },
+    {
+      "reachId": "15902387",
+      "receivingReachId": "945050134",
+      "linkField": "dnhydroseq",
+      "fromCase": "picture-rocks",
+      "x": 498021.96988352365,
+      "y": 3579699.9599642567,
+      "nativeFaceIndexZeroBased": 59867,
+      "downstreamOffsetM": 52.0,
+      "placement": "First active native face along verified directed receiving river, no elevation-based relocation"
+    },
+    {
+      "reachId": "15902389",
+      "receivingReachId": "945050134",
+      "linkField": "dnhydroseq",
+      "fromCase": "picture-rocks",
+      "x": 498021.96988352365,
+      "y": 3579699.9599642567,
+      "nativeFaceIndexZeroBased": 59867,
+      "downstreamOffsetM": 52.0,
+      "placement": "First active native face along verified directed receiving river, no elevation-based relocation"
+    },
+    {
+      "reachId": "15902421",
+      "receivingReachId": "945050135",
+      "linkField": "dnhydroseq",
+      "fromCase": "picture-rocks",
+      "x": 495046.398548323,
+      "y": 3577090.9085682463,
+      "nativeFaceIndexZeroBased": 53752,
+      "downstreamOffsetM": 1.0,
+      "placement": "First active native face along verified directed receiving river, no elevation-based relocation"
+    },
+    {
+      "reachId": "15902423",
+      "receivingReachId": "15902419",
+      "linkField": "dnhydroseq",
+      "fromCase": "picture-rocks",
+      "x": 493983.067569625,
+      "y": 3576482.0857270123,
+      "nativeFaceIndexZeroBased": 51635,
+      "downstreamOffsetM": 1.0,
+      "placement": "First active native face along verified directed receiving river, no elevation-based relocation"
+    },
+    {
+      "reachId": "15902441",
+      "receivingReachId": "15902429",
+      "linkField": "dnhydroseq",
+      "fromCase": "picture-rocks",
+      "x": 489139.3311063107,
+      "y": 3575100.8036019946,
+      "nativeFaceIndexZeroBased": 43485,
+      "downstreamOffsetM": 21.0,
+      "placement": "First active native face along verified directed receiving river, no elevation-based relocation"
+    },
+    {
+      "reachId": "15902447",
+      "receivingReachId": "15902413",
+      "linkField": "dnhydroseq",
+      "fromCase": "picture-rocks",
+      "x": 492533.76733174897,
+      "y": 3577154.5555686224,
+      "nativeFaceIndexZeroBased": 48990,
+      "downstreamOffsetM": 1.0,
+      "placement": "First active native face along verified directed receiving river, no elevation-based relocation"
+    },
+    {
+      "reachId": "15902469",
+      "receivingReachId": "15902429",
+      "linkField": "dnhydroseq",
+      "fromCase": "picture-rocks",
+      "x": 489139.3311063107,
+      "y": 3575100.8036019946,
+      "nativeFaceIndexZeroBased": 43485,
+      "downstreamOffsetM": 21.0,
+      "placement": "First active native face along verified directed receiving river, no elevation-based relocation"
+    },
+    {
+      "reachId": "15876787",
+      "receivingReachId": "15876775",
+      "linkField": "dnhydroseq",
+      "fromCase": "gates",
+      "x": 476053.4123363304,
+      "y": 3570867.355233095,
+      "nativeFaceIndexZeroBased": 11623,
+      "downstreamOffsetM": 1.0,
+      "placement": "First active native face along verified directed receiving river, no elevation-based relocation"
+    },
+    {
+      "reachId": "15876869",
+      "receivingReachId": "15876843",
+      "linkField": "dnhydroseq",
+      "fromCase": "gates",
+      "x": 480229.72774232493,
+      "y": 3561540.651682731,
+      "nativeFaceIndexZeroBased": 22401,
+      "downstreamOffsetM": 1.0,
+      "placement": "First active native face along verified directed receiving river, no elevation-based relocation"
+    },
+    {
+      "reachId": "15876837",
+      "receivingReachId": "15876835",
+      "linkField": "dnhydroseq",
+      "fromCase": "gates",
+      "x": 479383.09025185846,
+      "y": 3563100.442047675,
+      "nativeFaceIndexZeroBased": 20613,
+      "downstreamOffsetM": 39.0,
+      "placement": "First active native face along verified directed receiving river, no elevation-based relocation"
+    },
+    {
+      "reachId": "15876849",
+      "receivingReachId": "15876851",
+      "linkField": "dnhydroseq",
+      "fromCase": "gates",
+      "x": 481011.857731178,
+      "y": 3561102.8937190184,
+      "nativeFaceIndexZeroBased": 24962,
+      "downstreamOffsetM": 1.0,
+      "placement": "First active native face along verified directed receiving river, no elevation-based relocation"
+    },
+    {
+      "reachId": "15876859",
+      "receivingReachId": "15876823",
+      "linkField": "dnhydroseq",
+      "fromCase": "gates",
+      "x": 478600.31438442,
+      "y": 3565012.174104982,
+      "nativeFaceIndexZeroBased": 18895,
+      "downstreamOffsetM": 1.0,
+      "placement": "First active native face along verified directed receiving river, no elevation-based relocation"
+    },
+    {
+      "reachId": "15876863",
+      "receivingReachId": "15876829",
+      "linkField": "dnhydroseq",
+      "fromCase": "gates",
+      "x": 478866.0612160238,
+      "y": 3564117.805573357,
+      "nativeFaceIndexZeroBased": 19540,
+      "downstreamOffsetM": 1.0,
+      "placement": "First active native face along verified directed receiving river, no elevation-based relocation"
+    },
+    {
+      "reachId": "15877627",
+      "receivingReachId": "15876811",
+      "linkField": "dnhydroseq",
+      "fromCase": "gates",
+      "x": 477030.1134380489,
+      "y": 3568183.964934648,
+      "nativeFaceIndexZeroBased": 14459,
+      "downstreamOffsetM": 1.0,
+      "placement": "First active native face along verified directed receiving river, no elevation-based relocation"
+    },
+    {
+      "reachId": "15903611",
+      "receivingReachId": "15903601",
+      "linkField": "dnhydroseq",
+      "fromCase": "gates",
+      "x": 501641.036246788,
+      "y": 3564500.6330129355,
+      "nativeFaceIndexZeroBased": 62125,
+      "downstreamOffsetM": 50.0,
+      "placement": "First active native face along verified directed receiving river, no elevation-based relocation"
+    },
+    {
+      "reachId": "15903627",
+      "receivingReachId": "15903601",
+      "linkField": "dnhydroseq",
+      "fromCase": "gates",
+      "x": 501641.036246788,
+      "y": 3564500.6330129355,
+      "nativeFaceIndexZeroBased": 62125,
+      "downstreamOffsetM": 50.0,
+      "placement": "First active native face along verified directed receiving river, no elevation-based relocation"
+    }
+  ],
+  "outflowCells": 54,
+  "outflowMethod": "Official HydroMT directed outflow points, 500m corridor, official Deltares native mask builder",
+  "activeCells": 1300493,
+  "solverExecuted": false,
+  "status": "Native geometry and boundary locations only; rainfall/case assembly pending"
+}

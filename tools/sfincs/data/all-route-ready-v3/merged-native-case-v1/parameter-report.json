@@ -1,0 +1,35 @@
+{
+  "status": "parameters_prepared_not_runnable_case",
+  "cells": 1300493,
+  "subgridPixelsPerCellSide": 6,
+  "finestSubgridSamplingM": 1.0416666666666667,
+  "sourceFineResolutionM": 1,
+  "terrainSources": "2021/2023 road windows;2019 only missing peripheral context",
+  "roughness": "WorldCover2021 with pinned official mapping through official quadtree builder",
+  "infiltration": "GCN10 fair ARCII undrained scenario; official HydroMT cn_to_s; retention inches",
+  "cnRange": [
+    73.0,
+    100.0
+  ],
+  "scsRangeInches": [
+    0.0,
+    3.699
+  ],
+  "nativeInput": {
+    "inffile": "infiltration.nc",
+    "inftype": "cna"
+  },
+  "solverExecuted": false,
+  "files": [
+    {
+      "name": "sfincs_subgrid.nc",
+      "bytes": 423670709,
+      "sha256": "c6a040c2b62e5423cf509942ed0613287f8860a43dfebe1bb86cfa0c084354d3"
+    },
+    {
+      "name": "infiltration.nc",
+      "bytes": 5208116,
+      "sha256": "c166c1bbd9c59554924dc34a7cb83ea9003fb761064cd141cbc3dd3abda333cf"
+    }
+  ]
+}

@@ -17,6 +17,11 @@ on:
         type: choice
         options: ['120', '1200', '2400', '2700', '3600', '5400', '7200', '10800']
         default: '3600'
+      omp_threads:
+        description: 'Solver threads (the live all-route run uses 4)'
+        type: choice
+        options: ['2', '4']
+        default: '2'
 permissions:
   contents: read
   actions: read
@@ -25,7 +30,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 200
     env:
-      OMP_NUM_THREADS: '2'
+      OMP_NUM_THREADS: ${{ inputs.omp_threads || '2' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -99,7 +104,7 @@ jobs:
               raise ValueError('Require committed prepared case under tools/sfincs/data')
           if archive.suffix == '.json':
               manifest = json.loads(archive.read_text())
-              if manifest.get('modelVersion') not in {'silverbell-extension-v1', 'all-routes-northern-v3', 'all-routes-picture-rocks-v2', 'all-routes-gates-supported-v2', 'all-routes-gates-full-v3'}:
+              if manifest.get('modelVersion') not in {'silverbell-extension-v1', 'all-routes-northern-v3', 'all-routes-picture-rocks-v2', 'all-routes-gates-supported-v2', 'all-routes-gates-full-v3', 'all-routes-merged-v1'}:
                   raise ValueError('Require a recognized prepared case version')
               combined = Path('prepared-case.tar.gz')
               with combined.open('wb') as target:
