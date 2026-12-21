@@ -25,6 +25,19 @@ is the chance at least one of the rest is reported Closed within the hour, treat
 separate (it overstates when they close together). Missing radar or no county point on the route
 reads unavailable, never 0%. An official closure still replaces the figure.
 
+## Mapped crossing coverage
+
+Every configured crossing is scored at its existing coordinates using the same model and fresh
+radar. A current nearby county notice supplies the caution input when it exists. If there is no
+matched notice, both caution inputs are evaluated and the spread is displayed; it is not assumed
+that the crossing is open. Unknown or stale radar and an unavailable county list still result in
+no score. Current official closures take precedence. On routes with no matched county barricade,
+the route screen shows the highest of its individual crossing scores, not a new route-wide
+probability. Existing county-based route estimates keep their original calculation.
+
+Scores at unlisted crossings are experimental; the historical results below do not validate that
+extension. This output does not change ratings, routing, alerts, official closures, or SFINCS.
+
 ## How it scored (tools/closure, locked 2025 and 2026 seasons)
 
 Trained on 2021 to 2024, scored once on 2025 and 2026 (365 closures within the hour). Alarm level
