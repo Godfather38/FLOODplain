@@ -327,10 +327,10 @@ const closureBanner = (routes) => {
 // ---------------- screens ----------------
 // One route in a list: number, name, drive time, the top thing against it, and the model line.
 // Two angles side by side, never mixed:
-//   SCORECARD (data-angle="scorecard"): the 1–5 live risk rating from logic.js, "Risk now (1–5)".
-//   1-HOUR PREDICTOR (data-angle="one-hour-predictor"): percent chance of closure in the next hour.
+//   SCORECARD (data-angle="scorecard"): the 1–5 live risk rating from logic.js, shown as "Live risk".
+//   1-HOUR PREDICTOR (data-angle="one-hour-predictor"): percent chance of closure in the next hour, shown as "Closure in 1 hour".
 const routeBadges = r => `<span class="route-pair">
-  <span data-angle="scorecard" title="Scorecard: the 1–5 live risk rating now, including the available SFINCS forecast peak. Not a percent chance.">Risk now (1–5)${badge(r.score)}<small>${r.score ? WORD[Math.floor(r.score)] : 'No data'}</small></span>
+  <span data-angle="scorecard" title="Scorecard: the 1–5 live risk rating now, including the available SFINCS forecast peak. Not a percent chance.">Live risk${badge(r.score)}<small>${r.score ? WORD[Math.floor(r.score)] : 'No data'}</small></span>
   ${closurePercentTile(r, data)}
 </span>`;
 const routeRow = (r) => { r = typeof r === 'string' ? view.byId[r] : r; return `

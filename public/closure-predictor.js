@@ -150,13 +150,13 @@ export function crossingClosureModel(fp, data, { radiusM = 0, officialClosed = f
 // 1-HOUR PREDICTOR (percent chance) markup for one crossing. data-angle="one-hour-predictor".
 export function crossingClosureHtml(chance, routeFallback = false) {
   const tag = (body) => '<p class="closure-estimate-line" data-angle="one-hour-predictor">' + body + '</p>';
-  if (!chance || chance.status === 'unavailable') return tag('Chance of closure at this crossing in the next hour: unavailable');
+  if (!chance || chance.status === 'unavailable') return tag('Crossing chance of closure (1 hour): unavailable');
   if (chance.status === 'closed') return tag('Official closure reported at this crossing.');
   const a = percent(chance.low), b = percent(chance.high);
   return '<div class="closure-estimate" data-angle="one-hour-predictor"><p class="closure-estimate-line">'
-    + (routeFallback ? 'Highest crossing chance of closure in the next hour (' + esc(chance.location) + '): ' : 'Chance of closure at this crossing in the next hour: ')
+    + (routeFallback ? 'Highest crossing chance (' + esc(chance.location) + ', 1 hour): ' : 'Crossing chance of closure (1 hour): ')
     + (a === b ? a : a + ' to ' + b) + '</p>'
-    + '<details class="closure-estimate-info"><summary>About this percent chance</summary><p>'
+    + '<details class="closure-estimate-info"><summary>About this estimate</summary><p>'
     + 'Experimental percent chance of closure in the next hour, from radar and river readings at the mapped crossing. It is not the 1–5 scorecard rating. '
     + (chance.unlisted ? 'No matched county report; the model is run with both values of the caution input, so this is a range. ' : '')
     + 'Not validated as a closure probability here and not a road-clearance report.</p></details></div>';
@@ -169,11 +169,10 @@ export function routeClosureEstimate(route, data, now = Date.now()) {
 }
 
 const percent = (p) => (p < 0.01 ? 'under 1%' : (p * 100).toFixed(0) + '%');
-// 1-HOUR PREDICTOR (percent chance) tile on every route card. Its look (label "Closure in 1 hour",
-// the bold value, the small note under it) is the original tile's and stays as is; only what it
-// reads was fixed. data-angle="one-hour-predictor". Never put "ML" in its visible text.
-// It shows the trained model's percent chance of closure in the next 60 minutes (closureTreeProbability, fed by NOAA MRMS radar rain and FLASH, the two
-// nearest USGS gauges and the county list). It sits next to the scorecard badge ("Risk now 1–5")
+// 1-HOUR PREDICTOR (percent chance) tile on every route card, labeled "Closure in 1 hour".
+// data-angle="one-hour-predictor". Its look is the original tile's: keep it, and never put "ML"
+// in its visible text. It shows the trained boosted-tree model's percent chance of closure in the next 60 minutes (closureTreeProbability, fed by NOAA MRMS radar rain and FLASH, the two
+// nearest USGS gauges and the county list). It sits next to the scorecard badge ("Live risk", 1–5)
 // but is a different thing: a percent chance, never a score. Neither feeds the other, and the
 // SFINCS road forecast feeds neither this tile nor its inputs. docs/SCORING.md.
 //
@@ -190,21 +189,21 @@ export function closurePercentTile(route, data, now = Date.now()) {
   const until = (radar?.time ?? NaN) + RADAR_STALE_MS;
   const fresh = radar?.status === 'ok' && Number.isFinite(until) && now <= until && now >= radar.time;
   const crossing = route?.crossingClosure;
-  let value = 'Unavailable', note = 'No point on this route to predict';
+  let value = 'Unavailable', note = 'Nothing to predict';
   if (estimate.status === 'closed') {
     value = 'Closed'; note = 'Official report';
   } else if (!radar) {
-    value = 'Loading'; note = 'Reading NOAA radar';
+    value = 'Loading'; note = 'Reading radar';
   } else if (radar.status !== 'ok') {
-    note = 'NOAA radar files did not load';
+    note = 'Radar not loaded';
   } else if (!fresh) {
-    note = 'NOAA radar over 30 min old';
+    note = 'Radar too old';
   } else if (estimate.status === 'estimated') {
     value = percent(estimate.hour); note = 'Percent chance';
   } else if (crossing?.status === 'estimated') {
     const low = percent(crossing.low), high = percent(crossing.high);
     value = low === high ? low : low + ' to ' + high;
-    note = 'Highest crossing chance';
+    note = 'Highest crossing';
   }
   // A shown percent chance expires with its radar: updateCheckAge() redraws the tile after `until`.
   const expiry = fresh && !['Unavailable', 'Closed', 'Loading'].includes(value) ? ' data-live-closure-until="' + until + '" data-closure-route="' + esc(route.id) + '"' : '';
@@ -221,12 +220,12 @@ export function closureEstimateHtml(route, data, now = Date.now()) {
   }
   const value = estimate.hour == null ? 'unavailable' : percent(estimate.hour);
   const line = estimate.status === 'closed'
-    ? 'Official closure reported. No percent chance of closure is shown over it.'
-    : 'Chance of closure in the next hour (1-hour predictor): '+value;
+    ? 'Official closure reported. No 1-hour percent chance shown.'
+    : 'Chance of closure in 1 hour: '+value;
   const top = estimate.points?.[0];
   return '<div class="closure-estimate" data-angle="one-hour-predictor" data-closure-estimate="'+estimate.status+'">'
     + '<p class="closure-estimate-line">'+line+'</p>'
-    + '<details class="closure-estimate-info"><summary>About this percent chance</summary><p>'
+    + '<details class="closure-estimate-info"><summary>About this estimate</summary><p>'
     + 'Experimental percent chance that the county reports a barricade on this route Closed within the next hour. It is not the 1–5 scorecard rating. '
     + 'It reads radar rain and NOAA FLASH near each county barricade point the route uses, the two nearest river gauges, and the county\'s current list. '
     + 'Tested on the 2025 and 2026 storm seasons, held out of training: closures are rare, so most came while the percent chance was still very low, and on these routes the higher percentages ran above what happened. A rising percent chance is the signal more than the number itself. '
