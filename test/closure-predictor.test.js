@@ -61,10 +61,11 @@ test('1-hour predictor tile: percent chance, Loading or the real reason, never 0
   const now = Date.parse('2026-12-21T20:00:00Z');
   const route = { id: 'avra', points: [], closureModel: { status: 'estimated', hour: 0.004, points: [] } };
   const text = (d) => closurePercentTile(route, d, now).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-  assert.match(text({}), /Chance of closure, next hour Loading Reading NOAA radar/);
+  assert.match(text({}), /Closure in 1 hour Loading Reading NOAA radar/);
   assert.match(text({ closureRadar: { status: 'unavailable' } }), /Unavailable NOAA radar files did not load/);
   assert.match(text({ closureRadar: { status: 'ok', time: now - 31 * 60000 } }), /Unavailable NOAA radar over 30 min old/);
-  assert.match(text({ closureRadar: { status: 'ok', time: now - 5 * 60000 } }), /Chance of closure, next hour under 1% ML percent chance/);
+  assert.match(text({ closureRadar: { status: 'ok', time: now - 5 * 60000 } }), /Closure in 1 hour under 1% Percent chance/);
+  assert.doesNotMatch(text({ closureRadar: { status: 'ok', time: now - 5 * 60000 } }), /\bML\b/);
   const bare = { id: 'pr-ina', points: [], closureModel: { status: 'unavailable' } };
   const t = closurePercentTile(bare, { closureRadar: { status: 'ok', time: now - 60000 } }, now);
   assert.match(t, /Unavailable/); assert.match(t, /No point on this route to predict/); assert.doesNotMatch(t, /0%/);

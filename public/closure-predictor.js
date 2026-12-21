@@ -169,9 +169,10 @@ export function routeClosureEstimate(route, data, now = Date.now()) {
 }
 
 const percent = (p) => (p < 0.01 ? 'under 1%' : (p * 100).toFixed(0) + '%');
-// 1-HOUR PREDICTOR (percent chance) tile on every route card, labeled "Chance of closure, next
-// hour". data-angle="one-hour-predictor". It shows the trained ML model's percent chance of closure
-// in the next 60 minutes (closureTreeProbability, fed by NOAA MRMS radar rain and FLASH, the two
+// 1-HOUR PREDICTOR (percent chance) tile on every route card. Its look (label "Closure in 1 hour",
+// the bold value, the small note under it) is the original tile's and stays as is; only what it
+// reads was fixed. data-angle="one-hour-predictor". Never put "ML" in its visible text.
+// It shows the trained model's percent chance of closure in the next 60 minutes (closureTreeProbability, fed by NOAA MRMS radar rain and FLASH, the two
 // nearest USGS gauges and the county list). It sits next to the scorecard badge ("Risk now 1–5")
 // but is a different thing: a percent chance, never a score. Neither feeds the other, and the
 // SFINCS road forecast feeds neither this tile nor its inputs. docs/SCORING.md.
@@ -199,7 +200,7 @@ export function closurePercentTile(route, data, now = Date.now()) {
   } else if (!fresh) {
     note = 'NOAA radar over 30 min old';
   } else if (estimate.status === 'estimated') {
-    value = percent(estimate.hour); note = 'ML percent chance';
+    value = percent(estimate.hour); note = 'Percent chance';
   } else if (crossing?.status === 'estimated') {
     const low = percent(crossing.low), high = percent(crossing.high);
     value = low === high ? low : low + ' to ' + high;
@@ -208,7 +209,7 @@ export function closurePercentTile(route, data, now = Date.now()) {
   // A shown percent chance expires with its radar: updateCheckAge() redraws the tile after `until`.
   const expiry = fresh && !['Unavailable', 'Closed', 'Loading'].includes(value) ? ' data-live-closure-until="' + until + '" data-closure-route="' + esc(route.id) + '"' : '';
   return '<span data-angle="one-hour-predictor"' + expiry + ' aria-label="Chance of closure in the next hour, ' + esc(value + ', ' + note)
-    + '">Chance of closure, next hour<strong>' + esc(value) + '</strong><small>' + esc(note) + '</small></span>';
+    + '">Closure in 1 hour<strong>' + esc(value) + '</strong><small>' + esc(note) + '</small></span>';
 }
 
 // 1-HOUR PREDICTOR (percent chance) line and explainer on the route screen.
