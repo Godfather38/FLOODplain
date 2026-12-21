@@ -41,6 +41,7 @@ export function makeGas(clock, SRC, fetchAllImpl) {
     CacheService: { getScriptCache: () => ({ get: (k) => cache.get(k) ?? null, put: (k, v) => { if (clock.onCacheWrite) clock.onCacheWrite(k, v); return cache.set(k, v); } }) },
     UrlFetchApp: { fetchAll: (reqs) => fetchAllImpl(reqs), fetch: (url, opt = {}) => {
       fetches.push({ url, opt });
+      if (clock.fetchFailure && clock.fetchFailure(url)) throw new Error('Address unavailable');
       if (url.includes('api.twilio.com')) sent.push({ to: opt.payload.To, body: opt.payload.Body });
       return { getContentText: () => JSON.stringify(clock.verdict) };
     } },

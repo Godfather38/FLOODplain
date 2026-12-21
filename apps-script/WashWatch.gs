@@ -940,7 +940,7 @@ function metresToLine(p, line) {
   }
   return best;
 }
-function barricadesOnRoute(feature, closures) {
+function barricadesOnRoute(feature, closures, { anyStatus = false } = {}) {
   var _a;
   const g = feature.geometry;
   if (!g || !(closures == null ? void 0 : closures.length)) return [];
@@ -948,7 +948,8 @@ function barricadesOnRoute(feature, closures) {
   const roads = new Set(((_a = feature.properties.legs) != null ? _a : []).map((l) => roadKey(l.road)));
   return closures.filter((c) => {
     var _a2;
-    if (c.statusKnown === false || !/clos|caution/i.test((_a2 = c.status) != null ? _a2 : "") || !roads.has(barricadeRoad(c.location))) return false;
+    if (!anyStatus && (c.statusKnown === false || !/clos|caution/i.test((_a2 = c.status) != null ? _a2 : ""))) return false;
+    if (!roads.has(barricadeRoad(c.location))) return false;
     if (!lines.some((line) => metresToLine(c, line) <= ROUTE_BARRICADE_M)) return false;
     const run = routeRunAlongLeg(lines, c);
     return run == null || run >= USES_LEG_M;
@@ -1737,7 +1738,13 @@ function tickAlerts_(health) {
       if (lastSent === key || !String(times).split(",").includes(m.hhmm) || !dueOn_(String(days), m)) continue;
       ps.getRange(i + 2, 5).setValue(key);
       const { v, fresh, msg } = forArea(pArea);
-      if (!(mode === "off" && fresh && !v.off)) ntfy_(String(topic), v, msg);
+      if (!(mode === "off" && fresh && !v.off)) {
+        try {
+          ntfy_(String(topic), v, msg);
+        } catch (err) {
+          console.warn("Push delivery failed: " + (err && err.name || "error"));
+        }
+      }
     }
   });
   const sh = sheet_();

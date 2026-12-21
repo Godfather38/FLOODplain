@@ -188,3 +188,16 @@ test('waitlist: no text while Twilio is off; one text each once it is on; stop r
   minute(t.clock); t.api.tick();
   assert.equal(t.sent.length, 1, 'only once');
 });
+
+test('a push that fails to deliver does not stop texts due the same minute', () => {
+  const t = setup();
+  assert.equal(t.post({ action: 'signup', phone: '520-555-0123', times: ['05:45'], days: 'wd' }).ok, true);
+  assert.equal(t.post({ action: 'confirm', phone: '5205550123', code: codeFrom(t.sent) }).ok, true);
+  assert.equal(t.post({ action: 'push', topic: 'washwatch-abc12345xy', times: ['05:45'], days: 'w:1' }).ok, true);
+  t.clock.fetchFailure = (url) => url.includes('ntfy.sh');
+  t.clock.verdict.at = new Date(AZ('2026-11-02T05:44:00')).toISOString();
+  const before = t.sent.length;
+  t.clock.now = AZ('2026-11-02T05:45:10'); t.api.tick(); // Monday 5:45, ntfy unreachable
+  assert.equal(t.sent.length, before + 1, 'text still sent');
+  assert.equal(t.fetches.filter((f) => f.url.includes('ntfy.sh/washwatch-abc12345xy')).length, 1, 'push was attempted');
+});

@@ -357,7 +357,11 @@ function tickAlerts_(health) {
       if (lastSent === key || !String(times).split(',').includes(m.hhmm) || !dueOn_(String(days), m)) continue;
       ps.getRange(i + 2, 5).setValue(key);
       const { v, fresh, msg } = forArea(pArea);
-      if (!(mode === 'off' && fresh && !v.off)) ntfy_(String(topic), v, msg);
+      // A push that can't be delivered (ntfy down, a fetch timeout) must not stop the texts
+      // below: this minute is never retried, so a throw here loses every text due in it.
+      if (!(mode === 'off' && fresh && !v.off)) {
+        try { ntfy_(String(topic), v, msg); } catch (err) { console.warn('Push delivery failed: ' + (err && err.name || 'error')); }
+      }
     }
   });
 
