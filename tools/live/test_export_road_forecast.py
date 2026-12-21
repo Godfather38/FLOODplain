@@ -9,7 +9,7 @@ from unittest.mock import patch
 import h5py
 import numpy as np
 
-from export_road_forecast import (CASE_ROUTES, NativeGeometry, RoadForecast, WET_M,
+from export_road_forecast import (CASE_ROUTES, NEGATIVE_DRY_M, NativeGeometry, RoadForecast, WET_M,
                                   digest, export_compact, load_roads, read_columns)
 import run_live_all_route as live
 
@@ -110,6 +110,24 @@ class ForecastTests(unittest.TestCase):
             self.assertEqual(f.routes['trico']['frames'][0],
                              {'peakRoadDepthM': 0., 'validStations': 1, 'wetStations': 0,
                               'lat': .5, 'lon': .5, 'deck': False, 'coverage': 'complete'})
+
+    def test_tiny_negative_volume_is_known_dry_in_every_case(self):
+        # Rounding in the solver's soak-in step leaves volumes a hair below zero.
+        for case, route in [('northern', 'trico'), ('picture-rocks', 'pr-ina'), ('gates', 'pr-gates')]:
+            for depth in [-6e-11, -9e-8, -NEGATIVE_DRY_M]:
+                f = RoadForecast(case, NativeGeometry(geometry_columns()), {route: [station()]},
+                                 {'sha256': 'road-hash'}, {'elevation': 'metres NAVD88'})
+                volume = np.array([0., depth * 25, 0.])
+                f.add_frame('2026-11-06T12:00:00Z', volume, np.array([0., np.nan, 0.]))
+                self.assertEqual(f.routes[route]['frames'][0],
+                                 {'peakRoadDepthM': 0., 'validStations': 1, 'wetStations': 0,
+                                  'lat': .5, 'lon': .5, 'deck': False, 'coverage': 'complete'})
+                self.assertEqual(volume[1], depth * 25)  # the model's own value is not rewritten
+
+    def test_larger_negative_volume_stays_unknown(self):
+        f = forecast()
+        f.add_frame('2026-11-06T12:00:00Z', np.array([0., -NEGATIVE_DRY_M * 1.01 * 25, 0.]), np.array([0., np.nan, 0.]))
+        self.assertEqual(f.routes['trico']['frames'][0]['coverage'], 'unavailable')
 
     def test_missing_wet_surface_missing_volume_and_negative_volume_unknown(self):
         for volume, surface in [(1., np.nan), (np.nan, 20.), (-1., 20.), (np.inf, 20.), (1., -99999.)]:

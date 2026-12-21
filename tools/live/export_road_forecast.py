@@ -14,6 +14,12 @@ import numpy as np
 
 
 WET_M = 0.0091
+# The solver's soak-in step rounds in single precision, so a cell that holds no
+# water can report a volume a hair below zero (seen: -6e-11 to -9e-8 m of depth).
+# Count that as dry, in every case. The limit is the package check's own 1 mm
+# (verify_all_route_package.NEGATIVE_RESIDUAL_DEPTH_M); anything more negative
+# stays unknown, and that check rejects the package. Frames keep the raw values.
+NEGATIVE_DRY_M = 0.001
 ROADS = Path(__file__).resolve().parent / 'road-stations'
 CASE_ROUTES = {
     'northern': ('trico', 'avra', 'silverbell-north', 'silverbell-south'),
@@ -199,7 +205,7 @@ class RoadForecast:
             # Native volume, not surface-bed or a display interpolation, defines dry.
             depth = np.asarray(volume[native_faces], dtype=float) / self.geometry.area[native_faces]
             z = np.asarray(surface[native_faces], dtype=float)
-            dry = np.isfinite(depth) & (depth >= 0) & (depth < WET_M)
+            dry = np.isfinite(depth) & (depth >= -NEGATIVE_DRY_M) & (depth < WET_M)
             valid = dry | (np.isfinite(depth) & (depth >= WET_M) & np.isfinite(z) & (z != -99999.0))
             road_depth = np.zeros(len(candidates), dtype=float)
             wet = valid & ~dry

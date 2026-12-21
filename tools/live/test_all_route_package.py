@@ -198,18 +198,19 @@ class NativeResidualTests(unittest.TestCase):
             with self.subTest(volume=volume), self.assertRaisesRegex(ValueError, 'nonnegativeVolumes=0'):
                 validator.verify_native_data(volume, np.full(2, np.nan), np.full(2, 25.), 'unusable')
 
-    def test_accepted_residual_road_station_remains_unknown_not_dry(self):
+    def test_accepted_residual_road_station_counts_as_dry(self):
         area = np.array([156.25, 156.25])
         volume, surface = np.array([-.003643210045993328, 0.]), np.array([np.nan, np.nan])
-        validator.verify_native_data(volume, surface, area, 'unknown-station')
+        validator.verify_native_data(volume, surface, area, 'residual-station')
         geometry = SimpleNamespace(area=area, locate=lambda lon, lat: 0)
         station = {'lon': 0., 'lat': 0., 'roadM': 20., 'flags': 0}
         road = RoadForecast(CASE, geometry, {'route': [station]}, {}, {})
         road.add_frame(CYCLE, volume, surface)
         frame = road.routes['route']['frames'][0]
-        self.assertEqual(frame['coverage'], 'unavailable')
-        self.assertEqual(frame['validStations'], 0)
-        self.assertIsNone(frame['peakRoadDepthM'])
+        self.assertEqual(frame['coverage'], 'complete')
+        self.assertEqual(frame['validStations'], 1)
+        self.assertEqual(frame['peakRoadDepthM'], 0.)
+        self.assertEqual(volume[0], -.003643210045993328)  # raw value untouched
 
 
 class WorkflowTests(unittest.TestCase):
