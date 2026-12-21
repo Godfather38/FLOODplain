@@ -158,6 +158,25 @@ export function routeClosureEstimate(route, data, now = Date.now()) {
 }
 
 const percent = (p) => (p < 0.01 ? 'under 1%' : (p * 100).toFixed(0) + '%');
+// The adjacent 1–5 road-risk badge consumes a different feed. This tile
+// renders the trained closure model, never that badge's forecast status.
+export function closurePercentTile(route) {
+  const estimate = routeClosureEstimate(route);
+  const crossing = route?.crossingClosure;
+  let value = 'Unavailable', note = 'No model estimate';
+  if (estimate.status === 'closed') {
+    value = 'Closed'; note = 'Official report';
+  } else if (estimate.status === 'estimated') {
+    value = percent(estimate.hour); note = 'ML estimate';
+  } else if (crossing?.status === 'estimated') {
+    const low = percent(crossing.low), high = percent(crossing.high);
+    value = low === high ? low : low + ' to ' + high;
+    note = 'Highest crossing score';
+  }
+  return '<span aria-label="Closure in 1 hour, ' + esc(value + ', ' + note)
+    + '">Closure in 1 hour<strong>' + esc(value) + '</strong><small>' + esc(note) + '</small></span>';
+}
+
 export function closureEstimateHtml(route, data, now = Date.now()) {
   const estimate = routeClosureEstimate(route,data,now);
   if (estimate.status === 'unavailable' && route?.crossingClosure?.status === 'estimated') {

@@ -1,4 +1,4 @@
-import { closureGaugeInputs, closureEstimateHtml, crossingClosureHtml, crossingClosureModel, loadClosureRadar, routeClosureModel } from './closure-predictor.js?v=dev';
+import { closureGaugeInputs, closureEstimateHtml, closurePercentTile, crossingClosureHtml, crossingClosureModel, loadClosureRadar, routeClosureModel } from './closure-predictor.js?v=dev';
 import { projectedScore, refreshRadar } from './radar.js?v=dev';
 import { routeModelText } from './road-forecast.js?v=dev';
 import {mountDiagnostics} from './diagnostics.js?v=dev';
@@ -325,7 +325,8 @@ const closureBanner = (routes) => {
 // One route in a list: number, name, drive time, the top thing against it, and the model line.
 const routeBadges = r => `<span class="route-pair">
   <span title="Current rating includes the full forecast peak">Current${badge(r.score)}<small>${r.score ? WORD[Math.floor(r.score)] : 'No data'}</small></span>
-  <span>In 1 hour<span data-hour-score="${esc(r.id)}"></span></span>
+  ${closurePercentTile(r)}
+  <span>Road risk in 1 hour<span data-hour-score="${esc(r.id)}"></span></span>
 </span>`;
 const routeRow = (r) => { r = typeof r === 'string' ? view.byId[r] : r; return `
         <a class="row" href="#/r/${r.id}">
@@ -908,7 +909,7 @@ function updateRadar() {
     const {score, source} = projectedScore(route, now);
     const html = badge(score) + '<small>' + esc(source) + '</small>';
     if (el.innerHTML !== html) el.innerHTML = html;
-    el.setAttribute('aria-label', 'In 1 hour, ' + (score ?? 'unavailable') + ', ' + source);
+    el.setAttribute('aria-label', 'Road risk in 1 hour, ' + (score ?? 'unavailable') + ', ' + source);
   }
 }
 
