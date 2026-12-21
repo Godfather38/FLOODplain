@@ -201,3 +201,15 @@ test('a push that fails to deliver does not stop texts due the same minute', () 
   assert.equal(t.sent.length, before + 1, 'text still sent');
   assert.equal(t.fetches.filter((f) => f.url.includes('ntfy.sh/washwatch-abc12345xy')).length, 1, 'push was attempted');
 });
+
+test('a single alert time still fires after Sheets turns "05:45" into a time value', () => {
+  const t = setup();
+  assert.equal(t.post({ action: 'signup', phone: '520-555-0124', times: ['05:45'], days: 'wd' }).ok, true);
+  assert.equal(t.post({ action: 'confirm', phone: '5205550124', code: codeFrom(t.sent) }).ok, true);
+  assert.equal(t.post({ action: 'push', topic: 'washwatch-onetime123', times: ['05:45'], days: 'w:1' }).ok, true);
+  t.clock.verdict.at = new Date(AZ('2026-11-02T05:44:00')).toISOString();
+  const before = t.sent.length;
+  t.clock.now = AZ('2026-11-02T05:45:10'); t.api.tick(); // Monday 5:45
+  assert.equal(t.fetches.filter((f) => f.url.includes('ntfy.sh/washwatch-onetime123')).length, 1, 'push sent');
+  assert.equal(t.sent.length, before + 1, 'text sent');
+});

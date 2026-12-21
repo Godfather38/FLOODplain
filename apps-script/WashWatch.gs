@@ -1731,11 +1731,13 @@ function tickAlerts_(health) {
     return verdicts[id];
   };
   const ps = pushSheet_();
-  ps.getDataRange().getValues().slice(1).forEach((r, i) => {
-    const [topic, times, days, mode, lastSent, , pArea] = r;
+  const pushRange = ps.getDataRange();
+  const pushTimes = pushRange.getDisplayValues().slice(1).map((r) => alertTimes_(r[1]));
+  pushRange.getValues().slice(1).forEach((r, i) => {
+    const [topic, , days, mode, lastSent, , pArea] = r;
     for (const m of minutes) {
       const key = `${m.day} ${m.hhmm}`;
-      if (lastSent === key || !String(times).split(",").includes(m.hhmm) || !dueOn_(String(days), m)) continue;
+      if (lastSent === key || !pushTimes[i].includes(m.hhmm) || !dueOn_(String(days), m)) continue;
       ps.getRange(i + 2, 5).setValue(key);
       const { v, fresh, msg } = forArea(pArea);
       if (!(mode === "off" && fresh && !v.off)) {
@@ -1748,14 +1750,16 @@ function tickAlerts_(health) {
     }
   });
   const sh = sheet_();
-  const rows = sh.getDataRange().getValues().slice(1);
+  const textRange = sh.getDataRange();
+  const textTimes = textRange.getDisplayValues().slice(1).map((r) => alertTimes_(r[C.times - 1]));
+  const rows = textRange.getValues().slice(1);
   rows.forEach((r, i) => {
     const phone = String(r[C.phone - 1]);
     if (r[C.verified - 1] !== true) return;
     const limit = r[C.key - 1] ? keyLimit_(String(r[C.key - 1])) || CONFIG.FREE_PER_DAY : CONFIG.FREE_PER_DAY;
     for (const m of minutes) {
       const key = `${m.day} ${m.hhmm}`;
-      if (r[C.lastSent - 1] === key || !String(r[C.times - 1]).split(",").includes(m.hhmm)) continue;
+      if (r[C.lastSent - 1] === key || !textTimes[i].includes(m.hhmm)) continue;
       if (!dueOn_(String(r[C.days - 1]), m)) continue;
       sh.getRange(i + 2, C.lastSent).setValue(key);
       r[C.lastSent - 1] = key;
@@ -2203,6 +2207,9 @@ function pushStop_(b) {
   const i = rows.findIndex((r, k) => k > 0 && r[0] === String(b.topic || ""));
   if (i > 0) ps.deleteRow(i + 1);
   return { ok: true, step: "stopped" };
+}
+function alertTimes_(shown) {
+  return String(shown || "").split(",").map((t) => t.trim().replace(/^(\d):/, "0$1:"));
 }
 function validTime_(t) {
   const m = /^(\d{2}):(\d{2})$/.exec(t);

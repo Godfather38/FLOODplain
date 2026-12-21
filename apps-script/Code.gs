@@ -350,11 +350,13 @@ function tickAlerts_(health) {
 
   // Push notifications (ntfy): each phone has its own private topic and schedule.
   const ps = pushSheet_();
-  ps.getDataRange().getValues().slice(1).forEach((r, i) => {
-    const [topic, times, days, mode, lastSent, , pArea] = r;
+  const pushRange = ps.getDataRange();
+  const pushTimes = pushRange.getDisplayValues().slice(1).map((r) => alertTimes_(r[1]));
+  pushRange.getValues().slice(1).forEach((r, i) => {
+    const [topic, , days, mode, lastSent, , pArea] = r;
     for (const m of minutes) {
       const key = `${m.day} ${m.hhmm}`;
-      if (lastSent === key || !String(times).split(',').includes(m.hhmm) || !dueOn_(String(days), m)) continue;
+      if (lastSent === key || !pushTimes[i].includes(m.hhmm) || !dueOn_(String(days), m)) continue;
       ps.getRange(i + 2, 5).setValue(key);
       const { v, fresh, msg } = forArea(pArea);
       // A push that can't be delivered (ntfy down, a fetch timeout) must not stop the texts
@@ -367,14 +369,16 @@ function tickAlerts_(health) {
 
   // Texts, within each person's daily limit and the overall daily budget.
   const sh = sheet_();
-  const rows = sh.getDataRange().getValues().slice(1);
+  const textRange = sh.getDataRange();
+  const textTimes = textRange.getDisplayValues().slice(1).map((r) => alertTimes_(r[C.times - 1]));
+  const rows = textRange.getValues().slice(1);
   rows.forEach((r, i) => {
     const phone = String(r[C.phone - 1]);
     if (r[C.verified - 1] !== true) return;
     const limit = r[C.key - 1] ? keyLimit_(String(r[C.key - 1])) || CONFIG.FREE_PER_DAY : CONFIG.FREE_PER_DAY;
     for (const m of minutes) {
       const key = `${m.day} ${m.hhmm}`;
-      if (r[C.lastSent - 1] === key || !String(r[C.times - 1]).split(',').includes(m.hhmm)) continue;
+      if (r[C.lastSent - 1] === key || !textTimes[i].includes(m.hhmm)) continue;
       if (!dueOn_(String(r[C.days - 1]), m)) continue;
       sh.getRange(i + 2, C.lastSent).setValue(key);
       r[C.lastSent - 1] = key;
@@ -805,6 +809,11 @@ function pushStop_(b) {
   return { ok: true, step: 'stopped' };
 }
 
+// Scheduled text and push alerts: the times a row asked for, as "HH:mm". Google Sheets turns a
+// lone time like "05:45" into a time value (shown "5:45"), so read the shown text and pad it.
+function alertTimes_(shown) {
+  return String(shown || '').split(',').map((t) => t.trim().replace(/^(\d):/, '0$1:'));
+}
 function validTime_(t) {
   const m = /^(\d{2}):(\d{2})$/.exec(t);
   return !!m && Number(m[1]) < 24 && Number(m[2]) < 60;
