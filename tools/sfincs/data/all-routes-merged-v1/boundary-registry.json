@@ -1,0 +1,255 @@
+{
+ "case": "merged",
+ "routeIds": [
+  "trico",
+  "avra",
+  "silverbell-north",
+  "silverbell-south",
+  "pr-ina",
+  "pr-twinpeaks",
+  "pr-avra",
+  "pr-gates"
+ ],
+ "mergedFrom": {
+  "northern": "tools/sfincs/data/all-route-ready-v3/topology-version3/northern-boundary-registry.json",
+  "picture-rocks": "tools/sfincs/data/all-route-ready-v3/topology-version3/picture-rocks-ina-twinpeaks-boundary-registry.json",
+  "gates": "tools/sfincs/data/all-route-ready-v3/topology-version3/gates-boundary-registry.json"
+ },
+ "areaKm2": 785.3884648406626,
+ "activeCatchmentReachIds": [
+  15876621,
+  15876625,
+  15876633,
+  15876687,
+  15876689,
+  15876697,
+  15876709,
+  15876715,
+  15876737,
+  15876759,
+  15876769,
+  15876773,
+  15876775,
+  15876777,
+  15876791,
+  15876801,
+  15876803,
+  15876807,
+  15876809,
+  15876811,
+  15876815,
+  15876819,
+  15876821,
+  15876823,
+  15876825,
+  15876827,
+  15876829,
+  15876831,
+  15876833,
+  15876835,
+  15876839,
+  15876843,
+  15876845,
+  15876847,
+  15876851,
+  15876857,
+  15876867,
+  15877577,
+  15877585,
+  15877613,
+  15877615,
+  15877617,
+  15886600,
+  15890430,
+  15902351,
+  15902361,
+  15902363,
+  15902409,
+  15902411,
+  15902413,
+  15902419,
+  15902429,
+  15902431,
+  15902439,
+  15902505,
+  15902507,
+  15903137,
+  15903143,
+  15903147,
+  15903149,
+  15903151,
+  15903597,
+  15903601,
+  15904697,
+  945050134,
+  945050135,
+  945050478,
+  945050479,
+  945050480,
+  945050481,
+  945050482,
+  945050483,
+  945050484,
+  945050485,
+  945050486,
+  945050487,
+  945050510,
+  945050511,
+  945050512
+ ],
+ "externalInlets": [
+  {
+   "reachId": "15876623",
+   "receivingReachId": "15876621",
+   "linkField": "dnhydroseq",
+   "fromCase": "northern"
+  },
+  {
+   "reachId": "15876639",
+   "receivingReachId": "15876633",
+   "linkField": "dnhydroseq",
+   "fromCase": "northern"
+  },
+  {
+   "reachId": "15876641",
+   "receivingReachId": "15876625",
+   "linkField": "dnhydroseq",
+   "fromCase": "northern"
+  },
+  {
+   "reachId": "15876653",
+   "receivingReachId": "15876633",
+   "linkField": "dnhydroseq",
+   "fromCase": "northern"
+  },
+  {
+   "reachId": "15876707",
+   "receivingReachId": "945050510",
+   "linkField": "dnhydroseq",
+   "fromCase": "northern"
+  },
+  {
+   "reachId": "15876711",
+   "receivingReachId": "945050510",
+   "linkField": "dnhydroseq",
+   "fromCase": "northern"
+  },
+  {
+   "reachId": "15902387",
+   "receivingReachId": "945050134",
+   "linkField": "dnhydroseq",
+   "fromCase": "picture-rocks"
+  },
+  {
+   "reachId": "15902389",
+   "receivingReachId": "945050134",
+   "linkField": "dnhydroseq",
+   "fromCase": "picture-rocks"
+  },
+  {
+   "reachId": "15902421",
+   "receivingReachId": "945050135",
+   "linkField": "dnhydroseq",
+   "fromCase": "picture-rocks"
+  },
+  {
+   "reachId": "15902423",
+   "receivingReachId": "15902419",
+   "linkField": "dnhydroseq",
+   "fromCase": "picture-rocks"
+  },
+  {
+   "reachId": "15902441",
+   "receivingReachId": "15902429",
+   "linkField": "dnhydroseq",
+   "fromCase": "picture-rocks"
+  },
+  {
+   "reachId": "15902447",
+   "receivingReachId": "15902413",
+   "linkField": "dnhydroseq",
+   "fromCase": "picture-rocks"
+  },
+  {
+   "reachId": "15902469",
+   "receivingReachId": "15902429",
+   "linkField": "dnhydroseq",
+   "fromCase": "picture-rocks"
+  },
+  {
+   "reachId": "15876787",
+   "receivingReachId": "15876775",
+   "linkField": "dnhydroseq",
+   "fromCase": "gates"
+  },
+  {
+   "reachId": "15876869",
+   "receivingReachId": "15876843",
+   "linkField": "dnhydroseq",
+   "fromCase": "gates"
+  },
+  {
+   "reachId": "15876837",
+   "receivingReachId": "15876835",
+   "linkField": "dnhydroseq",
+   "fromCase": "gates"
+  },
+  {
+   "reachId": "15876849",
+   "receivingReachId": "15876851",
+   "linkField": "dnhydroseq",
+   "fromCase": "gates"
+  },
+  {
+   "reachId": "15876859",
+   "receivingReachId": "15876823",
+   "linkField": "dnhydroseq",
+   "fromCase": "gates"
+  },
+  {
+   "reachId": "15876863",
+   "receivingReachId": "15876829",
+   "linkField": "dnhydroseq",
+   "fromCase": "gates"
+  },
+  {
+   "reachId": "15877627",
+   "receivingReachId": "15876811",
+   "linkField": "dnhydroseq",
+   "fromCase": "gates"
+  },
+  {
+   "reachId": "15903611",
+   "receivingReachId": "15903601",
+   "linkField": "dnhydroseq",
+   "fromCase": "gates"
+  },
+  {
+   "reachId": "15903627",
+   "receivingReachId": "15903601",
+   "linkField": "dnhydroseq",
+   "fromCase": "gates"
+  }
+ ],
+ "internalizedInlets": [
+  {
+   "reachId": "15902351",
+   "receivingReachId": "15890430",
+   "linkField": "dnhydroseq",
+   "fromCase": "northern",
+   "nowModelledBy": [
+    "picture-rocks"
+   ]
+  },
+  {
+   "reachId": "15902363",
+   "receivingReachId": "15890430",
+   "linkField": "dnhydroseq",
+   "fromCase": "northern",
+   "nowModelledBy": [
+    "picture-rocks"
+   ]
+  }
+ ],
+ "note": "Union of the three version 3 all-route domains. An inlet whose reach is an active catchment of another case is now inside the model and gets no injected flow."
+}

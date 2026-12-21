@@ -7,7 +7,7 @@ from pyproj import CRS
 from shapely import contains_xy
 
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--builder',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--case-root',type=Path,required=True);a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--builder',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--case-root',type=Path,required=True);p.add_argument('--cell-envelope',type=int,default=750000);a=p.parse_args()
  if (a.output/'refinement-mesh.nc').exists():raise FileExistsError('Preserve prior mesh')
  root=a.case_root
  domain=gpd.read_file(root/'active-domain.geojson').to_crs(32612).geometry.union_all();region=gpd.GeoDataFrame(geometry=[domain],crs=32612)
@@ -17,7 +17,7 @@ def main():
  n,m=int((y1-y0)/100),int((x1-x0)/100)
  # Conservative full rectangular base plus refined-area estimate, before native builder.
  estimate=n*m+sum(g.area/(100/(2**int(l)))**2 for g,l in zip(zones.geometry,zones.refinement_level))
- if estimate>750000:raise ValueError('Preparation exceeds scoped 750000-cell envelope')
+ if estimate>a.cell_envelope:raise ValueError(f'Preparation exceeds scoped {a.cell_envelope}-cell envelope')
  a.output.mkdir(parents=True,exist_ok=True)
  region.to_file(a.output/'active-domain.geojson',driver='GeoJSON')
  spec=importlib.util.spec_from_file_location('deltares_quadtree_builder',a.builder);module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
