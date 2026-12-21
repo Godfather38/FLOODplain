@@ -1,7 +1,5 @@
 # Experimental rainfall inputs for SFINCS
 
-> **Scoring definitions:** [Live 1–5 road risk and the one-hour ML closure percentage](SCORING.md) are separate. The percentage does not predict the live rating or its individual inputs.
-
 **Latest status:** the user canceled the long native historical batch. Both native
 A solvers and queued B/C controllers were stopped; preserve their partial outputs.
 Do not resume the pending acceptance steps below. The requested single quick
@@ -43,7 +41,7 @@ pinned SFINCS engine, and uses the existing exporter. It does not publish.
 - The same precipitation writer supports coarse and native high-resolution cases.
   It preserves spatial metadata, writes an explicit terminal time, uses block
   rainfall, and checks interval totals after NetCDF serialization.
-- This implementation originally retained the experimental projected score. Current production keeps the live 1–5 rating; the one-hour tile now contains the separate ML closure percentage. A model result marked
+- Existing Current/In 1 hour scoring is retained. A model result marked
   `rainfallForcing.radarIncluded` does not receive a second projected-radar
   contribution. Closures retain precedence. Modeled recession never confirms reopening.
 

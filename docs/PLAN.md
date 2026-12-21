@@ -1,7 +1,5 @@
 # Game plan: remaining failure points
 
-> **Scoring definitions:** [Live 1–5 road risk and the one-hour ML closure percentage](SCORING.md) are separate. The percentage does not predict the live rating or its individual inputs.
-
 The prototype (`public/`) rates 4 routes from 4 USGS gauges. **[FAILURE-POINTS.md](FAILURE-POINTS.md)** explains each blind spot in plain words, along with what to do about it each morning.
 
 ## Coverage today

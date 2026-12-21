@@ -1,10 +1,10 @@
 # Experimental radar rainfall outlook
 
-> **Scoring definitions:** [Live 1–5 road risk and the one-hour ML closure percentage](SCORING.md) are separate. The percentage does not predict the live rating or its individual inputs.
+The route list, saved routes, details and map show Current and In 1 hour. Current preserves the existing rating, which already includes the highest SFINCS depth over the full run. In 1 hour uses the route depth at the target time, interpolated between adjacent model frames up to one hour apart. It replaces the whole-run peak for this calculation only. It carries current warnings and closures forward. It cannot establish reopening.
 
-This is the experimental radar rainfall outlook, not the one-hour ML closure predictor. The old projected 1–5 road-risk prototype combined target-hour SFINCS depth with projected rain; it is not the live route-card rating. The app shows the unchanged live 1–5 risk and a separate ML closure percentage. Rain alone cannot establish bridge inundation, passability, or reopening.
+The projected score uses the existing 1–5 scale. It combines projected local rainfall at dips and low roads with the SFINCS road forecast. Rain alone cannot establish bridge inundation. Model only means no radar contribution, Rain only means no usable target-hour model. A question mark means the projection is unavailable. Rain alone cannot give a low score. Route selection, current scores, notifications and the solver are unchanged.
 
-The scheduled radar publisher can update `radar-data/radar.json`; a missing or stale track is unknown, not a dry-road reading. This feed is not required by the trained closure percentage, which independently consumes MRMS and FLASH inputs.
+The scheduled Radar rainfall outlook workflow runs every five minutes on the default branch. It can run late. The workflow publishes radar.json on the dedicated radar-data branch. The browser polls on the existing refresh cycle and rejects scans older than 15 minutes or dated in the future. A missing track is unknown. A small amount of rain cannot establish that the road is open.
 
 ## Method
 

@@ -1,7 +1,5 @@
 # Cloudflare shadow preview — not a completed migration
 
-> **Scoring definitions:** [Live 1–5 road risk and the one-hour ML closure percentage](../docs/SCORING.md) are separate. The percentage does not predict the live rating or its individual inputs.
-
 Phase 1 now merges main and adds a disabled server-only AZ511 diagnostic adapter.
 See [AZ511 phase 1](AZ511-PHASE1.md) for schema evidence, configuration, tests and
 remaining blockers. Historical verification below describes the earlier preview.

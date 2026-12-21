@@ -1,7 +1,5 @@
 # Live UI recovery
 
-> **Scoring definitions:** [Live 1–5 road risk and the one-hour ML closure percentage](SCORING.md) are separate. The percentage does not predict the live rating or its individual inputs.
-
 Branch `experiment/live-ui-recovery`, from `main` at `8aaa035`. Selected work from `a6a457e` (`experiment/today-roads-release`), originally `768296b` (`experiment/all-route-tracking-ux`). Not merged or deployed.
 
 ## Restored

@@ -1,7 +1,5 @@
 # November 7 next-build integration
 
-> **Scoring definitions:** [Live 1–5 road risk and the one-hour ML closure percentage](SCORING.md) are separate. The percentage does not predict the live rating or its individual inputs.
-
 This experimental build starts from map repair `1bdd77dc203296d38b53a53ce22e4bc1c03438b8`.
 It is not a production release. The app URL, Apps Script URL, alert topics and
 hosting remain unchanged. No Cloudflare migration is part of this build.

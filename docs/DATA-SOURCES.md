@@ -1,7 +1,5 @@
 # Data sources and APIs
 
-> **Scoring definitions:** [Live 1–5 road risk and the one-hour ML closure percentage](SCORING.md) are separate. The percentage does not predict the live rating or its individual inputs.
-
 Every outside service FLOODplain reads, in one place, compiled from the repo's docs and code on
 Nov 3, 2026. Add a row whenever a new source is wired in. "Where" names the file that calls it.
 

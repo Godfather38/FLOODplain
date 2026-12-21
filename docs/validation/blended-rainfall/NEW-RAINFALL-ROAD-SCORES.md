@@ -1,7 +1,5 @@
 # Single new-rainfall road-score comparison
 
-> **Scoring definitions:** [Live 1–5 road risk and the one-hour ML closure percentage](../../SCORING.md) are separate. The percentage does not predict the live rating or its individual inputs.
-
 Ran once in 53.1 seconds for rainfall processing, plus 0.1 seconds for scoring. No SFINCS run, tuning, production change, or canceled job restart.
 
 The single changed input is rainfall. This uses the actual b847914 local_motion and extrapolate functions. It tests the radar component only, not the HRRR blend, county correction, or hydraulic output. Road thresholds and crossings are unchanged. Closure reports, weather warnings and flow readings are withheld.
@@ -11,7 +9,7 @@ Pairs below mean one hour before / event hour. A dash means unavailable, not dry
 | NOAA event | Location | Screenshot scores | New radar-rain scores | Gauge coverage before / at |
 |---|---|---|---|---|
 | 718272, Aug 2 2017 | Brawley | 5 / 5 | 5 / 5 | 3/3 / 3/3 |
-| 718399, Aug 13 2017 | Sandario/Emigh | 1 / 5 | — / 3 | 0/3 / 3/3 |
+| 718399, Aug 13 2017 | Sandario/Emigh | 1 / 5 | � / 3 | 0/3 / 3/3 |
 | 981231, Aug 12 2021 | Kinney/Javelina | 2 / 5 | 5 / 5 | 3/3 / 3/3 |
 | 982491, Aug 17 2021 | Brawley | 4 / 5 | 4 / 5 | 3/3 / 3/3 |
 | 1053904, Aug 19 2022 | Ina/Sandario | 1 / 5 | 1 / 5 | 3/3 / 3/3 |

@@ -1,7 +1,5 @@
 # Working on FLOODplain
 
-> **Scoring definitions:** [Live 1–5 road risk and the one-hour ML closure percentage](docs/SCORING.md) are separate. The percentage does not predict the live rating or its individual inputs.
-
 **Simulated and modeled water is identified only by one dismissible acknowledgement and the wording already on screen.** SFINCS and the simulator stay where the map design puts them. See `docs/SIMULATED-CONTENT.md`.
 
 **SFINCS predicts flooding on whole routes and counts in the route ratings.** Crossings and whole roads get a flood prediction from the lidar road heights, in the app and in texts and pushes (`public/road-forecast.js`, table `public/data/road-cells.json`). Never remove it, switch it off or make it "context only". Don't reason "it's a model, so keep it out of the ratings". See `docs/SFINCS-ROUTE-PREDICTION.md`.
