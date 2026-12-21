@@ -1,5 +1,10 @@
 import { gunzipSync } from 'node:zlib';
 // In-memory stand-ins for Google Apps Script services, for tests.
+const sheetValue = (v) => {
+  const m = typeof v === 'string' && /^(\d{1,2}):(\d{2})$/.exec(v);
+  return m ? new Date(1899, 11, 30, Number(m[1]), Number(m[2])) : v;
+};
+const displayValue = (v) => (v instanceof Date ? `${v.getHours()}:${String(v.getMinutes()).padStart(2, '0')}` : String(v ?? ''));
 export function makeGas(clock, SRC, fetchAllImpl) {
   const sent = []; const fetches = []; const mails = []; const logs = []; const locks = [];
   let uuid = 0;
@@ -10,17 +15,19 @@ export function makeGas(clock, SRC, fetchAllImpl) {
     constructor(name, ss) { this.name = name; this.rows = []; this.ss = ss; }
     setName(n) { this.name = n; }
     getParent() { return this.ss; }
-    appendRow(r) { this.rows.push([...r]); }
+    // Like Google Sheets, a bare clock time ("05:45") written to a cell becomes a time value,
+    // which getValues() returns as a Date and getDisplayValues() shows as "5:45".
+    appendRow(r) { this.rows.push(r.map(sheetValue)); }
     getLastRow() { return this.rows.length; }
     deleteRow(n) { this.rows.splice(n - 1, 1); }
-    getDataRange() { return { getValues: () => this.rows.map((r) => [...r]) }; }
+    getDataRange() { return { getValues: () => this.rows.map((r) => [...r]), getDisplayValues: () => this.rows.map((r) => r.map(displayValue)) }; }
     getRange(row, col, nr = 1, nc = 1) {
       const self = this;
       return {
         getValue: () => (self.rows[row - 1] ?? [])[col - 1] ?? '',
         getValues: () => Array.from({ length: nr }, (_, i) => Array.from({ length: nc }, (_, j) => (self.rows[row - 1 + i] ?? [])[col - 1 + j] ?? '')),
         setValue: (v) => { (self.rows[row - 1] ??= [])[col - 1] = v; },
-        setValues: (vals) => vals.forEach((r, i) => r.forEach((v, j) => { (self.rows[row - 1 + i] ??= [])[col - 1 + j] = v; })),
+        setValues: (vals) => vals.forEach((r, i) => r.forEach((v, j) => { (self.rows[row - 1 + i] ??= [])[col - 1 + j] = sheetValue(v); })),
       };
     }
   }
