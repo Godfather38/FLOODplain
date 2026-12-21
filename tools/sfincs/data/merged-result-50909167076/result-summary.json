@@ -1,0 +1,167 @@
+{
+  "runId": "50909167076",
+  "caseId": "merged-native-case-v1",
+  "modelVersion": "all-routes-merged-v1",
+  "caseRouteIds": [
+    "trico",
+    "avra",
+    "silverbell-north",
+    "silverbell-south",
+    "pr-ina",
+    "pr-twinpeaks",
+    "pr-avra",
+    "pr-gates"
+  ],
+  "nativeRunDirectory": "H:\\fp-work\\50909167076\\artifact\\runs\\current",
+  "nativeDirectoryModified": false,
+  "completion": {
+    "logsRead": [
+      "solver.log",
+      "sfincs.log"
+    ],
+    "logsMissing": [],
+    "completionMarkerPresent": true,
+    "approvedExecutionCapSeconds": 10800,
+    "assessment": "complete_to_requested_end",
+    "assessmentBasis": "Actual solver logs, native status variables and recorded times versus the case end; not a GitHub run conclusion and not an expected frame count."
+  },
+  "timeCoverage": {
+    "framesRecorded": 57,
+    "recordedValidFrom": "2026-11-01T17:00:00Z",
+    "recordedValidTo": "2026-11-02T07:00:00Z",
+    "distinctIntervalSeconds": [
+      900
+    ],
+    "requestedEndUtc": "2026-11-02T07:00:00Z",
+    "note": "Frames, interval and endpoints are read from the native output. The normal forecast product is 57 quarter-hour frames from 2026-11-01T17Z through 2026-11-02T07Z, but that count is not assumed here.",
+    "reachesRequestedEnd": true,
+    "shortfallSecondsFromRequestedEnd": 0
+  },
+  "faces": 1300493,
+  "faceCorrespondence": {
+    "method": "Exact unique rectangle bounds independently matched between native input/output connectivity",
+    "outputFaces": 1300493,
+    "inputFaces": 1300493,
+    "matchedFaces": 1300493,
+    "identityOrder": true,
+    "maxBoundsDifferenceM": 0.0,
+    "inputFacesNotInOutput": 0
+  },
+  "sourceFaceIdentity": "Exact source native face IDs preserved from this run sfincs.nc",
+  "volumeUnits": "m3",
+  "volumeUnitsAreM3": true,
+  "allVolumeFinite": true,
+  "missingVolumeValues": 0,
+  "negativeVolumeValues": 19873,
+  "negativeValuesPreserved": "Small negative native values remain signed; not clamped",
+  "rawVolumeRangeM3": [
+    -6.57346248626709,
+    213602.890625
+  ],
+  "cellAreaRangeM2": [
+    39.0625,
+    10000.0
+  ],
+  "volumePerFullCellArea": {
+    "quantity": "volumePerFullCellAreaM",
+    "definition": "Native subgrid_volume divided by the full computational-cell area. Cell-average storage only; NOT validated road depth or passability.",
+    "rangeM": [
+      -0.000657346248626709,
+      21.3602890625
+    ]
+  },
+  "firstLastTotalStoredVolumeM3": [
+    2274782.0311056576,
+    9257206.660523761
+  ],
+  "surfaceElevationRangeM": [
+    554.0021362304688,
+    1378.3497314453125
+  ],
+  "surfaceElevationUnits": "m",
+  "surfaceElevationDatum": "NAVD88, not depth",
+  "missingSurfaceValues": 1594058,
+  "notInferred": [
+    "passability",
+    "bridge clearance",
+    "velocity",
+    "flow sections",
+    "uncertainty margins",
+    "validated road depth"
+  ],
+  "riverSectionFlow": "Not read; this reader does not derive flow sections",
+  "restartFiles": [
+    "sfincs.20261101.180000.rst",
+    "sfincs.20261101.190000.rst",
+    "sfincs.20261101.200000.rst",
+    "sfincs.20261101.210000.rst",
+    "sfincs.20261101.220000.rst",
+    "sfincs.20261101.230000.rst",
+    "sfincs.20261102.000000.rst",
+    "sfincs.20261102.010000.rst",
+    "sfincs.20261102.020000.rst",
+    "sfincs.20261102.030000.rst",
+    "sfincs.20261102.040000.rst",
+    "sfincs.20261102.050000.rst",
+    "sfincs.20261102.060000.rst",
+    "sfincs.20261102.070000.rst"
+  ],
+  "restartLimitation": "Type1 restores water/momentum but not cumulative cna precipitation/infiltration state; not an identical continuation",
+  "nativeGeometry": {
+    "sourceEpsg": 32612,
+    "epsgDeclaredInNativeFile": 32612,
+    "domainBoundingBox": [
+      462500.0,
+      3559400.0,
+      507300.0,
+      3606900.0
+    ],
+    "reusedPreviousOutputGeometry": false
+  },
+  "hashes": {
+    "sfincs.nc": "09701a3abb2c2a3b031c5a5677027c301e20306650a99435f0a3384f4c91bb44",
+    "sfincs_map.nc": "cc0e22f3b3faa9d1448a6333bbe3ac742a9a10f6502e3897472a9c6e3b038f0b",
+    "solver.log": "e25eb99cdcd03007387cf5b106377a947c027844a312dfb6a472ba2c1b8eda4b",
+    "sfincs.log": "fae765cf45b7e14217070e11af5d873038ad8cb16a611612710dd46a0d455609"
+  },
+  "caseNativeMeshSha256": "09701a3abb2c2a3b031c5a5677027c301e20306650a99435f0a3384f4c91bb44",
+  "caseMeshHashChecked": true,
+  "status": [
+    0.0
+  ],
+  "total_runtime": [
+    5727.2861328125
+  ],
+  "average_dt": [
+    0.8682897686958313
+  ],
+  "nativePrecipitation": {
+    "quantities": {
+      "precipitation_rate": {
+        "units": "mm h-1",
+        "recordedRange": [
+          0.0,
+          15.370001792907715
+        ],
+        "missingValues": 0
+      }
+    },
+    "units": "As recorded in the native file"
+  },
+  "caseScopeFromMetadata": {
+    "scope": {
+      "status": "one_model_all_eight_routes",
+      "domain": "../../all-routes-merged-v1/active-domain.geojson",
+      "registry": "../../all-routes-merged-v1/boundary-registry.json",
+      "builtFrom": "union of the northern v3, picture-rocks v2 and gates-full v3 domains and refinement zones",
+      "limitation": "Comparison case beside the three live models; not used by the live run"
+    }
+  },
+  "inventoryPointCounts": {
+    "retained": 458,
+    "located": 458,
+    "outsideCurrentNativeDomain": 0,
+    "locatedInInputButAbsentFromOutput": 0,
+    "boundaryAmbiguous": 0
+  }
+}

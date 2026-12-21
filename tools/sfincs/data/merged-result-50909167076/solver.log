@@ -1,0 +1,119 @@
+
+------------ Welcome to SFINCS ------------
+
+  @@@@@  @@@@@@@ @@ @@  @@   @@@@   @@@@@
+ @@@ @@@ @@@@@@@ @@ @@@ @@ @@@@@@@ @@@ @@@
+ @@@     @@      @@ @@@ @@ @@   @@ @@@
+  @@@@@  @@@@@@  @@ @@@@@@ @@       @@@@@
+     @@@ @@      @@ @@ @@@ @@   @@     @@@
+ @@@ @@@ @@      @@ @@  @@  @@@@@@ @@@ @@@
+  @@@@@  @@      @@ @@   @   @@@@   @@@@@
+
+              ..............
+          ......:@@@@@@@@:......
+       ..::::..@@........@@.:::::..
+     ..:::::..@@..::..::..@@.::::::..
+    .::::::..@@............@@.:::::::.
+   .::::::..@@..............@@.:::::::.
+  .::::::::..@@............@@..::::::::.
+ .:::::::::...@@.@..@@..@.@@..::::::::::.
+ .:::::::::...:@@@..@@..@@@:..:::::::::..
+ ............@@.@@..@@..@@.@@............
+ ^^^~~^^~~^^@@..............@@^^^~^^^~~^^
+ .::::::::::@@..............@@.:::::::::.
+  .......:.@@.....@.....@....@@.:.......
+   .::....@@......@.@@@.@....@@.....::.
+    .:::~@@.:...:.@@...@@.:.:.@@~::::.
+     .::~@@@@@@@@@@.....@@@@@@@@@~::.
+       ..:~~~~~~~:.......:~~~~~~~:..
+          ......................
+              ..............
+
+------------------------------------------
+
+By running a SFINCS pre-compiled executable
+provided by Deltares, you accept the
+conditions of the Deltares SFINCS FreeWare
+Software License Agreement, see:
+https://download.deltares.nl/sfincs
+
+------------------------------------------
+
+Build-Revision: $Rev: v2.5.0-beta Hautacam
+Build-Date: $Date: 2026-10-08
+
+------ Preparing model simulation --------
+
+ Warning : sfincs.inp keyword "dtout" is deprecated, use "dtmapout" instead
+Warning! Times in spatially-varying precipitation input file do not cover entire simulation period! Using nearest available data.
+------------------------------------------
+Computational mesh
+------------------------------------------
+Number of active z points      :   1300493
+Number of active u/v points    :   2617880
+Number of cells in level   1   :     64490
+Number of cells in level   2   :      6373
+Number of cells in level   3   :     13323
+Number of cells in level   4   :    585567
+Number of cells in level   5   :    630740
+Warning   : some subgrid uv point(s) have a difference (z_zmin - uv_zmin) > 0.1m. Make sure you used HydroMT-SFINCS > v1.1.0 and check your input
+
+------------------------------------------
+Processes
+------------------------------------------
+Subgrid topography   : yes
+Quadtree refinement  : yes
+Advection            : yes
+Viscosity            : yes
+Coriolis             : yes
+Wind                 : no
+Atmospheric pressure : no
+Precipitation        : yes
+Infiltration         : yes
+SnapWave             : no
+Wave paddles         : no
+------------------------------------------
+
+
+---------- Starting simulation -----------
+---- Using 4 of 4 available threads ----
+
+   0% complete,       - s remaining ...
+   5% complete,  2270.8 s remaining ...
+  10% complete,  2320.9 s remaining ...
+  15% complete,  2136.6 s remaining ...
+  20% complete,  1978.4 s remaining ...
+  25% complete,  1871.6 s remaining ...
+  30% complete,  1764.0 s remaining ...
+  35% complete,  1653.7 s remaining ...
+  40% complete,  1539.4 s remaining ...
+  45% complete,  1444.5 s remaining ...
+  50% complete,  1328.5 s remaining ...
+  55% complete,  1202.8 s remaining ...
+  60% complete,  1122.5 s remaining ...
+  65% complete,  1068.7 s remaining ...
+  70% complete,   981.9 s remaining ...
+  75% complete,   877.2 s remaining ...
+  80% complete,   753.5 s remaining ...
+  85% complete,   651.9 s remaining ...
+  90% complete,   487.3 s remaining ...
+  95% complete,   263.0 s remaining ...
+ 100% complete,     0.0 s remaining ...
+
+---------- Simulation finished -----------
+
+ Total time                   :   5727.890
+ Time in input                :      0.604
+ Time in simulation           :   5727.286 (100.0%)
+ Time in meteo fields         :      2.063 (  0.0%)
+ Time in meteo forcing        :    252.205 (  4.4%)
+ Time in boundaries           :      3.439 (  0.1%)
+ Time in momentum             :   3108.886 ( 54.3%)
+ Time in discharges           :      0.946 (  0.0%)
+ Time in infiltration         :    295.449 (  5.2%)
+ Time in continuity           :   2053.484 ( 35.9%)
+ Time in output               :     10.120 (  0.2%)
+
+ Average time step (s)  :      0.868
+
+----------- Closing off SFINCS -----------
