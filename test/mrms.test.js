@@ -61,3 +61,16 @@ test('latest file and the files exactly 1 h and 2 h before it, from the bucket l
   assert.ok(got.grids.every(Boolean));
   assert.equal(got.grids[2].values[4], 0.5);
 });
+
+test('1-hour predictor input: a listed newest file that 404s falls back to the next older file', async () => {
+  const t0 = Date.UTC(2026, 7, 15, 2, 0, 0);
+  const stamp = (t) => new Date(t).toISOString().replace(/[-:]/g, '').replace('T', '-').slice(0, 15);
+  const times = [t0 - 3600000 - 120000, t0 - 3600000, t0 - 120000, t0];
+  const bytes = zlib.gzipSync(grib({ ni: 3, nj: 3, lat0: 32.5, lon0: 248.7, step: 0.01, raw: [1, 2, 3, 4, 5, 6, 7, 8, 9] }));
+  const fetcher = async (url) => url.includes('list-type=2')
+    ? new Response(times.map((t) => `<Key>CONUS/P/x/MRMS_P_${stamp(t)}.grib2.gz</Key>`).join(''))
+    : url.includes(stamp(t0)) ? new Response('', { status: 404 }) : new Response(new Blob([bytes]).stream());
+  const got = await latestWithLags('P', t0, [3600000], { r0: 0, r1: 2, c0: 0, c1: 2 }, fetcher);
+  assert.equal(got.time, t0 - 120000);
+  assert.ok(got.grids.every(Boolean));
+});
