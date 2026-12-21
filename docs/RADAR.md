@@ -1,6 +1,6 @@
 # Experimental radar rainfall outlook
 
-> **Scoring definitions:** [Live 1–5 road risk and the one-hour ML closure percentage](SCORING.md) are separate. The percentage does not predict the live rating or its individual inputs.
+> **Two angles:** [Scorecard (1–5 rating) and 1-hour predictor (percent chance of closure)](SCORING.md) are two separate angles. The percent chance is not a score and does not predict the scorecard or its inputs.
 
 This is the experimental radar rainfall outlook, not the one-hour ML closure predictor. The old projected 1–5 road-risk prototype combined target-hour SFINCS depth with projected rain; it is not the live route-card rating. The app shows the unchanged live 1–5 risk and a separate ML closure percentage. Rain alone cannot establish bridge inundation, passability, or reopening.
 

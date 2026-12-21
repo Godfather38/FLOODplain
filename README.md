@@ -1,6 +1,6 @@
 # FLOODplain
 
-> **Scoring definitions:** [Live 1–5 road risk and the one-hour ML closure percentage](docs/SCORING.md) are separate. The percentage does not predict the live rating or its individual inputs.
+> **Two angles:** [Scorecard (1–5 rating) and 1-hour predictor (percent chance of closure)](docs/SCORING.md) are two separate angles. The percent chance is not a score and does not predict the scorecard or its inputs.
 
 **Simulated and modeled water is identified only by one dismissible acknowledgement and the wording already on screen.** SFINCS and the simulator stay where the map design puts them. See `docs/SIMULATED-CONTENT.md`.
 

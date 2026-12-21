@@ -1,16 +1,16 @@
-# One-hour closure predictor ("Closure in 1 hour")
+# 1-hour predictor: percent chance of closure in the next hour
 
-> **Two numbers per route card:** the 1–5 **Live risk** and this **Closure in 1 hour** percentage are separate models. [SCORING.md](SCORING.md) lists every state the tile can show and what each means.
+> **Two angles, never mixed:** the **scorecard** is the 1–5 risk rating; the **1-hour predictor** is this percent chance of closure. The percent is not a score or a rating. [SCORING.md](SCORING.md) has the rule for agents and every state the tile can show.
 
-The **Closure in 1 hour** tile on each route card is the chance that the county reports one of the
+The **Chance of closure, next hour** tile on each route card is the percent chance that the county reports one of the
 route's barricade points Closed within the next 60 minutes. Since December 17, 2026 it comes from
 boosted trees (`public/closure-tree-model.js`, 171 trees, 57 KB) trained on every county barricade
-report from 2021 through 2026, scored in the browser by `public/closure-predictor.js`. The earlier
+report from 2021 through 2026, and computed in the browser by `public/closure-predictor.js`. The earlier
 gauge-only logistic model (`closure-status-model.js`, fit on 69 hand-picked reports) is kept for
 reference and is not shown.
 
-It does not read SFINCS, HAND or the 1–5 rating, and it never changes routing, the rating, texts
-or alerts. Until the NOAA files have loaded the tile reads **Loading**; when it can't score it
+It does not read SFINCS, HAND or the scorecard, and it never changes routing, the rating, texts
+or alerts. Until the NOAA files have loaded the tile reads **Loading**; when it can't compute a percent it
 reads **Unavailable** with the reason, never 0%.
 
 ## What it reads
@@ -30,24 +30,24 @@ the radius a crossing reads), inside the box the app queries:
 The browser reads the MRMS files straight from NOAA's public archive (`public/mrms.js` unpacks
 the PNG-packed GRIB2 rows for the box only). Points already Closed are left out; the route figure
 is the chance at least one of the rest is reported Closed within the hour, treating the points as
-separate (it overstates when they close together). A route without a matched county point uses the highest available mapped crossing score, labeled separately. Missing inputs mean unavailable, never 0%. An official closure still replaces the figure.
+separate (it overstates when they close together). A route without a matched county point uses the highest available mapped-crossing percent chance, labeled separately. Missing inputs mean unavailable, never 0%. An official closure still replaces the figure.
 
 ## Mapped crossing coverage
 
-Every configured crossing is scored at its existing coordinates using the same model and fresh
+Every configured crossing gets a percent chance at its existing coordinates using the same model and fresh
 radar. A current nearby county notice supplies the caution input when it exists. If there is no
 matched notice, both caution inputs are evaluated and the spread is displayed; it is not assumed
 that the crossing is open. Unknown or stale radar and an unavailable county list still result in
-no score. Current official closures take precedence. On routes with no matched county barricade,
-the route screen shows the highest of its individual crossing scores, not a new route-wide
-probability. Existing county-based route estimates keep their original calculation.
+no percent chance. Current official closures take precedence. On routes with no matched county barricade,
+the route screen shows the highest of its individual crossing percent chances, not a new
+route-wide probability. Existing county-based route percent chances keep their original calculation.
 
-Scores at unlisted crossings are experimental; the historical results below do not validate that
+Percent chances at unlisted crossings are experimental; the historical results below do not validate that
 extension. This output does not change ratings, routing, alerts, official closures, or SFINCS.
 
-## How it scored (tools/closure, locked 2025 and 2026 seasons)
+## How it tested (tools/closure, locked 2025 and 2026 seasons)
 
-Trained on 2021 to 2024, scored once on 2025 and 2026 (365 closures within the hour). Alarm level
+Trained on 2021 to 2024, tested once on 2025 and 2026 (365 closures within the hour). Alarm level
 set to catch half the closures in the build seasons:
 
 | Model | Closures caught | Warned point-days with a closure |
@@ -63,13 +63,13 @@ Ranking skill (ROC AUC) 0.974 county-wide, 0.962 in the metro box.
 
 - Only 5 closure-hours fell on the app's own routes in 2025 and 2026 (4 route-days), too few to
   rank models route by route. The model caught all 5; so did FLASH alone, with fewer alarm days.
-- Closures are rare, so most came while the figure was under 1%. On the routes, figures of 1 to
-  5% were followed by a closure about 0.5% of the time, and figures above 5% (30 route-hours)
-  never were. The figure overstates; a rise matters more than its size.
+- Closures are rare, so most came while the percent chance was under 1%. On the routes, percent
+  chances of 1 to 5% were followed by a closure about 0.5% of the time, and above 5% (30
+  route-hours) never were. The percent overstates; a rise matters more than its size.
 - Training assumes each file and gauge reading is in hand at its own timestamp. Live, the newest
   radar file at the time of the check is used, which is close to but not the same lag.
 - County statuses in training are flood events only; the live list may include other closures.
-- Model output does not change route ratings, navigation, official status, SFINCS, HAND, texts
+- The percent chance does not change the scorecard, navigation, official status, SFINCS, HAND, texts
   or alerts.
 
 Retrain: `python tools/closure/train_app_model.py` (after the data steps in tools/closure/README.md).

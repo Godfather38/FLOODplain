@@ -1,6 +1,6 @@
 # Barricades and road height in ratings
 
-> **Scoring definitions:** [Live 1–5 road risk and the one-hour ML closure percentage](SCORING.md) are separate. The percentage does not predict the live rating or its individual inputs.
+> **Two angles:** [Scorecard (1–5 rating) and 1-hour predictor (percent chance of closure)](SCORING.md) are two separate angles. The percent chance is not a score and does not predict the scorecard or its inputs.
 
 - A county Closed point on a route counts anywhere along it: within 40 m of the line, on a road the route uses. It rates the route 5, using the county's words.
 - Proceed with Caution alone rates 2. Local rain, a local river reading, a weather-service alert or modeled water over the road brings it back to 3 or more. Distant sensors never do: upstream wash gauges (Milewide, Three Points), creek gauges and basin rain stay listed as alerts, capped at 2 on their own, as `BRAWLEY-UPSTREAM-EVIDENCE.md` sets out. Closed is never softened.

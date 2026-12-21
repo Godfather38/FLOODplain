@@ -1,6 +1,6 @@
 # Proposed SFINCS rainfall inputs
 
-> **Scoring definitions:** [Live 1–5 road risk and the one-hour ML closure percentage](SCORING.md) are separate. The percentage does not predict the live rating or its individual inputs.
+> **Two angles:** [Scorecard (1–5 rating) and 1-hour predictor (percent chance of closure)](SCORING.md) are two separate angles. The percent chance is not a score and does not predict the scorecard or its inputs.
 
 Design only. Keep the existing model as the control. Run the new inputs separately until the comparison is complete.
 

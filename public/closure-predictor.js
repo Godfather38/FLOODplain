@@ -1,3 +1,9 @@
+// ===================== 1-HOUR PREDICTOR (percent chance of closure) =====================
+// Everything in this file is the 1-hour predictor. It outputs ONE thing: the percent chance that
+// the county reports a barricade point Closed within the next 60 minutes. It is a probability,
+// shown as a percent. It is NOT a score, NOT a rating and NOT part of the scorecard (the 1-5 live
+// risk rating in logic.js). The two never feed each other. Rule for every agent: docs/SCORING.md.
+// ==========================================================================================
 import { CLOSURE_STATUS_MODEL as model } from './closure-status-model.js?v=dev';
 import { CLOSURE_TREE_MODEL as trees } from './closure-tree-model.js?v=dev';
 import { routeClosures, barricadesOnRoute } from './logic.js?v=dev';
@@ -36,10 +42,11 @@ export function closureProbability(inputs, now) {
   return 1/(1+Math.exp(-Math.max(-30,Math.min(30,logit))));
 }
 
-// The one-hour model the app shows: boosted trees trained on 2021-2026 county reports
-// (tools/closure/train_app_model.py), scored for each county barricade point the route uses.
-// Its inputs are radar rain and FLASH from NOAA MRMS, the two nearest river gauges, and what
-// the county lists right now. docs/CLOSURE-PREDICTOR.md has its held-out scores.
+// 1-HOUR PREDICTOR (percent chance): boosted trees trained on 2021-2026 county reports
+// (tools/closure/train_app_model.py). For each county barricade point the route uses it gives the
+// percent chance that point is reported Closed within the hour. Its inputs are radar rain and
+// FLASH from NOAA MRMS, the two nearest river gauges, and what the county lists right now.
+// docs/CLOSURE-PREDICTOR.md has its held-out test results.
 const RADAR_STALE_MS = 30 * 60000;
 
 // Radar rain now, 1 h and 2 h earlier; FLASH crest now and 1 h earlier; FLASH rain/FFG now.
@@ -99,8 +106,9 @@ export function closureTreeProbability(x) {
   return 1 / (1 + Math.exp(-z));
 }
 
-// The county points this route uses: on its road line (any status), or within the radius a
-// crossing reads. Each is scored; the route figure is the chance that at least one closes,
+// 1-HOUR PREDICTOR (percent chance), route level. The county points this route uses: on its road
+// line (any status), or within the radius a crossing reads. Each gets its own percent chance; the
+// route's percent chance is the chance that at least one closes,
 // treating them as separate, which overstates it when they close together.
 export function routeClosureModel(feature, fps, data, { radiusM = 0, now = data?.now ?? Date.now() } = {}) {
   if (data?.closureRadar?.status !== 'ok') return { status: 'unavailable', hour: null, points: [] };
@@ -116,8 +124,9 @@ export function routeClosureModel(feature, fps, data, { radiusM = 0, now = data?
   return { status: 'estimated', hour: 1 - points.reduce((keep, q) => keep * (1 - q.p), 1), points: points.sort((a, b) => b.p - a.p) };
 }
 
-// Score the physical crossing even when no county barricade is listed there.
-// Evaluate both values of an unknown caution flag instead of assuming Open.
+// 1-HOUR PREDICTOR (percent chance), crossing level: the percent chance of closure at a mapped
+// crossing even when no county barricade is listed there. Both values of an unknown caution flag
+// are run instead of assuming Open, so it can be a range (low to high percent chance).
 // These are point-model outputs, not a locally validated road-closure probability.
 export function crossingClosureModel(fp, data, { radiusM = 0, officialClosed = false } = {}) {
   if (officialClosed) return { status: 'closed' };
@@ -129,25 +138,27 @@ export function crossingClosureModel(fp, data, { radiusM = 0, officialClosed = f
   const known = closures.filter(c => Math.hypot((fp.lon - c.lon) * 94000, (fp.lat - c.lat) * 110574) <= radiusM);
   const reported = known.length ? [known.some(c => closureStatusClass(c.status) === 1) ? 1 : 0] : [0, 1];
   const config = { ...data, radar, closures, now };
-  const scores = reported.map(modelCaution => {
+  const chances = reported.map(modelCaution => {
     const features = closurePointFeatures({ ...fp, modelCaution }, config);
     return [features[0], features[2], features[4]].some(Number.isFinite) ? closureTreeProbability(features) : NaN;
   });
-  if (!scores.every(Number.isFinite)) return { status: 'unavailable' };
+  if (!chances.every(Number.isFinite)) return { status: 'unavailable' };
   return { status: 'estimated', location: fp.short ?? fp.name, id: fp.id,
-    low: Math.min(...scores), high: Math.max(...scores), unlisted: !known.length };
+    low: Math.min(...chances), high: Math.max(...chances), unlisted: !known.length };
 }
 
-export function crossingClosureHtml(score, routeFallback = false) {
-  if (!score || score.status === 'unavailable') return '<p class="closure-estimate-line">Crossing closure model (1 hour): unavailable</p>';
-  if (score.status === 'closed') return '<p class="closure-estimate-line">Official closure reported at this crossing.</p>';
-  const a = percent(score.low), b = percent(score.high);
-  return '<div class="closure-estimate"><p class="closure-estimate-line">'
-    + (routeFallback ? 'Highest crossing score (' + esc(score.location) + ', 1 hour): ' : 'Crossing closure model (1 hour): ')
+// 1-HOUR PREDICTOR (percent chance) markup for one crossing. data-angle="one-hour-predictor".
+export function crossingClosureHtml(chance, routeFallback = false) {
+  const tag = (body) => '<p class="closure-estimate-line" data-angle="one-hour-predictor">' + body + '</p>';
+  if (!chance || chance.status === 'unavailable') return tag('Chance of closure at this crossing in the next hour: unavailable');
+  if (chance.status === 'closed') return tag('Official closure reported at this crossing.');
+  const a = percent(chance.low), b = percent(chance.high);
+  return '<div class="closure-estimate" data-angle="one-hour-predictor"><p class="closure-estimate-line">'
+    + (routeFallback ? 'Highest crossing chance of closure in the next hour (' + esc(chance.location) + '): ' : 'Chance of closure at this crossing in the next hour: ')
     + (a === b ? a : a + ' to ' + b) + '</p>'
-    + '<details class="closure-estimate-info"><summary>About this estimate</summary><p>'
-    + 'Experimental model score from radar and river readings at the mapped crossing. '
-    + (score.unlisted ? 'No matched county report; the model checks both values of the caution input. ' : '')
+    + '<details class="closure-estimate-info"><summary>About this percent chance</summary><p>'
+    + 'Experimental percent chance of closure in the next hour, from radar and river readings at the mapped crossing. It is not the 1–5 scorecard rating. '
+    + (chance.unlisted ? 'No matched county report; the model is run with both values of the caution input, so this is a range. ' : '')
     + 'Not validated as a closure probability here and not a road-clearance report.</p></details></div>';
 }
 
@@ -158,25 +169,27 @@ export function routeClosureEstimate(route, data, now = Date.now()) {
 }
 
 const percent = (p) => (p < 0.01 ? 'under 1%' : (p * 100).toFixed(0) + '%');
-// The "Closure in 1 hour" tile on every route card: the one-hour closure predictor's
-// percentage. It is the trained ML model (closureTreeProbability, fed by NOAA MRMS radar rain and
-// FLASH, the two nearest USGS gauges and the county list). It is not the 1–5 Live risk badge next
-// to it and not the SFINCS road forecast; neither feeds it. docs/CLOSURE-PREDICTOR.md.
+// 1-HOUR PREDICTOR (percent chance) tile on every route card, labeled "Chance of closure, next
+// hour". data-angle="one-hour-predictor". It shows the trained ML model's percent chance of closure
+// in the next 60 minutes (closureTreeProbability, fed by NOAA MRMS radar rain and FLASH, the two
+// nearest USGS gauges and the county list). It sits next to the scorecard badge ("Risk now 1–5")
+// but is a different thing: a percent chance, never a score. Neither feeds the other, and the
+// SFINCS road forecast feeds neither this tile nor its inputs. docs/SCORING.md.
 //
 // What it shows, in order:
-//   Closed     an official county closure is on the route; the model is not shown over it.
-//   NN%        the route's ML estimate from the county barricade points it uses.
-//   NN%        the highest mapped-crossing score, labeled so, when no county point applies.
+//   Closed     an official county closure is on the route; no percent chance is shown over it.
+//   NN%        the route's percent chance from the county barricade points it uses.
+//   NN%        the highest mapped-crossing percent chance, labeled so, when no county point applies.
 //   Loading    the page hasn't read NOAA's radar and FLASH files yet (first seconds, each refresh).
 //   Unavailable, with the reason: the NOAA files didn't load, they are over 30 minutes old, or
-//              nothing on the route can be scored. Missing inputs never read as 0%.
+//              there's no point on the route to predict. Missing inputs never read as 0%.
 export function closurePercentTile(route, data, now = Date.now()) {
   const radar = data?.closureRadar;
   const estimate = routeClosureEstimate(route, data, now);
   const until = (radar?.time ?? NaN) + RADAR_STALE_MS;
   const fresh = radar?.status === 'ok' && Number.isFinite(until) && now <= until && now >= radar.time;
   const crossing = route?.crossingClosure;
-  let value = 'Unavailable', note = 'Nothing on this route to score';
+  let value = 'Unavailable', note = 'No point on this route to predict';
   if (estimate.status === 'closed') {
     value = 'Closed'; note = 'Official report';
   } else if (!radar) {
@@ -186,18 +199,20 @@ export function closurePercentTile(route, data, now = Date.now()) {
   } else if (!fresh) {
     note = 'NOAA radar over 30 min old';
   } else if (estimate.status === 'estimated') {
-    value = percent(estimate.hour); note = 'ML estimate';
+    value = percent(estimate.hour); note = 'ML percent chance';
   } else if (crossing?.status === 'estimated') {
     const low = percent(crossing.low), high = percent(crossing.high);
     value = low === high ? low : low + ' to ' + high;
-    note = 'Highest crossing score';
+    note = 'Highest crossing chance';
   }
-  // A shown percentage expires with its radar: updateCheckAge() redraws the tile after `until`.
+  // A shown percent chance expires with its radar: updateCheckAge() redraws the tile after `until`.
   const expiry = fresh && !['Unavailable', 'Closed', 'Loading'].includes(value) ? ' data-live-closure-until="' + until + '" data-closure-route="' + esc(route.id) + '"' : '';
-  return '<span' + expiry + ' aria-label="Closure in 1 hour, ' + esc(value + ', ' + note)
-    + '">Closure in 1 hour<strong>' + esc(value) + '</strong><small>' + esc(note) + '</small></span>';
+  return '<span data-angle="one-hour-predictor"' + expiry + ' aria-label="Chance of closure in the next hour, ' + esc(value + ', ' + note)
+    + '">Chance of closure, next hour<strong>' + esc(value) + '</strong><small>' + esc(note) + '</small></span>';
 }
 
+// 1-HOUR PREDICTOR (percent chance) line and explainer on the route screen.
+// data-angle="one-hour-predictor".
 export function closureEstimateHtml(route, data, now = Date.now()) {
   const estimate = routeClosureEstimate(route,data,now);
   if (estimate.status === 'unavailable' && route?.crossingClosure?.status === 'estimated') {
@@ -205,15 +220,15 @@ export function closureEstimateHtml(route, data, now = Date.now()) {
   }
   const value = estimate.hour == null ? 'unavailable' : percent(estimate.hour);
   const line = estimate.status === 'closed'
-    ? 'Official closure reported. Closure model: 1 hour unavailable.'
-    : 'Chances of closure (model): 1 hour: '+value;
+    ? 'Official closure reported. No percent chance of closure is shown over it.'
+    : 'Chance of closure in the next hour (1-hour predictor): '+value;
   const top = estimate.points?.[0];
-  return '<div class="closure-estimate" data-closure-estimate="'+estimate.status+'">'
+  return '<div class="closure-estimate" data-angle="one-hour-predictor" data-closure-estimate="'+estimate.status+'">'
     + '<p class="closure-estimate-line">'+line+'</p>'
-    + '<details class="closure-estimate-info"><summary>About this estimate</summary><p>'
-    + 'Experimental estimate that the county reports a barricade on this route Closed within the next hour. '
+    + '<details class="closure-estimate-info"><summary>About this percent chance</summary><p>'
+    + 'Experimental percent chance that the county reports a barricade on this route Closed within the next hour. It is not the 1–5 scorecard rating. '
     + 'It reads radar rain and NOAA FLASH near each county barricade point the route uses, the two nearest river gauges, and the county\'s current list. '
-    + 'Tested on the 2025 and 2026 storm seasons, held out of training: closures are rare, so most came while the figure was still very low, and on these routes the higher figures ran above what happened. A rising figure is the signal more than the number itself. '
+    + 'Tested on the 2025 and 2026 storm seasons, held out of training: closures are rare, so most came while the percent chance was still very low, and on these routes the higher percentages ran above what happened. A rising percent chance is the signal more than the number itself. '
     + 'Official closure reports remain separate.'
     + (top ? ' Highest point: '+esc(top.location)+', '+percent(top.p)+'.' : '')
     + (estimate.status === 'unavailable' ? ' Current radar files and a county barricade point on the route are needed; missing data is not 0%.' : '')

@@ -1,6 +1,6 @@
 # General-site source audit — November 1, 2026
 
-> **Scoring definitions:** [Live 1–5 road risk and the one-hour ML closure percentage](SCORING.md) are separate. The percentage does not predict the live rating or its individual inputs.
+> **Two angles:** [Scorecard (1–5 rating) and 1-hour predictor (percent chance of closure)](SCORING.md) are two separate angles. The percent chance is not a score and does not predict the scorecard or its inputs.
 
 This inventory records configured evidence, not verified sensor coverage at road level. No crossing sensor was installed or inferred. Thresholds are application heuristics, not official closure thresholds. No new mapping was enabled in this audit.
 

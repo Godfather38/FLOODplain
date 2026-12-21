@@ -1,6 +1,6 @@
 # Live UI recovery
 
-> **Scoring definitions:** [Live 1–5 road risk and the one-hour ML closure percentage](SCORING.md) are separate. The percentage does not predict the live rating or its individual inputs.
+> **Two angles:** [Scorecard (1–5 rating) and 1-hour predictor (percent chance of closure)](SCORING.md) are two separate angles. The percent chance is not a score and does not predict the scorecard or its inputs.
 
 Branch `experiment/live-ui-recovery`, from `main` at `8aaa035`. Selected work from `a6a457e` (`experiment/today-roads-release`), originally `768296b` (`experiment/all-route-tracking-ux`). Not merged or deployed.
 

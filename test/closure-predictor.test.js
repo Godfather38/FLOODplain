@@ -24,7 +24,7 @@ test('official closure suppresses model percent; simulated danger alone does not
  r.points[0].checks[0].src='sfincs';
  assert.equal(routeClosureEstimate(r,{},now).status,'estimated');
  assert.equal(routeClosureEstimate(r,{},now).today,null);
- assert.match(closureEstimateHtml(r,{},now),/1 hour: 20%/);
+ assert.match(closureEstimateHtml(r,{},now),/next hour \(1-hour predictor\): 20%/);
  assert.doesNotMatch(closureEstimateHtml(r,{},now),/today/i);
 });
 test('the browser tree walk matches scikit-learn on saved rows',()=>{
@@ -53,21 +53,21 @@ test('route figure combines its open county points, and needs current radar',()=
 });
 test('missing input is unavailable, never a zero-percent claim',()=>{
  const html=closureEstimateHtml({id:'trico',points:[]},{},now);
- assert.match(html,/1 hour: unavailable/);assert.doesNotMatch(html,/1 hour: 0%/);
+ assert.match(html,/next hour \(1-hour predictor\): unavailable/);assert.doesNotMatch(html,/: 0%/);
 });
 
-test('one-hour closure tile says Loading, then the real reason, and never 0% without inputs', async () => {
+test('1-hour predictor tile: percent chance, Loading or the real reason, never 0% without inputs', async () => {
   const { closurePercentTile } = await import('../public/closure-predictor.js');
   const now = Date.parse('2026-12-21T20:00:00Z');
   const route = { id: 'avra', points: [], closureModel: { status: 'estimated', hour: 0.004, points: [] } };
   const text = (d) => closurePercentTile(route, d, now).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-  assert.match(text({}), /Closure in 1 hour Loading Reading NOAA radar/);
+  assert.match(text({}), /Chance of closure, next hour Loading Reading NOAA radar/);
   assert.match(text({ closureRadar: { status: 'unavailable' } }), /Unavailable NOAA radar files did not load/);
   assert.match(text({ closureRadar: { status: 'ok', time: now - 31 * 60000 } }), /Unavailable NOAA radar over 30 min old/);
-  assert.match(text({ closureRadar: { status: 'ok', time: now - 5 * 60000 } }), /Closure in 1 hour under 1% ML estimate/);
+  assert.match(text({ closureRadar: { status: 'ok', time: now - 5 * 60000 } }), /Chance of closure, next hour under 1% ML percent chance/);
   const bare = { id: 'pr-ina', points: [], closureModel: { status: 'unavailable' } };
   const t = closurePercentTile(bare, { closureRadar: { status: 'ok', time: now - 60000 } }, now);
-  assert.match(t, /Unavailable/); assert.match(t, /Nothing on this route to score/); assert.doesNotMatch(t, /0%/);
+  assert.match(t, /Unavailable/); assert.match(t, /No point on this route to predict/); assert.doesNotMatch(t, /0%/);
   const crossing = { ...bare, crossingClosure: { status: 'estimated', low: 0.002, high: 0.03 } };
-  assert.match(closurePercentTile(crossing, { closureRadar: { status: 'ok', time: now - 60000 } }, now), /under 1% to 3%.*Highest crossing score/);
+  assert.match(closurePercentTile(crossing, { closureRadar: { status: 'ok', time: now - 60000 } }, now), /under 1% to 3%.*Highest crossing chance/);
 });
