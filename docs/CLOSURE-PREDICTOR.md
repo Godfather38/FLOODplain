@@ -2,7 +2,7 @@
 
 > **Two angles, never mixed:** the **scorecard** is the 1–5 risk rating; the **1-hour predictor** is this percent chance of closure. The percent is not a score or a rating. [SCORING.md](SCORING.md) has the rule for agents and every state the tile can show.
 
-The **Chance of closure, next hour** tile on each route card is the percent chance that the county reports one of the
+The **Closure in 1 hour** tile on each route card is the percent chance that the county reports one of the
 route's barricade points Closed within the next 60 minutes. Since December 17, 2026 it comes from
 boosted trees (`public/closure-tree-model.js`, 171 trees, 57 KB) trained on every county barricade
 report from 2021 through 2026, and computed in the browser by `public/closure-predictor.js`. The earlier
