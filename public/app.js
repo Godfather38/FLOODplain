@@ -221,10 +221,10 @@ async function refreshSfincs() {
   view = compute(data);
   if (!['report', 'alerts'].includes(where().screen)) render();
 }
-// NOAA MRMS radar rain and FLASH grids for the one-hour closure predictor (the "Closure in 1 hour"
-// percentage), read from NOAA's public archive after the first screen and again on every check.
-// Until they arrive the tile reads Loading; if they fail or pass 30 minutes old it reads
-// Unavailable with that reason. This never touches the 1–5 Live risk or the SFINCS forecast.
+// 1-HOUR PREDICTOR (percent chance of closure in the next hour): NOAA MRMS radar rain and FLASH
+// grids it needs, read from NOAA's public archive after the first screen and again on every check.
+// Until they arrive its tile reads Loading; if they fail or pass 30 minutes old it reads
+// Unavailable with that reason. This never touches the scorecard (1–5 rating) or SFINCS.
 let closureRadarRun = 0;
 async function refreshClosureRadar() {
   const run = ++closureRadarRun;
@@ -252,6 +252,8 @@ function compute(d) {
   // HAND only adds to the result, so a fault in it can't take the ratings down with it.
   try { handModel?.applyHand(fpResults, d.hand); } catch { /* ratings stand without it */ }
   const featureOf = Object.fromEntries(routeFeatures.map((f) => [f.properties.id, f]));
+  // 1-HOUR PREDICTOR (percent chance of closure in the next hour), per route and per crossing.
+  // Kept apart from the SCORECARD (1–5 rating) computed by rateRoutes() below; neither reads the other.
   const closureModel = (r) => { try { return routeClosureModel(featureOf[r.id], FAILURE_POINTS, d, { radiusM: cfg.CLOSURE_RADIUS_M }); } catch { return { status: 'unavailable', hour: null, points: [] }; } };
   const crossingClosures = Object.fromEntries(FAILURE_POINTS.map(fp => [fp.id, crossingClosureModel(fp, { ...d, now: Date.now() }, {
     radiusM: cfg.CLOSURE_RADIUS_M,
@@ -324,8 +326,11 @@ const closureBanner = (routes) => {
 
 // ---------------- screens ----------------
 // One route in a list: number, name, drive time, the top thing against it, and the model line.
+// Two angles side by side, never mixed:
+//   SCORECARD (data-angle="scorecard"): the 1–5 live risk rating from logic.js, "Risk now (1–5)".
+//   1-HOUR PREDICTOR (data-angle="one-hour-predictor"): percent chance of closure in the next hour.
 const routeBadges = r => `<span class="route-pair">
-  <span title="Live risk rating includes the available SFINCS forecast peak">Live risk${badge(r.score)}<small>${r.score ? WORD[Math.floor(r.score)] : 'No data'}</small></span>
+  <span data-angle="scorecard" title="Scorecard: the 1–5 live risk rating now, including the available SFINCS forecast peak. Not a percent chance.">Risk now (1–5)${badge(r.score)}<small>${r.score ? WORD[Math.floor(r.score)] : 'No data'}</small></span>
   ${closurePercentTile(r, data)}
 </span>`;
 const routeRow = (r) => { r = typeof r === 'string' ? view.byId[r] : r; return `

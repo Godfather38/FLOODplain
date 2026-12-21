@@ -1,6 +1,6 @@
 # Local UI pass
 
-> **Scoring definitions:** [Live 1–5 road risk and the one-hour ML closure percentage](../../SCORING.md) are separate. The percentage does not predict the live rating or its individual inputs.
+> **Two angles:** [Scorecard (1–5 rating) and 1-hour predictor (percent chance of closure)](../../SCORING.md) are two separate angles. The percent chance is not a score and does not predict the scorecard or its inputs.
 
 Base: 89ea1e849b5ed154b036b790f9389a8092f491bb. Local experiment only. No push, deployment, main merge, solver run, test harness or paid service.
 

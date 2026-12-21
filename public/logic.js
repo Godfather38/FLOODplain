@@ -1,5 +1,7 @@
-// Pure rules: turn sensor data into a level + plain-English reason for each
-// failure point, then for each route. No DOM or network so it runs under node --test.
+// SCORECARD (1–5 live risk rating). Pure rules: turn sensor data into a level + plain-English
+// reason for each failure point, then a 1–5 rating for each route. No DOM or network so it runs
+// under node --test. This file is the scorecard only. The 1-HOUR PREDICTOR (percent chance of
+// closure in the next hour) lives in closure-predictor.js; never mix the two. docs/SCORING.md.
 
 export const LEVELS = ['ok', 'watch', 'caution', 'danger'];
 const rank = (lvl) => (lvl === 'unknown' ? 1.5 : LEVELS.indexOf(lvl));
@@ -566,6 +568,7 @@ const roadEventPoint = ({ event: e, overlapM, how, timing }) => {
     checks: [{ src: 'road-event', level: 'danger', why, detail: e.link ?? undefined }] };
 };
 
+// SCORECARD (1–5 rating) for every route. Not the 1-hour predictor's percent chance.
 export function rateRoutes(routeFeatures, fpResults, fps, { closures = null, radiusM = 0, roadEvents = null, now = Date.now() } = {}) {
   return routeFeatures.map((f) => {
     const id = f.properties.id;
@@ -656,10 +659,12 @@ function baseRiskScore(result) {
   }
 }
 const bridgePoints = p => p.checks.reduce((sum,c)=>sum+(c.bridgePoints??0),0);
+// SCORECARD (1–5 rating), not the 1-hour predictor's percent chance.
 export function riskScore(result) {
   const base=baseRiskScore(result);
   return base==null?null:Math.min(5,base+bridgePoints(result));
 }
+// SCORECARD (1–5 rating), not the 1-hour predictor's percent chance.
 export function routeScore(route) {
   if (route.level === 'unknown') return null;
   // Count each crossing's bridge contribution once, even if another warning already sets the baseline.

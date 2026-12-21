@@ -1,6 +1,6 @@
 # The flood map: what it is, what it can do, and what it can't
 
-> **Scoring definitions:** [Live 1–5 road risk and the one-hour ML closure percentage](SCORING.md) are separate. The percentage does not predict the live rating or its individual inputs.
+> **Two angles:** [Scorecard (1–5 rating) and 1-hour predictor (percent chance of closure)](SCORING.md) are two separate angles. The percent chance is not a score and does not predict the scorecard or its inputs.
 
 Written Nov 3, 2026. This is a hobby project that runs on free services (GitHub Pages, free GitHub
 Actions runners and public data). This page sets realistic expectations and records what exists.

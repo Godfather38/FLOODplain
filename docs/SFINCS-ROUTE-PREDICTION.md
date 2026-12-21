@@ -1,6 +1,6 @@
 # SFINCS route prediction
 
-> **Scoring definitions:** [Live 1–5 road risk and the one-hour ML closure percentage](SCORING.md) are separate. The percentage does not predict the live rating or its individual inputs.
+> **Two angles:** [Scorecard (1–5 rating) and 1-hour predictor (percent chance of closure)](SCORING.md) are two separate angles. The percent chance is not a score and does not predict the scorecard or its inputs.
 
 SFINCS is a flood model. It works out where rain and river water go across the ground, hour by hour. FLOODplain uses it to predict flooding on **whole routes**, not only at the listed crossings. Every road on a route gets a flood prediction from the road height data.
 
