@@ -112,7 +112,7 @@ nav.primary-destinations a[aria-current=page] svg { background: color-mix(in srg
 /* Keep the two time labels aligned even when the route name wraps. */
 .route-pair {
   display: inline-grid;
-  grid-template-columns: auto auto auto;
+  grid-template-columns: auto auto;
   gap: 10px;
   align-items: start;
   font-size: .81rem;

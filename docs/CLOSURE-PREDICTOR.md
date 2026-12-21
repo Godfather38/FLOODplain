@@ -1,6 +1,8 @@
 # One-hour closure model on route cards
 
-The home recommendation and each route screen show "Chances of closure (model): 1 hour". Since
+> **Scoring definitions:** [Live 1–5 road risk and the one-hour ML closure percentage](SCORING.md) are separate. The percentage does not predict the live rating or its individual inputs.
+
+The route cards show **Closure in 1 hour** as a percentage, separate from the live **1–5** risk badge. Since
 December 17, 2026 the figure comes from boosted trees (`public/closure-tree-model.js`, 171 trees,
 57 KB) trained on every county barricade report from 2021 through 2026. The earlier gauge-only
 logistic model (`closure-status-model.js`, fit on 69 hand-picked reports) is no longer shown.
@@ -22,8 +24,7 @@ the radius a crossing reads), inside the box the app queries:
 The browser reads the MRMS files straight from NOAA's public archive (`public/mrms.js` unpacks
 the PNG-packed GRIB2 rows for the box only). Points already Closed are left out; the route figure
 is the chance at least one of the rest is reported Closed within the hour, treating the points as
-separate (it overstates when they close together). Missing radar or no county point on the route
-reads unavailable, never 0%. An official closure still replaces the figure.
+separate (it overstates when they close together). A route without a matched county point uses the highest available mapped crossing score, labeled separately. Missing inputs mean unavailable, never 0%. An official closure still replaces the figure.
 
 ## Mapped crossing coverage
 

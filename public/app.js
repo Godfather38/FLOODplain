@@ -1,5 +1,4 @@
 import { closureGaugeInputs, closureEstimateHtml, closurePercentTile, crossingClosureHtml, crossingClosureModel, loadClosureRadar, routeClosureModel } from './closure-predictor.js?v=dev';
-import { projectedScore, refreshRadar } from './radar.js?v=dev';
 import { routeModelText } from './road-forecast.js?v=dev';
 import {mountDiagnostics} from './diagnostics.js?v=dev';
 import { RISK_COLORS, UNKNOWN_COLOR, installRiskColors } from './semantic-colors.js?v=dev';
@@ -324,9 +323,8 @@ const closureBanner = (routes) => {
 // ---------------- screens ----------------
 // One route in a list: number, name, drive time, the top thing against it, and the model line.
 const routeBadges = r => `<span class="route-pair">
-  <span title="Current rating includes the full forecast peak">Current${badge(r.score)}<small>${r.score ? WORD[Math.floor(r.score)] : 'No data'}</small></span>
+  <span title="Live risk rating includes the available SFINCS forecast peak">Live risk${badge(r.score)}<small>${r.score ? WORD[Math.floor(r.score)] : 'No data'}</small></span>
   ${closurePercentTile(r)}
-  <span>Road risk in 1 hour<span data-hour-score="${esc(r.id)}"></span></span>
 </span>`;
 const routeRow = (r) => { r = typeof r === 'string' ? view.byId[r] : r; return `
         <a class="row" href="#/r/${r.id}">
@@ -900,19 +898,6 @@ function sourcesScreen() {
 }
 
 // ---------------- render ----------------
-function updateRadar() {
-  if (!view) return;
-  const now = Date.now();
-  for (const el of document.querySelectorAll('[data-hour-score]')) {
-    const route = view.byId[el.dataset.hourScore];
-    if (!route) continue;
-    const {score, source} = projectedScore(route, now);
-    const html = badge(score) + '<small>' + esc(source) + '</small>';
-    if (el.innerHTML !== html) el.innerHTML = html;
-    el.setAttribute('aria-label', 'Road risk in 1 hour, ' + (score ?? 'unavailable') + ', ' + source);
-  }
-}
-
 function render() {
   if (!view) return;
   const linkedArea = routeAreaForHash(location.hash, allRoutes);
@@ -952,7 +937,6 @@ function render() {
     if (hero) hero.after(status); else $('#screen').prepend(status);
     updateCheckAge();
   }
-  updateRadar();
   wire(w);
   if (['route', 'stretch'].includes(w.screen)) {
     const tracking = document.createElement('section');
@@ -1085,7 +1069,6 @@ function renderMapRoutes() {
     const r = view.byId[row.dataset.mapRoute];
     if (r) row.querySelector('.text')?.insertAdjacentHTML('beforeend', routeBadges(r));
   }
-  updateRadar();
   root.querySelectorAll('[data-map-area]').forEach((b) => b.addEventListener('click', () => {
     if (b.dataset.mapArea === area) return;
     mapRoute = null; useArea(b.dataset.mapArea); view = compute(data); mapCameraSet = false; render();
@@ -1216,7 +1199,6 @@ let checking = false;
 async function check() {
   if (checking) return;
   checking = true;
-  void refreshRadar(updateRadar);
   $('#refresh').classList.add('spin');
   $('#refresh').disabled = true;
   $('#refresh').setAttribute('aria-label', 'Checking conditions');
@@ -1285,8 +1267,6 @@ async function init() {
   await check();
   setInterval(check, REFRESH_MS);
   setInterval(updateCheckAge, 30000);
-  setInterval(updateRadar, 30000);
-  document.addEventListener("visibilitychange", updateRadar);
   window.addEventListener('offline', updateCheckAge);
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden && (!data || Date.now() - data.now >= REFRESH_MS)) check();

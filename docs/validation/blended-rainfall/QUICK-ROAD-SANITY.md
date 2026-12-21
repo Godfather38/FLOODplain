@@ -1,5 +1,7 @@
 # Requested quick road-risk replay
 
+> **Scoring definitions:** [Live 1–5 road risk and the one-hour ML closure percentage](../../SCORING.md) are separate. The percentage does not predict the live rating or its individual inputs.
+
 Ran once using the original session 6b1d9608-baf0-83ea-925a-56e315abb1bb first-turn commands as the reference. Recovered the scoring operation from test.mjs/compare.mjs/before.mjs; remote temporary scripts were not present locally. Used c1348bb35d3820b4486b37d6d4c2f30ed7768c57 public/logic.js and config.js. Those two files have no diff against b847914. MRMS RadarOnly_QPE_01H was sampled at the same nine ALERT fixture gauge locations; 1/3/6-hour sums and thresholds are unchanged. Reused cached archives where present; downloaded only missing fixtures. Closures, warnings and flows were withheld. No SFINCS run was started.
 
 Scores are out of five; each pair is one hour before / event hour.

@@ -1,5 +1,7 @@
 # SFINCS route prediction
 
+> **Scoring definitions:** [Live 1–5 road risk and the one-hour ML closure percentage](SCORING.md) are separate. The percentage does not predict the live rating or its individual inputs.
+
 SFINCS is a flood model. It works out where rain and river water go across the ground, hour by hour. FLOODplain uses it to predict flooding on **whole routes**, not only at the listed crossings. Every road on a route gets a flood prediction from the road height data.
 
 ## What it does
@@ -115,6 +117,6 @@ Tapping a road in the selected map run compares its own road and water heights f
 Saved runs remain explicitly dated and never alter today's score. Missing road height is never
 replaced by the model cell's mean ground height.
 
-## Hour by hour
+## Hour by hour: water depth only
 
-The best-route card and every route screen show the same forecast one hour at a time (`public/outlook.js`): the deepest modeled water over that route's road in each coming hour, from the model the route's rating came from. Its deepest hour is the depth the rating already reports. An hour with no model value says "No data", never "Dry". River gauges, rain gauges and closures are live readings with no forecast, so the strip leaves them out and says so. The strip is kept off the forecast object the alert service also computes, so the app and the service still produce identical forecasts.
+This outlook is water depth, not a future 1–5 rating or the ML closure percentage. The best-route card and every route screen show the same forecast one hour at a time (`public/outlook.js`): the deepest modeled water over that route's road in each coming hour, from the model the route's rating came from. Its deepest hour is the depth the rating already reports. An hour with no model value says "No data", never "Dry". River gauges, rain gauges and closures are live readings with no forecast, so the strip leaves them out and says so. The strip is kept off the forecast object the alert service also computes, so the app and the service still produce identical forecasts.

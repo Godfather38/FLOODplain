@@ -1,5 +1,7 @@
 # The flood map: what it is, what it can do, and what it can't
 
+> **Scoring definitions:** [Live 1–5 road risk and the one-hour ML closure percentage](SCORING.md) are separate. The percentage does not predict the live rating or its individual inputs.
+
 Written Nov 3, 2026. This is a hobby project that runs on free services (GitHub Pages, free GitHub
 Actions runners and public data). This page sets realistic expectations and records what exists.
 Keep it current when the map changes.

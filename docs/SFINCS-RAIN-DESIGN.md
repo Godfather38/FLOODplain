@@ -1,5 +1,7 @@
 # Proposed SFINCS rainfall inputs
 
+> **Scoring definitions:** [Live 1–5 road risk and the one-hour ML closure percentage](SCORING.md) are separate. The percentage does not predict the live rating or its individual inputs.
+
 Design only. Keep the existing model as the control. Run the new inputs separately until the comparison is complete.
 
 ## Current operation

@@ -1,5 +1,7 @@
 # Getting permission for sensors
 
+> **Scoring definitions:** [Live 1–5 road risk and the one-hour ML closure percentage](SCORING.md) are separate. The percentage does not predict the live rating or its individual inputs.
+
 ## Where sensors would go, and who says yes
 | Spot | Why a sensor | Whose land | Who to ask |
 |---|---|---|---|
