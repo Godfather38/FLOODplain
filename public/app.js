@@ -1,4 +1,4 @@
-import { closureGaugeInputs, closureEstimateHtml, loadClosureRadar, routeClosureModel } from './closure-predictor.js?v=dev';
+import { closureGaugeInputs, closureEstimateHtml, crossingClosureHtml, crossingClosureModel, loadClosureRadar, routeClosureModel } from './closure-predictor.js?v=dev';
 import { projectedScore, refreshRadar } from './radar.js?v=dev';
 import { routeModelText } from './road-forecast.js?v=dev';
 import {mountDiagnostics} from './diagnostics.js?v=dev';
@@ -252,7 +252,11 @@ function compute(d) {
   try { handModel?.applyHand(fpResults, d.hand); } catch { /* ratings stand without it */ }
   const featureOf = Object.fromEntries(routeFeatures.map((f) => [f.properties.id, f]));
   const closureModel = (r) => { try { return routeClosureModel(featureOf[r.id], FAILURE_POINTS, d, { radiusM: cfg.CLOSURE_RADIUS_M }); } catch { return { status: 'unavailable', hour: null, points: [] }; } };
-  const rated = rateRoutes(routeFeatures, fpResults, FAILURE_POINTS, { closures: d.closures, radiusM: cfg.CLOSURE_RADIUS_M, roadEvents: d.roadEvents, now: d.now }).map((r) => ({ ...r, closureModel: closureModel(r) })).map((r) => addSfincs(r, d)).map((r) => { const score = routeScore(r); return { ...r, score: score == null ? score : Math.max(score, ...r.points.map((p) => pointScore(p) ?? 1)) }; });
+  const crossingClosures = Object.fromEntries(FAILURE_POINTS.map(fp => [fp.id, crossingClosureModel(fp, { ...d, now: Date.now() }, {
+    radiusM: cfg.CLOSURE_RADIUS_M,
+    officialClosed: (fpResults[fp.id]?.checks ?? []).some(c => c.src === 'county' && c.level === 'danger'),
+  })]));
+  const rated = rateRoutes(routeFeatures, fpResults, FAILURE_POINTS, { closures: d.closures, radiusM: cfg.CLOSURE_RADIUS_M, roadEvents: d.roadEvents, now: d.now }).map((r) => ({ ...r, closureModel: closureModel(r), crossingClosure: FAILURE_POINTS.filter(fp => fp.routes.includes(r.id)).map(fp => crossingClosures[fp.id]).filter(x => x?.status === 'estimated').sort((a, b) => b.high - a.high)[0] })).map((r) => addSfincs(r, d)).map((r) => { const score = routeScore(r); return { ...r, score: score == null ? score : Math.max(score, ...r.points.map((p) => pointScore(p) ?? 1)) }; });
   const nwsQuiet = Array.isArray(d.nws) && !d.nws.some((a) => /flood/i.test(a.event));
   const underpasses = UNDERPASSES.map((up) => ({ ...up, result: rateFailurePoint(up, d, cfg) }));
   // Readable times and names for the screen; alerts keep the source wording.
@@ -264,7 +268,7 @@ function compute(d) {
   const repeated = (lon, lat) => closedPoints.some((c) => Math.hypot((c.lon - lon) * 94000, (c.lat - lat) * 110574) <= 15);
   for (const e of closedEvents) if (!e.type.includes('LINE')) for (const part of e.parts) for (const [lon, lat] of part) if (!repeated(lon, lat)) closedPoints.push({ lat, lon, title: `Closed: ${e.headline.trim()}` });
   const closedLines = closedEvents.filter((e) => e.type.includes('LINE')).flatMap((e) => e.parts.map((part) => ({ title: `Closed: ${e.headline.trim()}`, coords: part.map(([lon, lat]) => [lat, lon]) })));
-  return { closedPoints, closedLines, fpResults, underpasses, rated, rec: recommend(rated), nwsQuiet, byId: Object.fromEntries(rated.map((r) => [r.id, r])) };
+  return { closedPoints, closedLines, fpResults, crossingClosures, underpasses, rated, rec: recommend(rated), nwsQuiet, byId: Object.fromEntries(rated.map((r) => [r.id, r])) };
 }
 
 // Screens are addressed by the URL hash so the phone's back button works:
@@ -493,6 +497,7 @@ function stretchScreen(rid, fpId) {
   return `
     <div class="summary">${badgeWithWord(s)}<div><p>${esc(['bridge','river'].includes(fp.kind)?(p.checks.some(c=>c.src==='county'&&c.level==='danger')?p.why:'Bridge forecast & current reports'):p.why === p.checks[0]?.why && p.checks[0]?.src === 'hand' ? 'The HAND model estimates water here. It can\'t say what the road is like; look as you go.' : p.level === 'ok' && p.checks[0]?.some ? handModel.CALM_WITH_FLOW : crossingLead(p) ?? LEVEL_SENTENCE[p.level])}</p><p class="where">${esc(fp.name)}, ${esc(fp.where)}.</p></div></div>
     ${bridgeEvidencePlaceholder(fp)}
+    ${crossingClosureHtml(view.crossingClosures[fpId])}
     <h3 class="section">What each source says</h3>
     <div class="list">
       ${p.checks.map((c, i) => {

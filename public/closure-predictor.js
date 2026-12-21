@@ -80,7 +80,7 @@ export function closurePointFeatures(c, { radar, closures = [], closureFlows = {
     flash_crest_near: crestNow, flash_crest_rise: crestNow - near3(c1, c), flash_ffg_near: near3(radar.ffg[0], c),
     gauge_flow: pair.length ? Math.log1p(Math.max(...pair.map((f) => f.cfs))) : NaN,
     gauge_rise: pair.length ? Math.log1p(Math.max(0, ...pair.map((f) => f.rate))) : NaN,
-    caution_now: own === 1 ? 1 : 0, box_closed_now: boxClosed, box_caution_now: boxCaution,
+    caution_now: c.modelCaution ?? (own === 1 ? 1 : 0), box_closed_now: boxClosed, box_caution_now: boxCaution,
     monsoon: month >= 6 && month <= 10 ? 1 : 0,
   };
   return trees.features.map((f) => x[f]);
@@ -116,6 +116,41 @@ export function routeClosureModel(feature, fps, data, { radiusM = 0, now = data?
   return { status: 'estimated', hour: 1 - points.reduce((keep, q) => keep * (1 - q.p), 1), points: points.sort((a, b) => b.p - a.p) };
 }
 
+// Score the physical crossing even when no county barricade is listed there.
+// Evaluate both values of an unknown caution flag instead of assuming Open.
+// These are point-model outputs, not a locally validated road-closure probability.
+export function crossingClosureModel(fp, data, { radiusM = 0, officialClosed = false } = {}) {
+  if (officialClosed) return { status: 'closed' };
+  const { closureRadar: radar, now } = data;
+  if (radar?.status !== 'ok' || !Number.isFinite(now) || !inBox(fp, trees.box)
+    || radar.time > now || now - radar.time > RADAR_STALE_MS
+    || !Array.isArray(data.closures)) return { status: 'unavailable' };
+  const closures = data.closures.filter(c => c.statusKnown !== false && Number.isFinite(c.lat) && Number.isFinite(c.lon));
+  const known = closures.filter(c => Math.hypot((fp.lon - c.lon) * 94000, (fp.lat - c.lat) * 110574) <= radiusM);
+  const reported = known.length ? [known.some(c => closureStatusClass(c.status) === 1) ? 1 : 0] : [0, 1];
+  const config = { ...data, radar, closures, now };
+  const scores = reported.map(modelCaution => {
+    const features = closurePointFeatures({ ...fp, modelCaution }, config);
+    return [features[0], features[2], features[4]].some(Number.isFinite) ? closureTreeProbability(features) : NaN;
+  });
+  if (!scores.every(Number.isFinite)) return { status: 'unavailable' };
+  return { status: 'estimated', location: fp.short ?? fp.name, id: fp.id,
+    low: Math.min(...scores), high: Math.max(...scores), unlisted: !known.length };
+}
+
+export function crossingClosureHtml(score, routeFallback = false) {
+  if (!score || score.status === 'unavailable') return '<p class="closure-estimate-line">Crossing closure model (1 hour): unavailable</p>';
+  if (score.status === 'closed') return '<p class="closure-estimate-line">Official closure reported at this crossing.</p>';
+  const a = percent(score.low), b = percent(score.high);
+  return '<div class="closure-estimate"><p class="closure-estimate-line">'
+    + (routeFallback ? 'Highest crossing score (' + esc(score.location) + ', 1 hour): ' : 'Crossing closure model (1 hour): ')
+    + (a === b ? a : a + ' to ' + b) + '</p>'
+    + '<details class="closure-estimate-info"><summary>About this estimate</summary><p>'
+    + 'Experimental model score from radar and river readings at the mapped crossing. '
+    + (score.unlisted ? 'No matched county report; the model checks both values of the caution input. ' : '')
+    + 'Not validated as a closure probability here and not a road-clearance report.</p></details></div>';
+}
+
 export function routeClosureEstimate(route, data, now = Date.now()) {
   if (route?.points && routeClosures(route).length) return {status:'closed',hour:null,today:null};
   const m = route?.closureModel;
@@ -125,6 +160,9 @@ export function routeClosureEstimate(route, data, now = Date.now()) {
 const percent = (p) => (p < 0.01 ? 'under 1%' : (p * 100).toFixed(0) + '%');
 export function closureEstimateHtml(route, data, now = Date.now()) {
   const estimate = routeClosureEstimate(route,data,now);
+  if (estimate.status === 'unavailable' && route?.crossingClosure?.status === 'estimated') {
+    return crossingClosureHtml(route.crossingClosure, true);
+  }
   const value = estimate.hour == null ? 'unavailable' : percent(estimate.hour);
   const line = estimate.status === 'closed'
     ? 'Official closure reported. Closure model: 1 hour unavailable.'
