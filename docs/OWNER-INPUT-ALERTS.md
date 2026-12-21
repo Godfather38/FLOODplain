@@ -1,5 +1,7 @@
 # Experimental owner input alerts
 
+> **Scoring definitions:** [Live 1–5 road risk and the one-hour ML closure percentage](SCORING.md) are separate. The percentage does not predict the live rating or its individual inputs.
+
 Owner alerts compare fetched inputs with the configured inventory; they do not use crossing confidence, numerical ratings, `evidenceAvailable`, or lack of local instrumentation as outage criteria. No UI or rating behavior changes.
 
 ## Expected inputs

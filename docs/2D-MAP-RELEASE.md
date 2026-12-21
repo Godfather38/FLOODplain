@@ -1,5 +1,7 @@
 # Existing-product 2D release
 
+> **Scoring definitions:** [Live 1–5 road risk and the one-hour ML closure percentage](SCORING.md) are separate. The percentage does not predict the live rating or its individual inputs.
+
 Base: production rollback 463a510. Experimental only; no main merge or production deployment is authorized.
 
 ## Acceptance checklist

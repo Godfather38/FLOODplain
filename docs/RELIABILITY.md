@@ -1,5 +1,7 @@
 # Reliability and backend
 
+> **Scoring definitions:** [Live 1–5 road risk and the one-hour ML closure percentage](SCORING.md) are separate. The percentage does not predict the live rating or its individual inputs.
+
 ## Feeds
 
 The app makes one request to the alert service, `?feed=all`, for gauges, rain, TransView events and driver reports. Each has its own fallback:

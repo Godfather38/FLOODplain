@@ -1,5 +1,7 @@
 # Estimated flood extent from NOAA HAND data
 
+> **Scoring definitions:** [Live 1–5 road risk and the one-hour ML closure percentage](SCORING.md) are separate. The percentage does not predict the live rating or its individual inputs.
+
 On the branch `feature/hand-inundation`, which starts from `main`. PR #7 is open and not merged.
 
 HAND means Height Above Nearest Drainage: how far each piece of land sits above the stream it drains to. NOAA has already computed this, along with catchments (the land draining to each stretch of stream) and rating curves (the water level expected at a given flow). This layer reuses those files. It takes a forecast flow, looks up the water level, and marks land lower than that level as estimated to be wet.

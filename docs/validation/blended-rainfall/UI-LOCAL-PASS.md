@@ -1,12 +1,14 @@
 # Local UI pass
 
+> **Scoring definitions:** [Live 1–5 road risk and the one-hour ML closure percentage](../../SCORING.md) are separate. The percentage does not predict the live rating or its individual inputs.
+
 Base: 89ea1e849b5ed154b036b790f9389a8092f491bb. Local experiment only. No push, deployment, main merge, solver run, test harness or paid service.
 
-Already present: Current / In 1 hour on road cards; live radar forecast feed; fresh future model-frame interpolation; stale/missing forecast rejection; no second radar contribution when the hydraulic forecast includes radar rainfall. These are reused. Experimental new local-motion output has not been published to the live feed by this UI change.
+At the time of this historical preview: Current / In 1 hour projected risk on road cards; live radar forecast feed; fresh future model-frame interpolation; stale/missing forecast rejection; no second radar contribution when the hydraulic forecast includes radar rainfall. These are reused. Experimental new local-motion output has not been published to the live feed by this UI change.
 
 Added: one default-off Observed radar (latest) switch inside the existing layer picker. Real RainViewer past-radar tiles sit below model overlays and road indicators, with no pointer capture. Source credit and composite time are shown. Individual scan times vary; the composite timestamp is not claimed as an exact radar scan time. No slider, playback, separate view or product server. Stale/missing tiles are removed. Latest radar is hidden on saved scenarios, terrain detail and 3D, independent of model time. Existing layer defaults remain unchanged.
 
-Official closures keep score 5 on both cards. In 1 hour states that no reopening forecast is available.
+In the historical preview, official closures held projected and live risk at 5. The current UI keeps the existing official-closure handling in live risk and does not use an ML percentage to project reopening.
 
 Map tab draws the complete existing route/crossing collection for both Avra Valley and Picture Rocks, regardless of area mode. Routes page still uses its existing selected-area collection and live calculations. Map crossing numbers use the selected model frame's existing road/deck comparisons and existing score thresholds; missing coverage/road elevation is unknown. Existing bridge deck samples are retained. No live score is substituted for missing historic model output. Scenario changes and frame changes refresh map markers. Map fit includes both regions.
 
