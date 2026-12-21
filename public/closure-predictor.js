@@ -158,24 +158,42 @@ export function routeClosureEstimate(route, data, now = Date.now()) {
 }
 
 const percent = (p) => (p < 0.01 ? 'under 1%' : (p * 100).toFixed(0) + '%');
-// The adjacent 1–5 road-risk badge consumes a different feed. This tile
-// renders the trained closure model, never that badge's forecast status.
+// The "Closure in 1 hour" tile on every route card: the one-hour closure predictor's
+// percentage. It is the trained ML model (closureTreeProbability, fed by NOAA MRMS radar rain and
+// FLASH, the two nearest USGS gauges and the county list). It is not the 1–5 Live risk badge next
+// to it and not the SFINCS road forecast; neither feeds it. docs/CLOSURE-PREDICTOR.md.
+//
+// What it shows, in order:
+//   Closed     an official county closure is on the route; the model is not shown over it.
+//   NN%        the route's ML estimate from the county barricade points it uses.
+//   NN%        the highest mapped-crossing score, labeled so, when no county point applies.
+//   Loading    the page hasn't read NOAA's radar and FLASH files yet (first seconds, each refresh).
+//   Unavailable, with the reason: the NOAA files didn't load, they are over 30 minutes old, or
+//              nothing on the route can be scored. Missing inputs never read as 0%.
 export function closurePercentTile(route, data, now = Date.now()) {
+  const radar = data?.closureRadar;
   const estimate = routeClosureEstimate(route, data, now);
-  const until = (data?.closureRadar?.time ?? NaN) + RADAR_STALE_MS;
-  const fresh = data?.closureRadar?.status === 'ok' && Number.isFinite(until) && now <= until && now >= data.closureRadar.time;
+  const until = (radar?.time ?? NaN) + RADAR_STALE_MS;
+  const fresh = radar?.status === 'ok' && Number.isFinite(until) && now <= until && now >= radar.time;
   const crossing = route?.crossingClosure;
-  let value = 'Unavailable', note = 'No model estimate';
+  let value = 'Unavailable', note = 'Nothing on this route to score';
   if (estimate.status === 'closed') {
     value = 'Closed'; note = 'Official report';
-  } else if (fresh && estimate.status === 'estimated') {
+  } else if (!radar) {
+    value = 'Loading'; note = 'Reading NOAA radar';
+  } else if (radar.status !== 'ok') {
+    note = 'NOAA radar files did not load';
+  } else if (!fresh) {
+    note = 'NOAA radar over 30 min old';
+  } else if (estimate.status === 'estimated') {
     value = percent(estimate.hour); note = 'ML estimate';
-  } else if (fresh && crossing?.status === 'estimated') {
+  } else if (crossing?.status === 'estimated') {
     const low = percent(crossing.low), high = percent(crossing.high);
     value = low === high ? low : low + ' to ' + high;
     note = 'Highest crossing score';
   }
-  const expiry = fresh && value !== 'Unavailable' && value !== 'Closed' ? ' data-live-closure-until="' + until + '" data-closure-route="' + esc(route.id) + '"' : '';
+  // A shown percentage expires with its radar: updateCheckAge() redraws the tile after `until`.
+  const expiry = fresh && !['Unavailable', 'Closed', 'Loading'].includes(value) ? ' data-live-closure-until="' + until + '" data-closure-route="' + esc(route.id) + '"' : '';
   return '<span' + expiry + ' aria-label="Closure in 1 hour, ' + esc(value + ', ' + note)
     + '">Closure in 1 hour<strong>' + esc(value) + '</strong><small>' + esc(note) + '</small></span>';
 }
