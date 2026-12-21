@@ -1,6 +1,7 @@
 import unittest
 from unittest.mock import patch
-from radar import UTC, datetime, forecast, latest, np, shift
+from urllib.error import HTTPError
+from radar import UTC, datetime, forecast, latest, live, np, shift
 
 
 class RadarTest(unittest.TestCase):
@@ -37,6 +38,16 @@ class RadarTest(unittest.TestCase):
             self.assertEqual(latest(self.now), self.now)
             with self.assertRaises(ValueError):
                 latest(self.now.replace(hour=8))
+
+
+    def test_missing_ncep_file_reads_s3_copy(self):
+        def fake(url):
+            if 'mrms.ncep' in url:
+                raise HTTPError(url, 404, 'Not Found', None, None)
+            return url.encode()
+        with patch('radar.download', side_effect=fake):
+            self.assertIn(b'noaa-mrms-pds.s3.amazonaws.com/CONUS/PrecipRate_00.00/20210817/'
+                          b'MRMS_PrecipRate_00.00_20210817-071000', live(self.now))
 
 
 if __name__ == '__main__':

@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import sys
 from urllib.request import urlopen
 
 import eccodes as ec
@@ -38,11 +39,32 @@ def latest_sequence(now):
     raise ValueError("No fresh equally spaced MRMS scan sequence is available")
 
 
-def latest(now):
+def candidates(now):
+    """Every fresh scan with scans 8 and 16 minutes before it in NOAA's listing, newest first."""
     names = re.findall(rb'MRMS_PrecipRate_00\.00_(\d{8}-\d{6})\.grib2\.gz', download(BASE))
     times = {datetime.strptime(n.decode(), STAMP).replace(tzinfo=UTC) for n in names}
-    return max(t for t in times if timedelta() <= now-t <= timedelta(minutes=12)
-               and t-STEP in times and t-2*STEP in times)
+    found = sorted((t for t in times if timedelta() <= now-t <= timedelta(minutes=12)
+                    and t-STEP in times and t-2*STEP in times), reverse=True)
+    if not found:
+        raise ValueError('No fresh MRMS scan sequence is available')
+    return found
+
+
+def latest(now):
+    return candidates(now)[0]
+
+
+S3 = 'https://noaa-mrms-pds.s3.amazonaws.com/CONUS/PrecipRate_00.00/'
+
+
+def live(t):
+    """One live scan. NOAA's listing can name a file it no longer serves (HTTP 404), so a
+    file NCEP won't hand over is read from NOAA's public S3 copy of the same file."""
+    name = 'MRMS_PrecipRate_00.00_'+t.strftime(STAMP)+'.grib2.gz'
+    try:
+        return download(BASE+name)
+    except OSError:
+        return download(S3+t.strftime('%Y%m%d/')+name)
 
 
 def decode(blob, t):
@@ -139,8 +161,17 @@ if __name__ == '__main__':
     if args.replay:
         radar = run(datetime.strptime(args.replay, STAMP).replace(tzinfo=UTC), archive)
     else:
-        radar = run(latest(datetime.now(UTC)), lambda t: download(
-            BASE+'MRMS_PrecipRate_00.00_'+t.strftime(STAMP)+'.grib2.gz'))
+        # Newest complete sequence first; if a file is missing on both hosts, fall back to the
+        # next newest sequence instead of failing the run.
+        for t in candidates(datetime.now(UTC)):
+            try:
+                radar = run(t, live)
+                break
+            except OSError as error:
+                print(f'Radar scan {t:%Y-%m-%d %H:%M:%S}Z unavailable ({error}); trying an older one',
+                      file=sys.stderr)
+        else:
+            raise RuntimeError('No fresh MRMS scan sequence could be downloaded')
         if datetime.now(UTC)-datetime.fromisoformat(radar['scan']) > timedelta(minutes=15):
             raise RuntimeError('Radar expired during processing')
     print(json.dumps(radar, allow_nan=False))
