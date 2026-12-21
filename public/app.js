@@ -324,7 +324,7 @@ const closureBanner = (routes) => {
 // One route in a list: number, name, drive time, the top thing against it, and the model line.
 const routeBadges = r => `<span class="route-pair">
   <span title="Live risk rating includes the available SFINCS forecast peak">Live risk${badge(r.score)}<small>${r.score ? WORD[Math.floor(r.score)] : 'No data'}</small></span>
-  ${closurePercentTile(r)}
+  ${closurePercentTile(r, data)}
 </span>`;
 const routeRow = (r) => { r = typeof r === 'string' ? view.byId[r] : r; return `
         <a class="row" href="#/r/${r.id}">
@@ -956,7 +956,14 @@ function subtitle() {
 }
 function updateCheckAge() {
   const el = $('#check-age');
-  if (el && data) el.textContent = checkAge(data.now, Date.now(), navigator.onLine);
+  const now = Date.now();
+  if (el && data) el.textContent = checkAge(data.now, now, navigator.onLine);
+  for (const tile of document.querySelectorAll('[data-live-closure-until]')) {
+    if (now > Number(tile.dataset.liveClosureUntil)) {
+      const route = view?.byId[tile.dataset.closureRoute];
+      if (route) tile.outerHTML = closurePercentTile(route, data, now);
+    }
+  }
 }
 function wire(w) {
   document.querySelectorAll('.bridge-evidence > summary').forEach(summary=>summary.addEventListener('click',event=>{

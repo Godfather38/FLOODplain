@@ -160,20 +160,23 @@ export function routeClosureEstimate(route, data, now = Date.now()) {
 const percent = (p) => (p < 0.01 ? 'under 1%' : (p * 100).toFixed(0) + '%');
 // The adjacent 1–5 road-risk badge consumes a different feed. This tile
 // renders the trained closure model, never that badge's forecast status.
-export function closurePercentTile(route) {
-  const estimate = routeClosureEstimate(route);
+export function closurePercentTile(route, data, now = Date.now()) {
+  const estimate = routeClosureEstimate(route, data, now);
+  const until = (data?.closureRadar?.time ?? NaN) + RADAR_STALE_MS;
+  const fresh = data?.closureRadar?.status === 'ok' && Number.isFinite(until) && now <= until && now >= data.closureRadar.time;
   const crossing = route?.crossingClosure;
   let value = 'Unavailable', note = 'No model estimate';
   if (estimate.status === 'closed') {
     value = 'Closed'; note = 'Official report';
-  } else if (estimate.status === 'estimated') {
+  } else if (fresh && estimate.status === 'estimated') {
     value = percent(estimate.hour); note = 'ML estimate';
-  } else if (crossing?.status === 'estimated') {
+  } else if (fresh && crossing?.status === 'estimated') {
     const low = percent(crossing.low), high = percent(crossing.high);
     value = low === high ? low : low + ' to ' + high;
     note = 'Highest crossing score';
   }
-  return '<span aria-label="Closure in 1 hour, ' + esc(value + ', ' + note)
+  const expiry = fresh && value !== 'Unavailable' && value !== 'Closed' ? ' data-live-closure-until="' + until + '" data-closure-route="' + esc(route.id) + '"' : '';
+  return '<span' + expiry + ' aria-label="Closure in 1 hour, ' + esc(value + ', ' + note)
     + '">Closure in 1 hour<strong>' + esc(value) + '</strong><small>' + esc(note) + '</small></span>';
 }
 
