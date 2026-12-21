@@ -221,8 +221,10 @@ async function refreshSfincs() {
   view = compute(data);
   if (!['report', 'alerts'].includes(where().screen)) render();
 }
-// Radar rain and FLASH grids for the one-hour closure model, read from NOAA's MRMS archive after
-// the first screen. Until they arrive, or if they don't, the estimate reads unavailable.
+// NOAA MRMS radar rain and FLASH grids for the one-hour closure predictor (the "Closure in 1 hour"
+// percentage), read from NOAA's public archive after the first screen and again on every check.
+// Until they arrive the tile reads Loading; if they fail or pass 30 minutes old it reads
+// Unavailable with that reason. This never touches the 1–5 Live risk or the SFINCS forecast.
 let closureRadarRun = 0;
 async function refreshClosureRadar() {
   const run = ++closureRadarRun;

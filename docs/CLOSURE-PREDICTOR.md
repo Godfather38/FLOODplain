@@ -1,11 +1,17 @@
-# One-hour closure model on route cards
+# One-hour closure predictor ("Closure in 1 hour")
 
-> **Scoring definitions:** [Live 1–5 road risk and the one-hour ML closure percentage](SCORING.md) are separate. The percentage does not predict the live rating or its individual inputs.
+> **Two numbers per route card:** the 1–5 **Live risk** and this **Closure in 1 hour** percentage are separate models. [SCORING.md](SCORING.md) lists every state the tile can show and what each means.
 
-The route cards show **Closure in 1 hour** as a percentage, separate from the live **1–5** risk badge. Since
-December 17, 2026 the figure comes from boosted trees (`public/closure-tree-model.js`, 171 trees,
-57 KB) trained on every county barricade report from 2021 through 2026. The earlier gauge-only
-logistic model (`closure-status-model.js`, fit on 69 hand-picked reports) is no longer shown.
+The **Closure in 1 hour** tile on each route card is the chance that the county reports one of the
+route's barricade points Closed within the next 60 minutes. Since December 17, 2026 it comes from
+boosted trees (`public/closure-tree-model.js`, 171 trees, 57 KB) trained on every county barricade
+report from 2021 through 2026, scored in the browser by `public/closure-predictor.js`. The earlier
+gauge-only logistic model (`closure-status-model.js`, fit on 69 hand-picked reports) is kept for
+reference and is not shown.
+
+It does not read SFINCS, HAND or the 1–5 rating, and it never changes routing, the rating, texts
+or alerts. Until the NOAA files have loaded the tile reads **Loading**; when it can't score it
+reads **Unavailable** with the reason, never 0%.
 
 ## What it reads
 
