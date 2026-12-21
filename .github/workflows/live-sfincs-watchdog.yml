@@ -1,4 +1,6 @@
 name: Keep the live SFINCS chain running
+# Label: this is the live SFINCS water model (the 3D map and road forecast). It is NOT the
+# scorecard (1-5 rating) and NOT the 1-hour predictor (percent chance of closure in the next hour).
 # The hourly live model (live-sfincs.yml on experiment/live-sfincs) keeps itself going: each job
 # starts the next one as its last step. If a job dies before that step (the hosted runner lost
 # contact on Dec 19, 2026), nothing starts the next one, the live model goes stale and "Check the
@@ -7,9 +9,10 @@ name: Keep the live SFINCS chain running
 # default branch, so the watchdog lives here. It only reads runs and starts that one workflow.
 on:
   workflow_dispatch:
-  # Best effort: GitHub's scheduler often runs late.
+  # Best effort: GitHub's scheduler often runs late. Hourly, so a dead chain misses at most about
+  # one hourly publish instead of two or more (it was every 2 hours).
   schedule:
-    - cron: '41 */2 * * *'
+    - cron: '41 * * * *'
 permissions:
   actions: write
   contents: read
