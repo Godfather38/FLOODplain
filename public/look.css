@@ -165,6 +165,18 @@ nav.primary-destinations a[aria-current=page] svg { background: var(--primary); 
 .route-pair strong { min-height: 40px; display: grid; place-items: center; font-size: 1rem; }
 .route-pair small { color: var(--muted); font-size: .75rem; font-weight: 500; max-width: 6.4em; }
 .route-pair .badge { width: 40px; height: 40px; font-size: 1.1rem; }
+
+/* Routes only. Lead with the live score and keep the adjacent probability readable. */
+#screen:has(.hero-top .route-pair) {
+  & .route-pair > span { padding-inline: 7px; }
+  & .route-pair [data-angle="scorecard"] { font-size: .9375rem; font-weight: 700; }
+  & .route-pair .badge { width: 48px; height: 48px; font-size: 1.375rem; }
+  & .route-pair [data-angle="scorecard"] small { font-size: .875rem; color: var(--on); font-weight: 600; }
+  & .route-pair [data-angle="one-hour-predictor"] { font-weight: 500; color: var(--muted); }
+  & .route-pair strong { min-height: 48px; font-weight: 600; color: var(--on); }
+  & .hero .closure-estimate-line { font-weight: 400; }
+}
+
 @media (max-width: 520px) {
   .hero { padding: 16px; }
   .hero-top .route-pair, .row > .route-pair { width: 100%; grid-template-columns: 1fr 1fr; }

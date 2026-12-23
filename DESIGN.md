@@ -10,6 +10,6 @@ The first decision is which road to take between Avra Valley or Picture Rocks an
 
 - In public/look.css, use #f4f2ec behind white cards, #1a1c1e for ink, #54524c for secondary text and #0f5cc0 for actions. Dark mode uses the existing surface and ink variables. Reserve the risk scale for actual scores and warnings.
 - Keep the recommendation first. Use 32px equivalent bold type for its road name and 20px for alternate road names at the default text size. Keep supporting text readable and wrapping.
-- Compare Live risk and Closure in 1 hour in separate columns with tabular figures and a divider. Keep their units, labels, unavailable states and supporting evidence intact. On narrow phones give the pair its own row.
+- On Routes, lead with the 48px Live risk badge and its risk word. Keep the one-hour closure percentage adjacent in supporting type. Display both measures in separate columns with tabular figures and a divider. Keep their units, labels, unavailable states and supporting evidence intact. On narrow phones give the pair its own row.
 - Use a 16px card radius, 12px paired readouts and pill actions. Separate lists with thin rules. Use strong ink for the selected area and blue for navigation and route selection.
 - Keep map controls on the existing panel and sheet. Preserve the map viewport, zoom, crossing symbols, radar, layer keys and simulator controls. Panel selection is independent of hazard color.
