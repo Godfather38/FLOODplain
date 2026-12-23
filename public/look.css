@@ -100,11 +100,18 @@ nav.primary-destinations a[aria-current=page] svg { background: var(--primary); 
   .bottom-bar { bottom: calc(64px + env(safe-area-inset-bottom)); }
 }
 @media (min-width: 900px) {
+  /* The centered Map nav otherwise shrinks to half the viewport and wraps over Scenarios. */
+  html body.mapp-on nav.primary-destinations { width: max-content; }
+
   nav.primary-destinations { height: auto; min-height: 0; padding: 6px 16px; gap: 4px; }
   nav.primary-destinations a, html body.mapp-on nav.primary-destinations a { flex: none; flex-direction: row; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 20px; font-size: .9375rem; }
   nav.primary-destinations a svg { width: 20px; height: 20px; padding: 0; border-radius: 0; background: none !important; }
   nav.primary-destinations a[aria-current=page] { background: var(--primary); color: var(--on-primary); }
   nav.primary-destinations a:hover:not([aria-current=page]) { background: var(--surface-2); color: var(--on); }
+}
+
+@media (min-width: 900px) and (max-width: 1024px) {
+  html body.mapp-on nav.primary-destinations a { padding-inline: 10px; }
 }
 
 /* hour by hour */
