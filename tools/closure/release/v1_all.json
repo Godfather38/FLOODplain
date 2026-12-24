@@ -1,0 +1,174 @@
+{
+  "model_sha256": "cc828fc720cd489ce15d931ea61f0d59f7e1cee6fb05635fef4f0dc8b5f84116",
+  "cutoff": 0.0008185309980277522,
+  "dates": 247,
+  "issue_hours": 5928,
+  "pooled": {
+    "rows": 2833834,
+    "closures": 365,
+    "hits": 314,
+    "missed": 51,
+    "warning_days": 11873,
+    "false_days": 11536,
+    "ap": 0.028474518961693798,
+    "expected": 350.6658171459445,
+    "brier": 0.0001266490554311373
+  },
+  "by_year": {
+    "2025": {
+      "rows": 1208143,
+      "closures": 67,
+      "hits": 54,
+      "missed": 13,
+      "warning_days": 3616,
+      "false_days": 3557,
+      "ap": 0.03865004714630934,
+      "expected": 92.30362994475426,
+      "brier": 5.492597955944125e-05
+    },
+    "2026": {
+      "rows": 1625691,
+      "closures": 298,
+      "hits": 260,
+      "missed": 38,
+      "warning_days": 8257,
+      "false_days": 7979,
+      "ap": 0.030019703909504928,
+      "expected": 258.3621872011903,
+      "brier": 0.00017995053280467168
+    }
+  },
+  "earlier": {
+    "rows": 2536372,
+    "closures": 297,
+    "hits": 255,
+    "missed": 42,
+    "warning_days": 10000,
+    "false_days": 9726,
+    "ap": 0.03173806622126627,
+    "expected": 275.14562064522545,
+    "brier": 0.00011506482547168468
+  },
+  "autumn": {
+    "rows": 297462,
+    "closures": 68,
+    "hits": 59,
+    "missed": 9,
+    "warning_days": 1873,
+    "false_days": 1810,
+    "ap": 0.026466777447921266,
+    "expected": 75.52019650071915,
+    "brier": 0.00022542441668977473
+  },
+  "eligibility": {
+    "2021": {
+      "eligible": 186,
+      "already_closed": 10,
+      "same_point_hour": 4,
+      "no_prior_site": 16
+    },
+    "2022": {
+      "eligible": 117,
+      "same_point_hour": 10,
+      "already_closed": 7,
+      "no_prior_site": 22
+    },
+    "2023": {
+      "eligible": 88,
+      "same_point_hour": 5,
+      "already_closed": 4,
+      "no_prior_site": 3
+    },
+    "2024": {
+      "eligible": 52,
+      "same_point_hour": 1,
+      "no_prior_site": 9
+    },
+    "2025": {
+      "eligible": 67,
+      "same_point_hour": 2,
+      "already_closed": 5,
+      "no_prior_site": 17
+    },
+    "2026": {
+      "eligible": 298,
+      "same_point_hour": 7,
+      "already_closed": 12,
+      "no_prior_site": 19
+    }
+  },
+  "development_cut": {
+    "cutoff": 0.000800688411313135,
+    "rows": 2833834,
+    "closures": 365,
+    "hits": 315,
+    "missed": 50,
+    "warning_days": 12022,
+    "false_days": 11685,
+    "ap": 0.028474518961693798,
+    "expected": 350.6658171459445,
+    "brier": 0.0001266490554311373
+  },
+  "original_cut": {
+    "cutoff": 0.0036146585249464784,
+    "rows": 2833834,
+    "closures": 365,
+    "hits": 263,
+    "missed": 102,
+    "warning_days": 5067,
+    "false_days": 4771,
+    "ap": 0.028474518961693798,
+    "expected": 350.6658171459445,
+    "brier": 0.0001266490554311373
+  },
+  "posted_15": {
+    "rows": 2833750,
+    "closures": 361,
+    "hits": 306,
+    "missed": 55,
+    "warning_days": 11873,
+    "false_days": 11541,
+    "ap": 0.02123859607040539,
+    "expected": 349.0289520066339,
+    "brier": 0.00012572948616917313
+  },
+  "routes": {
+    "cutoff": 0.015645806046654887,
+    "rows": 30650,
+    "closures": 5,
+    "hits": 3,
+    "missed": 2,
+    "warning_days": 58,
+    "false_days": 55,
+    "ap": 0.07292361111488016,
+    "expected": 16.249428274500417,
+    "brier": 0.0001662740453081076
+  },
+  "development_diagnostic": {
+    "2021": {
+      "rows": 826629,
+      "closures": 186,
+      "raw_out_of_fold_ap": 0.017114812564838437
+    },
+    "2022": {
+      "rows": 1240478,
+      "closures": 117,
+      "raw_out_of_fold_ap": 0.02352819932755641
+    },
+    "2023": {
+      "rows": 1387565,
+      "closures": 88,
+      "raw_out_of_fold_ap": 0.014198057325908097
+    },
+    "2024": {
+      "rows": 1497701,
+      "closures": 52,
+      "raw_out_of_fold_ap": 0.0367290545515274
+    },
+    "all": {
+      "rows": 4952373,
+      "closures": 443,
+      "raw_out_of_fold_ap": 0.016490479124270718
+    }
+  }
+}
