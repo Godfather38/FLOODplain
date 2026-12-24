@@ -1,0 +1,284 @@
+{
+  "sha256": "cc828fc720cd489ce15d931ea61f0d59f7e1cee6fb05635fef4f0dc8b5f84116",
+  "dates": 24,
+  "hours": 576,
+  "locations": 526,
+  "cutoff": 0.0008185309980277522,
+  "primary": {
+    "rows": 297462,
+    "closures": 68,
+    "hits": 59,
+    "missed": 9,
+    "warning_days": 1873,
+    "false_days": 1810,
+    "ap": 0.026466777447921266,
+    "expected": 75.52019650071915,
+    "brier": 0.00022542441668977473
+  },
+  "original": {
+    "cutoff": 0.0036146585249464784,
+    "rows": 297462,
+    "closures": 68,
+    "hits": 51,
+    "missed": 17,
+    "warning_days": 836,
+    "false_days": 777,
+    "ap": 0.026466777447921266,
+    "expected": 75.52019650071915,
+    "brier": 0.00022542441668977473
+  },
+  "development_match": {
+    "cutoff": 0.000800688411313135,
+    "rows": 297462,
+    "closures": 68,
+    "hits": 59,
+    "missed": 9,
+    "warning_days": 1901,
+    "false_days": 1838,
+    "ap": 0.026466777447921266,
+    "expected": 75.52019650071915,
+    "brier": 0.00022542441668977473
+  },
+  "blocks": {
+    "2026-10-15 to 2026-10-20": {
+      "rows": 49437,
+      "closures": 0,
+      "hits": 0,
+      "missed": 0,
+      "warning_days": 40,
+      "false_days": 40,
+      "ap": null,
+      "expected": 0.9464942576864384,
+      "brier": 8.03778175227738e-09
+    },
+    "2026-10-29 to 2026-11-05": {
+      "rows": 98204,
+      "closures": 56,
+      "hits": 51,
+      "missed": 5,
+      "warning_days": 1345,
+      "false_days": 1294,
+      "ap": 0.034104614173424995,
+      "expected": 55.564744174244815,
+      "brier": 0.0005594303834043117
+    },
+    "2026-11-11 to 2026-11-13": {
+      "rows": 37746,
+      "closures": 0,
+      "hits": 0,
+      "missed": 0,
+      "warning_days": 28,
+      "false_days": 28,
+      "ap": null,
+      "expected": 0.7167558232769539,
+      "brier": 8.4594906695098e-09
+    },
+    "2026-12-01 to 2026-12-04": {
+      "rows": 49728,
+      "closures": 12,
+      "hits": 8,
+      "missed": 4,
+      "warning_days": 368,
+      "false_days": 356,
+      "ap": 0.004921715960333427,
+      "expected": 12.371023370166139,
+      "brier": 0.00024238619664345185
+    },
+    "2026-12-08 to 2026-12-14": {
+      "rows": 62347,
+      "closures": 0,
+      "hits": 0,
+      "missed": 0,
+      "warning_days": 92,
+      "false_days": 92,
+      "ap": null,
+      "expected": 5.9211788753448165,
+      "brier": 1.007249797100972e-06
+    }
+  },
+  "posted_15": {
+    "rows": 297438,
+    "closures": 68,
+    "hits": 58,
+    "missed": 10,
+    "warning_days": 1873,
+    "false_days": 1811,
+    "ap": 0.017955839691265692,
+    "expected": 75.01834682976082,
+    "brier": 0.0002266115629542191
+  },
+  "routes": {
+    "cutoff": 0.015645806046654887,
+    "rows": 3456,
+    "closures": 1,
+    "hits": 0,
+    "missed": 1,
+    "warning_days": 5,
+    "false_days": 5,
+    "ap": 0.0012804097311139564,
+    "expected": 1.497387923764685,
+    "brier": 0.00029818539815170173
+  },
+  "route_events": [
+    {
+      "route": "trico",
+      "issue": "2026-11-02T04:00:00-07:00",
+      "probability": 0.00011014927333230506,
+      "hit": false
+    }
+  ],
+  "slices": {
+    "HRRR forecasts measurable rain (>=0.25 mm)": {
+      "yes": {
+        "rows": 16850,
+        "closures": 47,
+        "hits": 47,
+        "missed": 0,
+        "warning_days": 1031,
+        "false_days": 984,
+        "ap": 0.06661443283711564,
+        "expected": 21.320406321535888,
+        "brier": 0.0027238243247146754
+      },
+      "no": {
+        "rows": 280612,
+        "closures": 21,
+        "hits": 12,
+        "missed": 9,
+        "warning_days": 1685,
+        "false_days": 1671,
+        "ap": 0.008022736237921211,
+        "expected": 54.19979017918328,
+        "brier": 7.540218510231734e-05
+      }
+    },
+    "MSTAV >=50 percent": {
+      "yes": {
+        "rows": 31210,
+        "closures": 30,
+        "hits": 28,
+        "missed": 2,
+        "warning_days": 632,
+        "false_days": 604,
+        "ap": 0.03940266799695453,
+        "expected": 35.043760245435,
+        "brier": 0.0009432218721037908
+      },
+      "no": {
+        "rows": 266252,
+        "closures": 38,
+        "hits": 31,
+        "missed": 7,
+        "warning_days": 1241,
+        "false_days": 1206,
+        "ap": 0.017566125032235643,
+        "expected": 40.47643625528416,
+        "brier": 0.00014128435921237942
+      }
+    },
+    "rain gauge >=1 mm in 1h": {
+      "yes": {
+        "rows": 20878,
+        "closures": 47,
+        "hits": 46,
+        "missed": 1,
+        "warning_days": 1376,
+        "false_days": 1330,
+        "ap": 0.04415143654628492,
+        "expected": 35.45083636404273,
+        "brier": 0.0022052809148058634
+      },
+      "no": {
+        "rows": 276584,
+        "closures": 21,
+        "hits": 13,
+        "missed": 8,
+        "warning_days": 1376,
+        "false_days": 1359,
+        "ap": 0.009037438529642481,
+        "expected": 40.06936013667643,
+        "brier": 7.597454262740048e-05
+      }
+    },
+    "streamflow >=1 cfs": {
+      "yes": {
+        "rows": 161447,
+        "closures": 68,
+        "hits": 59,
+        "missed": 9,
+        "warning_days": 1631,
+        "false_days": 1568,
+        "ap": 0.02667313094067803,
+        "expected": 69.91674321981324,
+        "brier": 0.00041527235314684955
+      },
+      "no": {
+        "rows": 136015,
+        "closures": 0,
+        "hits": 0,
+        "missed": 0,
+        "warning_days": 491,
+        "false_days": 491,
+        "ap": null,
+        "expected": 5.603453280905921,
+        "brier": 7.883129709469568e-08
+      }
+    }
+  },
+  "misses": [
+    {
+      "point": "4609325f-13d0-42ae-bb6e-7b64e7e25eef",
+      "issue": "2026-11-02T04:00:00-07:00",
+      "probability": 4.143914222722283e-05,
+      "forecast_mm": 0.0
+    },
+    {
+      "point": "f6b6bd99-aa28-4f47-98d3-81c6116e859f",
+      "issue": "2026-11-02T05:00:00-07:00",
+      "probability": 0.000551772611281486,
+      "forecast_mm": 0.0
+    },
+    {
+      "point": "aefb00d6-f6e1-4422-95bb-5c1bfa8f2f79",
+      "issue": "2026-11-04T11:00:00-07:00",
+      "probability": 0.00023999043665219938,
+      "forecast_mm": 0.0
+    },
+    {
+      "point": "595341ee-8208-4464-95e3-e0e97b3674b4",
+      "issue": "2026-11-04T11:00:00-07:00",
+      "probability": 8.357549269720801e-06,
+      "forecast_mm": 0.0
+    },
+    {
+      "point": "b2a3ec7a-36c0-4412-8bfe-552e9a69b9e3",
+      "issue": "2026-11-04T11:00:00-07:00",
+      "probability": 8.357288005218576e-06,
+      "forecast_mm": 0.0
+    },
+    {
+      "point": "aefb00d6-f6e1-4422-95bb-5c1bfa8f2f79",
+      "issue": "2026-12-02T12:00:00-07:00",
+      "probability": 0.0007351623851312518,
+      "forecast_mm": 0.09200000017881393
+    },
+    {
+      "point": "fe50d751-57ea-4be7-9ad1-6d63f4f05195",
+      "issue": "2026-12-02T12:00:00-07:00",
+      "probability": 0.0006360339452585874,
+      "forecast_mm": 0.09200000017881393
+    },
+    {
+      "point": "595341ee-8208-4464-95e3-e0e97b3674b4",
+      "issue": "2026-12-02T12:00:00-07:00",
+      "probability": 8.53787002390725e-05,
+      "forecast_mm": 0.09200000017881393
+    },
+    {
+      "point": "b2a3ec7a-36c0-4412-8bfe-552e9a69b9e3",
+      "issue": "2026-12-02T12:00:00-07:00",
+      "probability": 8.538005180462419e-05,
+      "forecast_mm": 0.09200000017881393
+    }
+  ]
+}

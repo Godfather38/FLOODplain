@@ -1,0 +1,9 @@
+{
+  "hours": 576,
+  "sha256": "9b6ebb2526d624fb4bf36dd436930835bf1409e2e622150f9c385b9f5aaf34dd",
+  "station_counts": {
+    "tips": 30,
+    "newflow": 9
+  },
+  "days_with_forecast": 24
+}

@@ -4,11 +4,11 @@ from concurrent.futures import ThreadPoolExecutor
 from dataset import DATA
 
 SITES='09481770 09482000 09482440 09484000 09484500 09484600 09485000 09485450 09485700 09486300 09486490 09486510 09486515 09486580 09486590 09486800'.split()
-def download(pair):
+def download(pair,until='2026-10-09'):
     site,year=pair
     path=DATA/'newflow'/f'{site}-{year}.csv.gz'
     if path.exists():return
-    end=min(f'{year+1}-01-01','2026-10-09')
+    end=min(f'{year+1}-01-01',until)
     url=('https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?'
          f'monitoring_location_id=USGS-{site}&parameter_code=00060&datetime={year}-01-01/{end}&limit=50000&f=csv')
     req=subprocess.run(['curl','--compressed','--max-time','85','-fsS',url],capture_output=True)
