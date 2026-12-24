@@ -1,0 +1,112 @@
+{
+  "period": [
+    "2025-01-08",
+    "2026-10-07"
+  ],
+  "version": "cc828fc720cd489ce15d931ea61f0d59f7e1cee6fb05635fef4f0dc8b5f84116",
+  "cutoff": 0.000800688411313135,
+  "county": {
+    "rows": 2536372,
+    "closures": 297,
+    "hits": 256,
+    "missed": 41,
+    "warning_days": 10121,
+    "false_days": 9847,
+    "ap": 0.03173806622126627,
+    "expected": 275.14562064522545,
+    "brier": 0.00011506482547168468
+  },
+  "2025": {
+    "rows": 1208143,
+    "closures": 67,
+    "hits": 54,
+    "missed": 13,
+    "warning_days": 3679,
+    "false_days": 3620,
+    "ap": 0.03865004714630934,
+    "expected": 92.30362994475426,
+    "brier": 5.492597955944125e-05
+  },
+  "2026": {
+    "rows": 1328229,
+    "closures": 230,
+    "hits": 202,
+    "missed": 28,
+    "warning_days": 6442,
+    "false_days": 6227,
+    "ap": 0.03523942629271494,
+    "expected": 182.84199070047114,
+    "brier": 0.00016976648137360782
+  },
+  "metro": {
+    "rows": 664498,
+    "closures": 100,
+    "hits": 85,
+    "missed": 15,
+    "warning_days": 2632,
+    "false_days": 2543,
+    "ap": 0.026072612069362983,
+    "expected": 77.61462398859615,
+    "brier": 0.00014812988343359756
+  },
+  "jul_sep": {
+    "rows": 2092509,
+    "closures": 253,
+    "hits": 218,
+    "missed": 35,
+    "warning_days": 8460,
+    "false_days": 8225,
+    "ap": 0.03188272270376749,
+    "expected": 223.29042240296135,
+    "brier": 0.00011875620515393706
+  },
+  "posted_15": {
+    "rows": 2536312,
+    "closures": 293,
+    "hits": 249,
+    "missed": 44,
+    "warning_days": 10121,
+    "false_days": 9851,
+    "ap": 0.023711493039974278,
+    "expected": 274.0106051768731,
+    "brier": 0.00011389885840934292
+  },
+  "budgets": [
+    {
+      "days": 1000,
+      "expected_hits": 94.0,
+      "threshold": 0.01810224919754696,
+      "false_days": 874.0,
+      "ties": 1,
+      "tie_fraction": 1.0
+    },
+    {
+      "days": 5000,
+      "expected_hits": 223.0,
+      "threshold": 0.0028493062377449715,
+      "false_days": 4750.0,
+      "ties": 1,
+      "tie_fraction": 1.0
+    },
+    {
+      "days": 10000,
+      "expected_hits": 255.0,
+      "threshold": 0.0008185309980277522,
+      "false_days": 9726.0,
+      "ties": 1,
+      "tie_fraction": 1.0
+    }
+  ],
+  "routes": {
+    "cutoff": 0.015645806046654887,
+    "rows": 27194,
+    "closures": 4,
+    "hits": 3,
+    "missed": 1,
+    "warning_days": 53,
+    "false_days": 50,
+    "ap": 0.09155480033984706,
+    "expected": 14.752040350735733,
+    "brier": 0.00014950984602049046
+  }
+}
