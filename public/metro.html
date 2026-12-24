@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#143e43">
+<title>Tucson Metro · FLOODplain</title>
+<link rel="icon" href="icons/logo.svg">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="metro.css?v=dev">
+<script defer src="vendor/leaflet/leaflet.js"></script>
+<script type="module" src="metro.js?v=dev"></script>
+</head>
+<body>
+<header><div class="wrap bar"><a href="./#/" aria-label="Back to FLOODplain routes">‹ &nbsp; FLOODplain</a><button id="refresh">Refresh</button></div></header>
+<main class="wrap">
+<div class="headline"><h1>Tucson Metro</h1><span class="tag">AI · No flood simulation</span></div>
+<p id="stamp" role="status">Checking weather and county reports…</p>
+<div class="filters">
+<select aria-label="Area" id="area"><option value="">All areas</option><option>Tucson</option></select>
+<input type="search" aria-label="Search roads and neighborhoods" placeholder="Street or neighborhood" id="search">
+</div>
+<nav aria-label="Quick areas" id="quick"></nav>
+<section class="layout">
+<div class="map-panel">
+<div id="map" aria-label="Flood crossing map"></div>
+<div class="key" aria-label="1 to 5 risk scale"><b>Live risk</b><span>Low</span><span id="scale"></span><span>Severe</span><span class="missing">– No data</span></div>
+<div id="selection" hidden></div>
+<p class="warning">Follow posted closures. Never enter floodwater.</p>
+<details><summary>How Metro works &amp; coverage</summary>
+<p>Metro rates known flood locations. The 1–5 scale uses recent radar rain, the AI model’s next-hour rain estimate and storm signal, plus county reports where available. A number cannot tell you water depth or whether a road is passable.</p>
+<p>City Operation Splash marks flood-prone places. It does not report whether they are open. Street labels starting with “Near” are approximate. A blank area means no matching inventory here.</p>
+<p>The separate 1-hour percentage estimates a new county closure report at that point. It is available only for matched county points. The experimental Metro rating has not been validated across the city. No route or alert settings change here.</p>
+<p><a href="https://www.tucsonaz.gov/Departments/Transportation-Mobility/DTM-Projects-Programs/Operation-Splash">Operation Splash</a> · <a href="https://www.pima.gov/road-closure-updates">Pima County</a> · <a href="https://maps.pagregion.com/transview/map.aspx">TransView</a></p>
+</details>
+</div>
+<section class="results" aria-labelledby="count">
+<div class="listhead"><h2 id="count" aria-live="polite">Crossings</h2><button id="reset">Reset</button></div>
+<div id="list"></div>
+</section>
+</section>
+</main>
+</body></html>

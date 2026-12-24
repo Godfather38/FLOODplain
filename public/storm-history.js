@@ -6,7 +6,7 @@ export const H = 3600000, DECAY = .84;
 export const CROP = cropFor([-111.55,31.55,-110.45,32.55]);
 export const RAIN='RadarOnly_QPE_01H_00.00', CREST='FLASH_CREST_MAXUNITSTREAMFLOW_00.00';
 export const WET='MultiSensor_QPE_72H_Pass1_00.00';
-const schema='storm-v1-549-20261224';
+const schema='storm-v1-675-metro-20261224';
 const numeric = x=>Number.isFinite(x)&&x>=0;
 const vector = v=>Array.isArray(v)&&v.length===SITES.length&&v.every(numeric);
 export const top = t=>Math.floor(t/H)*H;
@@ -51,10 +51,14 @@ export async function fillHistory(seed,end,now,fetcher=fetch,onProgress=()=>{}) 
     }
   }
   const snapshot=()=>({schema,frames,wet:wet??seed.wet,day:wet?day:seed.day});
-  for(let at=frames.length?frames.at(-1).at+H:start;at<=end;at+=H) {
-    const [rain,crest]=await Promise.all([read(RAIN,at),read(CREST,at)]);
-    frames=append(frames,at,rain,crest);
-    if(resuming&&frames.length>=3&&at<end)onProgress(snapshot());
+  // Download up to two missing hours concurrently. Commit each pair in time order.
+  for(let at=frames.length?frames.at(-1).at+H:start;at<=end;at+=2*H) {
+    const times=at+H<=end?[at,at+H]:[at];
+    const batch=await Promise.all(times.map(t=>Promise.all([read(RAIN,t),read(CREST,t)])));
+    for(const [i,[rain,crest]] of batch.entries()){
+      frames=append(frames,times[i],rain,crest);
+      if(resuming&&frames.length>=3&&times[i]<end)onProgress(snapshot());
+    }
   }
   const out=snapshot();
   if(!valid(out,now))throw Error('Weather history incomplete');

@@ -352,6 +352,7 @@ function homeScreen() {
   const areaSwitch = `<div class="seg" role="tablist" aria-label="Area">${AREAS.map((x) => `<button type="button" role="tab" data-area="${x.id}" aria-selected="${x.id === area}">${esc(x.name)}</button>`).join('')}</div>`;
   return `
     ${areaSwitch}
+    <a href="metro.html" style="display:flex;align-items:center;gap:8px;min-height:44px;margin:0 4px 6px;color:inherit;text-decoration:none;font-size:14px"><strong>Tucson Metro</strong><span style="font-size:13px;opacity:.84">AI · No flood simulation</span><span aria-hidden="true" style="margin-left:auto;font-size:22px">›</span></a>
     ${closureBanner(rec.order)}
     <article class="hero" data-score="${best.score ?? ''}">
       <p class="overline">${overline}</p>
@@ -377,6 +378,7 @@ function moreScreen() {
   const row = (href, title, sub) => `<a class="row small" href="${href}"><span class="text"><div class="t">${title}</div>${sub ? `<div class="st">${sub}</div>` : ''}</span><span class="chev" aria-hidden="true">›</span></a>`;
   return `<h3 class="section">On the road</h3>
     <div class="list">
+      ${row('metro.html', 'Tucson Metro', 'AI crossing map · No flood simulation')}
       ${row('#/underpasses', 'I-10 underpasses', 'Marana, Orange Grove, Grant, Speedway')}
       ${row('#/report', 'Help fill the gaps', 'Tell us what a crossing is really like in the rain')}
     </div>
