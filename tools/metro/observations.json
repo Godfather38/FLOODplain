@@ -1,0 +1,830 @@
+[
+ {
+  "ward": "3",
+  "at": 1626152400,
+  "observations": [
+   {
+    "time": "202107130535",
+    "source": "PUBLIC",
+    "closure": true,
+    "point": "splash-35",
+    "location": "Rillito River at Camino De La Tierra"
+   }
+  ]
+ },
+ {
+  "ward": "6",
+  "at": 1626152400,
+  "observations": [
+   {
+    "time": "202107130540",
+    "source": "DEPT OF HIGHWAYS",
+    "closure": true,
+    "point": "splash-241",
+    "location": "6th ave Underpass"
+   }
+  ]
+ },
+ {
+  "ward": "4",
+  "at": 1626494400,
+  "observations": [
+   {
+    "time": "202107170440",
+    "source": "KOLD / Tucson DTM",
+    "closure": true,
+    "point": "splash-176",
+    "location": "Harrison at Pantano Wash"
+   }
+  ]
+ },
+ {
+  "ward": "3",
+  "at": 1627027200,
+  "observations": [
+   {
+    "time": "202107230803",
+    "source": "DEPT OF HIGHWAYS",
+    "closure": true,
+    "point": "splash-35",
+    "location": "Rillito River at Camino De La Tierra"
+   }
+  ]
+ },
+ {
+  "ward": "5",
+  "at": 1627704000,
+  "observations": [
+   {
+    "time": "202107310428",
+    "source": "Tucson DTM 1421326756196364294",
+    "closure": true,
+    "point": "splash-335",
+    "location": "Wilmot, Fire Station 6 to Sahuarita"
+   }
+  ]
+ },
+ {
+  "ward": "3",
+  "at": 1630479600,
+  "observations": [
+   {
+    "time": "202109010716",
+    "source": "DEPT OF HIGHWAYS",
+    "closure": true,
+    "point": "splash-35",
+    "location": "Rillito River at Camino De La Tierra"
+   }
+  ]
+ },
+ {
+  "ward": "4",
+  "at": 1630490400,
+  "observations": [
+   {
+    "time": "202109011020",
+    "source": "DEPT OF HIGHWAYS",
+    "closure": true,
+    "point": "splash-150",
+    "location": "Near E Escalante Rd"
+   }
+  ]
+ },
+ {
+  "ward": "4",
+  "at": 1656720000,
+  "observations": [
+   {
+    "time": "202207020030",
+    "source": "PUBLIC",
+    "closure": true,
+    "point": null,
+    "location": "Irvington near Lincoln Park"
+   },
+   {
+    "time": "202207020055",
+    "source": "LAW ENFORCEMENT",
+    "closure": true,
+    "point": null,
+    "location": "Kolb between Irvington and Valencia"
+   }
+  ]
+ },
+ {
+  "ward": "4",
+  "at": 1658883600,
+  "observations": [
+   {
+    "time": "202207270139",
+    "source": "DEPT OF HIGHWAYS",
+    "closure": true,
+    "point": "splash-150",
+    "location": "Near E Escalante Rd"
+   }
+  ]
+ },
+ {
+  "ward": "4",
+  "at": 1658887200,
+  "observations": [
+   {
+    "time": "202207270224",
+    "source": "DEPT OF HIGHWAYS",
+    "closure": true,
+    "point": "splash-176",
+    "location": "Near S Harrison Rd"
+   }
+  ]
+ },
+ {
+  "ward": "1",
+  "at": 1661479200,
+  "observations": [
+   {
+    "time": "202208260300",
+    "source": "DEPT OF HIGHWAYS",
+    "closure": true,
+    "point": null,
+    "location": "Santa Cruz River, road unspecified"
+   }
+  ]
+ },
+ {
+  "ward": "4",
+  "at": 1661482800,
+  "observations": [
+   {
+    "time": "202208260350",
+    "source": "DEPT OF HIGHWAYS",
+    "closure": true,
+    "point": "splash-150",
+    "location": "Near E Escalante Rd"
+   }
+  ]
+ },
+ {
+  "ward": "4",
+  "at": 1751497200,
+  "observations": [
+   {
+    "time": "202507022330",
+    "source": "KGUN / Tucson DTM",
+    "closure": true,
+    "point": "splash-176",
+    "location": "Harrison at Pantano Wash"
+   }
+  ]
+ },
+ {
+  "ward": "3",
+  "at": 1751576400,
+  "observations": [
+   {
+    "time": "202507032145",
+    "source": "NWS Employee",
+    "closure": false,
+    "point": null,
+    "location": [
+     "32.26",
+     "-110.96"
+    ]
+   },
+   {
+    "time": "202507032155",
+    "source": "Public",
+    "closure": false,
+    "point": null,
+    "location": [
+     "32.29",
+     "-110.97"
+    ]
+   }
+  ]
+ },
+ {
+  "ward": "3",
+  "at": 1751580000,
+  "observations": [
+   {
+    "time": "202507032216",
+    "source": "Fire Dept/Rescue",
+    "closure": false,
+    "point": null,
+    "location": [
+     "32.27",
+     "-111.01"
+    ]
+   }
+  ]
+ },
+ {
+  "ward": "6",
+  "at": 1755385200,
+  "observations": [
+   {
+    "time": "202508162350",
+    "source": "Public",
+    "closure": false,
+    "point": null,
+    "location": [
+     "32.24",
+     "-110.96"
+    ]
+   }
+  ]
+ },
+ {
+  "ward": "6",
+  "at": 1755388800,
+  "observations": [
+   {
+    "time": "202508170003",
+    "source": "Public",
+    "closure": false,
+    "point": null,
+    "location": [
+     "32.23",
+     "-110.96"
+    ]
+   },
+   {
+    "time": "202508170005",
+    "source": "NWS Employee",
+    "closure": false,
+    "point": null,
+    "location": [
+     "32.25",
+     "-110.94"
+    ]
+   }
+  ]
+ },
+ {
+  "ward": "6",
+  "at": 1758157200,
+  "observations": [
+   {
+    "time": "202509180110",
+    "source": "Public",
+    "closure": false,
+    "point": null,
+    "location": [
+     "32.23",
+     "-110.96"
+    ]
+   }
+  ]
+ },
+ {
+  "ward": "4",
+  "at": 1758247200,
+  "observations": [
+   {
+    "time": "202509190213",
+    "source": "Fire Dept/Rescue",
+    "closure": false,
+    "point": null,
+    "location": [
+     "32.18",
+     "-110.84"
+    ]
+   }
+  ]
+ },
+ {
+  "ward": "2",
+  "at": 1758247200,
+  "observations": [
+   {
+    "time": "202509190249",
+    "source": "Fire Dept/Rescue",
+    "closure": false,
+    "point": null,
+    "location": [
+     "32.20",
+     "-110.85"
+    ]
+   }
+  ]
+ },
+ {
+  "ward": "2",
+  "at": 1760317200,
+  "observations": [
+   {
+    "time": "202510130117",
+    "source": "Fire Dept/Rescue",
+    "closure": false,
+    "point": null,
+    "location": [
+     "32.20",
+     "-110.85"
+    ]
+   }
+  ]
+ },
+ {
+  "ward": "4",
+  "at": 1760317200,
+  "observations": [
+   {
+    "time": "202510130143",
+    "source": "Fire Dept/Rescue",
+    "closure": false,
+    "point": null,
+    "location": [
+     "32.18",
+     "-110.81"
+    ]
+   }
+  ]
+ },
+ {
+  "ward": "2",
+  "at": 1760320800,
+  "observations": [
+   {
+    "time": "202510130234",
+    "source": "Fire Dept/Rescue",
+    "closure": false,
+    "point": null,
+    "location": [
+     "32.21",
+     "-110.85"
+    ]
+   },
+   {
+    "time": "202510130258",
+    "source": "Fire Dept/Rescue",
+    "closure": false,
+    "point": null,
+    "location": [
+     "32.20",
+     "-110.85"
+    ]
+   }
+  ]
+ },
+ {
+  "ward": "3",
+  "at": 1760331600,
+  "observations": [
+   {
+    "time": "202510130520",
+    "source": "Broadcast Media",
+    "closure": false,
+    "point": null,
+    "location": [
+     "32.31",
+     "-111.04"
+    ]
+   }
+  ]
+ },
+ {
+  "ward": "3",
+  "at": 1781740800,
+  "observations": [
+   {
+    "time": "202606180020",
+    "source": "911 Call Center",
+    "closure": false,
+    "point": null,
+    "location": [
+     "32.26",
+     "-110.97"
+    ]
+   }
+  ]
+ },
+ {
+  "ward": "6",
+  "at": 1781740800,
+  "observations": [
+   {
+    "time": "202606180030",
+    "source": "Public",
+    "closure": false,
+    "point": null,
+    "location": [
+     "32.24",
+     "-110.97"
+    ]
+   }
+  ]
+ },
+ {
+  "ward": "1",
+  "at": 1781740800,
+  "observations": [
+   {
+    "time": "202606180034",
+    "source": "911 Call Center",
+    "closure": false,
+    "point": null,
+    "location": [
+     "32.18",
+     "-110.99"
+    ]
+   }
+  ]
+ },
+ {
+  "ward": "3",
+  "at": 1781748000,
+  "observations": [
+   {
+    "time": "202606180204",
+    "source": "911 Call Center",
+    "closure": false,
+    "point": null,
+    "location": [
+     "32.28",
+     "-111.02"
+    ]
+   }
+  ]
+ },
+ {
+  "ward": "4",
+  "at": 1783818000,
+  "observations": [
+   {
+    "time": "202607120142",
+    "source": "911 Call Center",
+    "closure": false,
+    "point": null,
+    "location": [
+     "32.19",
+     "-110.85"
+    ]
+   }
+  ]
+ },
+ {
+  "ward": "2",
+  "at": 1783818000,
+  "observations": [
+   {
+    "time": "202607120146",
+    "source": "911 Call Center",
+    "closure": false,
+    "point": null,
+    "location": [
+     "32.22",
+     "-110.82"
+    ]
+   }
+  ]
+ },
+ {
+  "ward": "6",
+  "at": 1783821600,
+  "observations": [
+   {
+    "time": "202607120221",
+    "source": "911 Call Center",
+    "closure": false,
+    "point": null,
+    "location": [
+     "32.22",
+     "-110.86"
+    ]
+   }
+  ]
+ },
+ {
+  "ward": "5",
+  "at": 1783980000,
+  "observations": [
+   {
+    "time": "202607132300",
+    "source": "911 Call Center",
+    "closure": false,
+    "point": null,
+    "location": [
+     "32.21",
+     "-110.96"
+    ]
+   }
+  ]
+ },
+ {
+  "ward": "4",
+  "at": 1783983600,
+  "observations": [
+   {
+    "time": "202607132328",
+    "source": "NWS Employee",
+    "closure": false,
+    "point": null,
+    "location": [
+     "32.18",
+     "-110.79"
+    ]
+   },
+   {
+    "time": "202607132339",
+    "source": "NWS Employee",
+    "closure": false,
+    "point": null,
+    "location": [
+     "32.18",
+     "-110.80"
+    ]
+   }
+  ]
+ },
+ {
+  "ward": "4",
+  "at": 1784012400,
+  "observations": [
+   {
+    "time": "202607140705",
+    "source": "Broadcast Media",
+    "closure": false,
+    "point": null,
+    "location": [
+     "32.18",
+     "-110.79"
+    ]
+   }
+  ]
+ },
+ {
+  "ward": "3",
+  "at": 1786611600,
+  "observations": [
+   {
+    "time": "202608130922",
+    "source": "Fire Dept/Rescue",
+    "closure": false,
+    "point": null,
+    "location": [
+     "32.28",
+     "-111.03"
+    ]
+   }
+  ]
+ },
+ {
+  "ward": "3",
+  "at": 1786622400,
+  "observations": [
+   {
+    "time": "202608131236",
+    "source": "Public",
+    "closure": false,
+    "point": null,
+    "location": [
+     "32.31",
+     "-111.04"
+    ]
+   }
+  ]
+ },
+ {
+  "ward": "6",
+  "at": 1787875200,
+  "observations": [
+   {
+    "time": "202608280055",
+    "source": "Public",
+    "closure": false,
+    "point": null,
+    "location": [
+     "32.23",
+     "-110.96"
+    ]
+   }
+  ]
+ },
+ {
+  "ward": "6",
+  "at": 1787878800,
+  "observations": [
+   {
+    "time": "202608280104",
+    "source": "Public",
+    "closure": false,
+    "point": null,
+    "location": [
+     "32.24",
+     "-110.95"
+    ]
+   }
+  ]
+ },
+ {
+  "ward": "5",
+  "at": 1788044400,
+  "observations": [
+   {
+    "time": "202608292305",
+    "source": "911 Call Center",
+    "closure": false,
+    "point": null,
+    "location": [
+     "32.18",
+     "-110.96"
+    ]
+   }
+  ]
+ },
+ {
+  "ward": "6",
+  "at": 1788199200,
+  "observations": [
+   {
+    "time": "202608311900",
+    "source": "Broadcast Media",
+    "closure": false,
+    "point": null,
+    "location": [
+     "32.24",
+     "-110.97"
+    ]
+   }
+  ]
+ },
+ {
+  "ward": "2",
+  "at": 1789426800,
+  "observations": [
+   {
+    "time": "202609142344",
+    "source": "911 Call Center",
+    "closure": false,
+    "point": null,
+    "location": [
+     "32.20",
+     "-110.85"
+    ]
+   }
+  ]
+ },
+ {
+  "ward": "6",
+  "at": 1789426800,
+  "observations": [
+   {
+    "time": "202609150000",
+    "source": "911 Call Center",
+    "closure": false,
+    "point": null,
+    "location": [
+     "32.23",
+     "-110.86"
+    ]
+   }
+  ]
+ },
+ {
+  "ward": "2",
+  "at": 1789430400,
+  "observations": [
+   {
+    "time": "202609150012",
+    "source": "911 Call Center",
+    "closure": false,
+    "point": null,
+    "location": [
+     "32.25",
+     "-110.87"
+    ]
+   }
+  ]
+ },
+ {
+  "ward": "6",
+  "at": 1790715600,
+  "observations": [
+   {
+    "time": "202609292111",
+    "source": "Public",
+    "closure": false,
+    "point": null,
+    "location": [
+     "32.23",
+     "-110.97"
+    ]
+   }
+  ]
+ },
+ {
+  "ward": "2",
+  "at": 1793552400,
+  "observations": [
+   {
+    "time": "202611011746",
+    "source": "911 Call Center",
+    "closure": false,
+    "point": null,
+    "location": [
+     "32.22",
+     "-110.82"
+    ]
+   },
+   {
+    "time": "202611011753",
+    "source": "Public",
+    "closure": false,
+    "point": null,
+    "location": [
+     "32.21",
+     "-110.84"
+    ]
+   },
+   {
+    "time": "202611011756",
+    "source": "911 Call Center",
+    "closure": false,
+    "point": null,
+    "location": [
+     "32.25",
+     "-110.78"
+    ]
+   }
+  ]
+ },
+ {
+  "ward": "4",
+  "at": 1793556000,
+  "observations": [
+   {
+    "time": "202611011801",
+    "source": "911 Call Center",
+    "closure": false,
+    "point": null,
+    "location": [
+     "32.18",
+     "-110.84"
+    ]
+   }
+  ]
+ },
+ {
+  "ward": "6",
+  "at": 1793556000,
+  "observations": [
+   {
+    "time": "202611011808",
+    "source": "Trained Spotter",
+    "closure": false,
+    "point": null,
+    "location": [
+     "32.22",
+     "-110.91"
+    ]
+   }
+  ]
+ },
+ {
+  "ward": "2",
+  "at": 1793556000,
+  "observations": [
+   {
+    "time": "202611011808",
+    "source": "911 Call Center",
+    "closure": false,
+    "point": null,
+    "location": [
+     "32.20",
+     "-110.85"
+    ]
+   }
+  ]
+ },
+ {
+  "ward": "2",
+  "at": 1793559600,
+  "observations": [
+   {
+    "time": "202611011914",
+    "source": "911 Call Center",
+    "closure": false,
+    "point": null,
+    "location": [
+     "32.21",
+     "-110.85"
+    ]
+   }
+  ]
+ },
+ {
+  "ward": "6",
+  "at": 1796205600,
+  "observations": [
+   {
+    "time": "202612021030",
+    "source": "Public",
+    "closure": false,
+    "point": null,
+    "location": [
+     "32.25",
+     "-110.88"
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,43 @@
+name: Tucson street closures
+on:
+  push:
+    paths: ['tools/city-traffic.mjs', '.github/workflows/metro-traffic.yml']
+  workflow_dispatch:
+  schedule:
+    - cron: '4,19,34,49 * * * *'
+  workflow_run:
+    workflows: ['Radar rainfall outlook']
+    types: [completed]
+permissions:
+  contents: write
+concurrency:
+  group: metro-traffic
+  cancel-in-progress: false
+jobs:
+  snapshot:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /tools/city-traffic.mjs
+            /public/logic.js
+            /package.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          set -euo pipefail
+          node tools/city-traffic.mjs "$RUNNER_TEMP/city.json"
+          parent=()
+          if git ls-remote --exit-code --heads origin metro-traffic; then
+            git fetch --depth=1 origin refs/heads/metro-traffic
+            parent=(-p FETCH_HEAD)
+          fi
+          blob=$(git hash-object -w "$RUNNER_TEMP/city.json")
+          tree=$(printf '100644 blob %s\tcity.json\n' "$blob" | git mktree)
+          commit=$(git -c user.name=metro-traffic -c user.email=actions@users.noreply.github.com commit-tree "$tree" "${parent[@]}" -m "Tucson traffic check [skip ci]")
+          git push origin "$commit:refs/heads/metro-traffic"

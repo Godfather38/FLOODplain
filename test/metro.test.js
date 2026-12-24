@@ -26,3 +26,25 @@ test('Newest and lagged scans start concurrently',async()=>{
   });
   assert.equal(peak,3);
 });
+
+import {roadSignal,matchEvent,freshEvents,outlook} from '../public/metro-road.js';
+import {bench} from '../public/metro-bench.js';
+import {profiles} from '../public/metro-heights.js';
+test('Next-hour city scenarios and road signal remain separate from traffic reports',()=>{
+ const c=points.find(p=>p.name==='6th ave Underpass');
+ const closure={name:'6th Ave closed',kind:'closed',parts:[[[c.lon,c.lat]]]};
+ assert.equal(matchEvent(c,[{...closure,name:'Stone Ave'}]),undefined);
+ assert.equal(matchEvent(c,[closure]),closure);
+ assert.equal(freshEvents({checked:0,entries:[closure]},46*60000),null);
+ assert.equal(evaluate(c,null,{},null,100,closure).score,5);
+ assert.equal(roadSignal(c,0,0,0).level,'ok');
+ assert.equal(roadSignal(c,40,40,4).level,'caution');
+ assert.equal(roadSignal(c,null,0,0),null);
+ assert.deepEqual(roadSignal(c,1,1,1).profile,profiles[c.id]);
+ assert.equal(Object.keys(profiles).length,488);
+ assert.equal(bench.length,6);
+ assert.equal(bench.reduce((n,b)=>n+b.sites,0),123);
+ assert.equal(bench.find(b=>b.ward===2).closures,0);
+ assert.deepEqual(outlook([{result:{weather:{chance:.01,high:.03}}},{result:{weather:{chance:.02,high:.025}}}]),
+   {count:2,total:2,low:.02,high:.03,closures:0});
+});

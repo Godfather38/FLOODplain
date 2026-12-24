@@ -3,7 +3,8 @@
 // CHANGELOG.md in the repo is built from this list: run `node tools/build_changelog.mjs`.
 export const UPDATES = [
   ['December 24, 2026', [
-    'Tucson Metro covers 493 flood locations across all six wards and nearby communities. Search by road, wash or neighborhood. The 1–5 rating uses radar, AI weather estimates and available county reports. City inventory pins show no live city closure status. Metro runs without a flood simulation.',
+    'Tucson Metro now shows experimental 1-hour estimates for all six wards, a terrain-based road watch, TransView traffic reports and route previews. Explore 493 flood locations without a flood simulation. Directions do not automatically avoid flooding.',
+    'In a small Tucson replay, the road watch flagged 11 of 13 reported closure hours somewhere in the affected ward and 6 of 13 comparison hours a day earlier. At matched locations it flagged 7 of 11. The original county probability cutoff flagged 1 of the 13 closure hours. Ward 2 had flood reports but no qualifying closure case.',
     'The 1-hour closure predictor now remembers earlier rain and streamflow between visits. It uses terrain, 72-hour rainfall and county reporting history alongside live radar and river readings.',
     { text: 'How many of 365 Pima County closure reports did each method flag in the preceding hour? We replayed 2025 and 2026 with the same warning budget for each method. One flagged barricade on one Arizona date counts once.', list: [
       '1,000 flagged barricade-days — new model 98, previous model 39, FLASH CREST about 39.',

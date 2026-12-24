@@ -60,3 +60,16 @@ h2{font-size:17px}
 #quick{padding:8px 0}.warning,details{margin:7px 0}
 #stamp{font-size:13px;margin-bottom:8px}.results{margin-top:14px}}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#11191b;--paper:#1a2528;--ink:#f1f4f3;--muted:#b7c7c8;--line:#354247;--accent:#8ddad2;--wash:#214042}}
+#compare{margin:0 0 12px}
+#compare summary{padding:4px}
+#wards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+#wards button{font-size:13px;padding:9px 2px}
+#wards strong,#wards small,.chance{display:block}
+#wards strong,.chance{color:var(--accent);font-size:13px}
+#wards small{font-weight:400;color:var(--muted)}
+#wards button[aria-pressed=true]{outline:2px solid var(--accent);background:var(--wash)}
+#results-table table{width:100%;border-collapse:collapse;text-align:center;font-size:13px}
+#results-table th,#results-table td{padding:6px 2px;border-bottom:1px solid var(--line)}
+.map-panel:has(details[open]){position:static}
+@media(max-width:850px){#wards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:385px){#wards strong{font-size:11px}}
