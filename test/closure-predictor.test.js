@@ -42,11 +42,19 @@ test('point inputs: rain sums, crest rise, nearest gauges, own status and the ot
  assert.equal(closureStatusClass('Road closed except residents and employees'),2);
 });
 test('route figure combines its open county points, and needs current radar',()=>{
- const feature={properties:{id:'x',legs:[{road:'A Rd'}]},geometry:{type:'LineString',coordinates:[[-111.11,32.35],[-111.09,32.35]]}};
- const closures=[{location:'A Rd at Wash',status:'Open',lat:32.35,lon:-111.1}];
+ const feature={properties:{id:'x',legs:[{road:'A Rd'}]},geometry:{type:'LineString',coordinates:[[-111.098,32.3373],[-111.078,32.3373]]}};
+ const closures=[{location:'A Rd at Wash',status:'Open',lat:32.3373,lon:-111.088}];
  assert.equal(routeClosureModel(feature,[],{closures,closureRadar:{status:'unavailable'}}).status,'unavailable');
- const dry=routeClosureModel(feature,[],{closures,closureRadar:radar(0),now:Date.UTC(2026,0,10)});
- const wet=routeClosureModel(feature,[],{closures,closureRadar:radar(40),now:Date.UTC(2026,7,15)});
+ const slot=Date.UTC(2026,7,15);
+ const complete=amount=>{
+   const r=radar(amount);
+   for(const g of [...r.rain,...r.crest,...r.ffg])g.time=slot;
+   const zero=Array(549).fill(0);
+   return {...r,time:slot,changes:[],history:{day:slot-17*H,wet:zero,frames:[{at:slot-2*H,r:zero,c:zero}]}};
+ };
+ assert.equal(routeClosureModel(feature,[],{closures,closureRadar:radar(0),now}).status,'unavailable');
+ const dry=routeClosureModel(feature,[],{closures,closureRadar:complete(0),now:slot});
+ const wet=routeClosureModel(feature,[],{closures,closureRadar:complete(40),now:slot});
  assert.equal(dry.status,'estimated');assert.equal(dry.points.length,1);
  assert.ok(wet.hour>dry.hour,`${wet.hour} > ${dry.hour}`);
  assert.equal(routeClosureModel({...feature,properties:{id:'x',legs:[{road:'Other Rd'}]}},[],{closures,closureRadar:radar(0)}).status,'unavailable');

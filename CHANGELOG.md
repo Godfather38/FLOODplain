@@ -4,6 +4,16 @@ What changed in the app, newest first. The same list is in the app under More > 
 
 This file is built from `public/updates.js` by `node tools/build_changelog.mjs`. Edit that list, then rebuild.
 
+## December 24, 2026
+
+- The 1-hour closure predictor now remembers earlier rain and streamflow between visits. It uses terrain, 72-hour rainfall and county reporting history alongside live radar and river readings.
+- How many of 365 Pima County closure reports did each method flag in the preceding hour? We replayed 2025 and 2026 with the same warning budget for each method. One flagged barricade on one Arizona date counts once.
+  - 1,000 flagged barricade-days — new model 98, previous model 39, FLASH CREST about 39.
+  - 5,000 flagged barricade-days — new model 260, previous model 177, FLASH CREST 136.5 after splitting ties.
+  - 10,000 flagged barricade-days — new model 309, previous model 264, FLASH CREST about 194.
+- At 10,000, that meant 45 more reports caught and 44.6% fewer misses than the previous model. On 9,667 of those flagged days the location had no qualifying closure. We refit the previous model on the same training years and split credit for ties. These were historical comparisons. No alerts were sent.
+- Local evidence is limited. In a separate test on the routes here, the predictor caught 3 of 5 closure hours and tended to overestimate the chance of closure. Official closures take priority. The 1–5 road rating and alerts are unchanged.
+
 ## December 18, 2026
 
 - New: a 1-hour closure model. Route cards now show a 1-hour closure chance from a new model, trained on radar rain.
