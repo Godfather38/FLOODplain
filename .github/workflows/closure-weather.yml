@@ -1,0 +1,52 @@
+name: Persist 1-hour predictor weather
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  workflow_run:
+    workflows: ['Radar rainfall outlook', 'Live all-route map package']
+    types: [completed]
+  push:
+    paths: ['.github/workflows/closure-weather.yml', 'tools/storm-history.mjs', 'public/storm-history.js', 'public/storm-sites.js']
+permissions:
+  contents: write
+concurrency:
+  group: persist-closure-weather
+  cancel-in-progress: false
+jobs:
+  update:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /public/storm-history.js
+            /public/storm-sites.js
+            /public/mrms.js
+            /public/storm-seed.json
+            /tools/storm-history.mjs
+            /package.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Advance only after all missing radar hours arrive
+        run: |
+          set -euo pipefail
+          file="$RUNNER_TEMP/history.json"
+          parent=()
+          if git ls-remote --exit-code --heads origin closure-weather; then
+            git fetch --depth=1 origin refs/heads/closure-weather
+            git show FETCH_HEAD:history.json > "$file"
+            parent=(-p FETCH_HEAD)
+          else
+            cp public/storm-seed.json "$file"
+          fi
+          node tools/storm-history.mjs "$file"
+          blob=$(git hash-object -w "$file")
+          tree=$(printf '100644 blob %s\thistory.json\n' "$blob" | git mktree)
+          if [[ ${#parent[@]} != 0 ]] && [[ "$(git rev-parse FETCH_HEAD^{tree})" = "$tree" ]]; then exit 0; fi
+          commit=$(git -c user.name=closure-weather -c user.email=actions@users.noreply.github.com commit-tree "$tree" "${parent[@]}" -m "Advance weather history [skip ci]")
+          git push origin "$commit:refs/heads/closure-weather"
