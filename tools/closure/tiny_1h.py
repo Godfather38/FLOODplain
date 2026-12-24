@@ -40,7 +40,7 @@ def design(x):
 
 
 def forward(w, h, c):
-    a, b, d = np.split(w, [len(HYDRO), len(HYDRO)+len(CONTEXT)])
+    a, b, d = np.split(w, [h.shape[1], h.shape[1]+c.shape[1]])
     gate, low, high = expit(h @ a), expit(c @ b), expit(c @ d)
     return (1-gate)*low + gate*high, gate, low, high
 
@@ -50,7 +50,7 @@ def objective(w, h, c, y, weight):
     p = np.clip(p, 1e-14, 1-1e-14)
     # Unit L2 penalty on slopes only. Exact marginalization, no Monte Carlo noise.
     ridge = w.copy()
-    ridge[[0, len(HYDRO), len(HYDRO)+len(CONTEXT)]] = 0
+    ridge[[0, h.shape[1], h.shape[1]+c.shape[1]]] = 0
     nll = -weight @ np.where(y, np.log(p), np.log1p(-p)) + .5*(ridge @ ridge)
     err = weight * (p-y) / (p*(1-p))
     grad = np.concatenate([h.T @ (err * (high-low)*g*(1-g)),
