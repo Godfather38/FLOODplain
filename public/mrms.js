@@ -157,15 +157,26 @@ export async function fetchCrop(product, time, crop, fetcher = fetch) {
   return { time, ...(await decodeCrop(bytes, crop)) };
 }
 
-// The newest file at or before `now` and, for each lag asked for, the file exactly that much
-// older (the training rows used files at those exact offsets). Missing files come back null.
+// 1-hour predictor input (radar rain and FLASH files; not the 1–5 scorecard).
+// The newest file at or before `now` that actually loads and, for each lag asked for, the file
+// exactly that much older (the training rows used files at those exact offsets). NOAA's listing
+// can name a file that isn't there yet or anymore, so if the newest one won't load the next
+// older listed files are tried (a few, all still within the listing window). Missing lag files
+// come back null.
+const NEWEST_TRIES = 4;
 export async function latestWithLags(product, now, lagsMs, crop, fetcher = fetch) {
   const longest = Math.max(0, ...lagsMs);
   const times = (await listFiles(product, now - longest - 60 * MINUTE, fetcher)).filter((t) => t <= now);
-  const newest = times.at(-1);
-  if (newest == null) return null;
-  const want = [newest, ...lagsMs.map((l) => newest - l)];
-  const grids = await Promise.all(want.map((t) => (times.includes(t) ? fetchCrop(product, t, crop, fetcher).catch(() => null) : null)));
-  return { time: newest, grids };
+  // Start each scan together. Reuse identical hours when falling back to older scans.
+  const reads=new Map();
+  function load(t){
+    if(!times.includes(t))return null;
+    if(!reads.has(t))reads.set(t,fetchCrop(product,t,crop,fetcher).catch(()=>null));
+    return reads.get(t);
+  }
+  for(const newest of times.slice(-NEWEST_TRIES).reverse()){
+    const grids=await Promise.all([newest,...lagsMs.map(l=>newest-l)].map(load));
+    if(grids[0])return {time:newest,grids};
+  }
+  return null;
 }
-
