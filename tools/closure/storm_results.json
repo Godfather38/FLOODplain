@@ -1,0 +1,270 @@
+{
+  "storm": {
+    "cut": 0.0036146585249464784,
+    "county": {
+      "rows": 2833834,
+      "closures": 365,
+      "hits": 263,
+      "false_days": 4771,
+      "alarm_days": 5067,
+      "expected_reports": 350.6658171459445,
+      "brier": 0.0001266490554311373,
+      "brier_skill": 0.016590912971229943,
+      "ap": 0.028474518961693798,
+      "auc": 0.9870934431373263
+    },
+    "metro": {
+      "rows": 744891,
+      "closures": 110,
+      "hits": 72,
+      "false_days": 1206,
+      "alarm_days": 1286,
+      "expected_reports": 90.67063743715147,
+      "brier": 0.0001453059320223073,
+      "brier_skill": 0.015903800858755757,
+      "ap": 0.02585424746213873,
+      "auc": 0.9868114617219388
+    },
+    "2025": {
+      "rows": 1208143,
+      "closures": 67,
+      "hits": 41,
+      "false_days": 1233,
+      "alarm_days": 1281,
+      "expected_reports": 92.30362994475426,
+      "brier": 5.492597955944125e-05,
+      "brier_skill": 0.009541268576443107,
+      "ap": 0.03865004714630934,
+      "auc": 0.987105313577929
+    },
+    "2026": {
+      "rows": 1625691,
+      "closures": 298,
+      "hits": 222,
+      "false_days": 3538,
+      "alarm_days": 3786,
+      "expected_reports": 258.3621872011903,
+      "brier": 0.00017995053280467168,
+      "brier_skill": 0.01817605965930824,
+      "ap": 0.030019703909504928,
+      "auc": 0.9857994302230849
+    },
+    "routes": {
+      "cut": 0.015645806046654887,
+      "rows": 30650,
+      "closures": 5,
+      "hits": 3,
+      "false_days": 55,
+      "alarm_days": 58,
+      "expected_reports": 16.249428274500417,
+      "brier": 0.0001662740453081076,
+      "brier_skill": -0.019414525636625823,
+      "ap": 0.07292361111488016,
+      "auc": 0.9565867188774677
+    },
+    "budgets": [
+      {
+        "days": 1000,
+        "expected_hits": 98.0,
+        "threshold": 0.021689662366793323,
+        "false_days": 866.0,
+        "ties": 1,
+        "tie_fraction": 1.0
+      },
+      {
+        "days": 5000,
+        "expected_hits": 260.0,
+        "threshold": 0.003696856034143815,
+        "false_days": 4704.0,
+        "ties": 1,
+        "tie_fraction": 1.0
+      },
+      {
+        "days": 10000,
+        "expected_hits": 309.0,
+        "threshold": 0.001130832973852825,
+        "false_days": 9667.0,
+        "ties": 1,
+        "tie_fraction": 1.0
+      }
+    ]
+  },
+  "trees": {
+    "cut": 0.0009740701629362915,
+    "county": {
+      "rows": 2833834,
+      "closures": 365,
+      "hits": 268,
+      "false_days": 10207,
+      "alarm_days": 10518,
+      "expected_reports": 252.16969854084687,
+      "brier": 0.00012816062152308977,
+      "brier_skill": 0.004853850855682906,
+      "ap": 0.012143010733950788,
+      "auc": 0.9740882371706454
+    },
+    "metro": {
+      "rows": 744891,
+      "closures": 110,
+      "hits": 69,
+      "false_days": 2404,
+      "alarm_days": 2483,
+      "expected_reports": 64.39243298583986,
+      "brier": 0.00014723533615739024,
+      "brier_skill": 0.0028367550092370797,
+      "ap": 0.008952145880960017,
+      "auc": 0.9598576872688994
+    },
+    "2025": {
+      "rows": 1208143,
+      "closures": 67,
+      "hits": 44,
+      "false_days": 3124,
+      "alarm_days": 3179,
+      "expected_reports": 58.57881201968865,
+      "brier": 5.517301268872067e-05,
+      "brier_skill": 0.005086616664757293,
+      "ap": 0.011124879940495824,
+      "auc": 0.9726904042757416
+    },
+    "2026": {
+      "rows": 1625691,
+      "closures": 298,
+      "hits": 224,
+      "false_days": 7083,
+      "alarm_days": 7339,
+      "expected_reports": 193.59088652115824,
+      "brier": 0.0001824018449166998,
+      "brier_skill": 0.004801512336079505,
+      "ap": 0.012891573134498523,
+      "auc": 0.9715685022744958
+    },
+    "routes": {
+      "cut": 0.00495375565376166,
+      "rows": 30650,
+      "closures": 5,
+      "hits": 1,
+      "false_days": 111,
+      "alarm_days": 114,
+      "expected_reports": 12.626313204956146,
+      "brier": 0.00017239126972062922,
+      "brier_skill": -0.05691880004787375,
+      "ap": 0.011135880744684757,
+      "auc": 0.9804927394354708
+    },
+    "budgets": [
+      {
+        "days": 1000,
+        "expected_hits": 39.0,
+        "threshold": 0.01417674143768949,
+        "false_days": 911.0,
+        "ties": 1,
+        "tie_fraction": 1.0
+      },
+      {
+        "days": 5000,
+        "expected_hits": 177.0,
+        "threshold": 0.003700356904523399,
+        "false_days": 4757.0,
+        "ties": 16,
+        "tie_fraction": 0.375
+      },
+      {
+        "days": 10000,
+        "expected_hits": 264.0,
+        "threshold": 0.0011675525920809477,
+        "false_days": 9692.0,
+        "ties": 2,
+        "tie_fraction": 0.5
+      }
+    ]
+  },
+  "FLASH": {
+    "cut": 0.10000000149011612,
+    "county": {
+      "hits": 250,
+      "closures": 365,
+      "false_days": 16453,
+      "alarm_days": 16715,
+      "ap": 0.004791260863725754,
+      "auc": 0.824304183559069
+    },
+    "budgets": [
+      {
+        "days": 1000,
+        "expected_hits": 39.01176470588236,
+        "threshold": 0.800000011920929,
+        "false_days": 954.2411764705882,
+        "ties": 170,
+        "tie_fraction": 0.2529411764705882
+      },
+      {
+        "days": 5000,
+        "expected_hits": 136.50233281493,
+        "threshold": 0.20000000298023224,
+        "false_days": 4847.357698289269,
+        "ties": 2572,
+        "tie_fraction": 0.26749611197511663
+      },
+      {
+        "days": 10000,
+        "expected_hits": 193.99043840911406,
+        "threshold": 0.10000000149011612,
+        "false_days": 9787.179127250534,
+        "ties": 9831,
+        "tie_fraction": 0.3169565659648052
+      }
+    ]
+  },
+  "paired_vs_trees": {
+    "blocks": 20,
+    "extra": 30,
+    "lost": 35,
+    "net": -5,
+    "interval95": [
+      -20.0,
+      9.0
+    ]
+  },
+  "paired_10000_including_ties": {
+    "blocks": 20,
+    "extra": 54,
+    "lost": 9,
+    "net": 45,
+    "interval95": [
+      20.975000000000023,
+      70.0
+    ]
+  },
+  "uncalibrated": {
+    "expected": 593.7438982648486,
+    "brier": 0.0001494110310927406
+  },
+  "seconds": {
+    "prepare": 10.578446943000017,
+    "storm_folds": 34.87730953299979
+  },
+  "shared_tree_cut": {
+    "tree_cut": 0.0009740701629362915,
+    "paired": {
+      "blocks": 20,
+      "extra": 51,
+      "lost": 9,
+      "net": 42,
+      "interval95": [
+        19.0,
+        67.0
+      ]
+    },
+    "storm": {
+      "hits": 310,
+      "false_days": 10490,
+      "days": 10824
+    },
+    "trees": {
+      "hits": 268,
+      "false_days": 10207,
+      "days": 10518
+    }
+  }
+}
