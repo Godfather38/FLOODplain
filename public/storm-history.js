@@ -14,8 +14,8 @@ export const midnight = t=>Math.floor((t-7*H)/(24*H))*24*H+7*H;
 export function valid(snapshot,now) {
   const frames=snapshot?.frames;
   return snapshot?.schema===schema && Array.isArray(frames)&&frames.length>=3&&frames.length<=6
-    && frames.every(({at,r,c},i)=>Number.isSafeInteger(at)&&at%H===0&&at<=now&&
-      (!i||at===frames[i-1].at+H)&&vector(r)&&vector(c))
+    && frames.every((f,i)=>f&&Number.isSafeInteger(f.at)&&f.at%H===0&&f.at<=now&&
+      (!i||f.at===frames[i-1].at+H)&&vector(f.r)&&vector(f.c))
     && Number.isSafeInteger(snapshot.day)&&midnight(snapshot.day)===snapshot.day&&snapshot.day<=now
     && Array.isArray(snapshot.wet)&&snapshot.wet.length===SITES.length&&snapshot.wet.some(numeric)
     && snapshot.wet.every(v=>v===null||numeric(v));
@@ -39,6 +39,7 @@ export async function fillHistory(seed,end,now,fetcher=fetch,onProgress=()=>{}) 
   let frames=valid(seed,now)?seed.frames:[];
   const start=end-96*H;
   if(!frames.length||frames.at(-1).at<start)frames=[];
+  const resuming=frames.length>0;
   const read=async (p,t)=>project(await fetchCrop(p,t,CROP,fetcher));
   const day=midnight(now);
   let wet=seed?.day===day&&frames.length?seed.wet:null;
@@ -53,7 +54,7 @@ export async function fillHistory(seed,end,now,fetcher=fetch,onProgress=()=>{}) 
   for(let at=frames.length?frames.at(-1).at+H:start;at<=end;at+=H) {
     const [rain,crest]=await Promise.all([read(RAIN,at),read(CREST,at)]);
     frames=append(frames,at,rain,crest);
-    if(seed&&frames.length>=3&&at<end)onProgress(snapshot());
+    if(resuming&&frames.length>=3&&at<end)onProgress(snapshot());
   }
   const out=snapshot();
   if(!valid(out,now))throw Error('Weather history incomplete');

@@ -7,8 +7,8 @@ Every route card shows two things side by side. They answer different questions,
 | What it is | A 1–5 risk **rating** for the road right now, at the latest check. Not a promise that it is passable. | A **percent chance** that the county reports a barricade point on this route Closed within the next 60 minutes. A probability, not a score and not a rating. |
 | Label on the card | **Live risk** (1–5) | **Closure in 1 hour** (percent chance) |
 | Markup | `data-angle="scorecard"` | `data-angle="one-hour-predictor"` |
-| Code | `public/logic.js` (`riskScore`, `routeScore`, `rateRoutes`) | `public/closure-predictor.js` (model in `public/closure-tree-model.js`) |
-| Inputs | County closures and barricades, TransView, USGS gauges, county rain and stream sensors, weather alerts, HAND, SFINCS water over the road. | NOAA MRMS radar rain (last 1 h and 3 h), NOAA FLASH streamflow and rain over flash-flood guidance, the two nearest USGS gauges, the county list, and the month. It does not use SFINCS, HAND or the scorecard. |
+| Code | `public/logic.js` (`riskScore`, `routeScore`, `rateRoutes`) | `public/closure-predictor.js` (model in `public/storm-model.js`) |
+| Inputs | County closures and barricades, TransView, USGS gauges, county rain and stream sensors, weather alerts, HAND, SFINCS water over the road. | NOAA MRMS radar rain (last 1 h and 3 h), NOAA FLASH streamflow and rain over flash-flood guidance, the two nearest USGS gauges, the county list, terrain, accumulated weather and county reporting history. It does not use SFINCS, HAND or the scorecard. |
 | Output | 1 to 5, or No data. | A percent, a percent range, Closed, Loading, or Unavailable with its reason. Missing inputs are never shown as 0%. |
 | Changes routing, alerts or texts? | Yes. | No. |
 

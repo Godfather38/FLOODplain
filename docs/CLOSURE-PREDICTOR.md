@@ -1,4 +1,35 @@
-# 1-hour predictor: percent chance of closure in the next hour
+# 1-hour predictor · December 24, 2026
+
+The route and crossing percentages now use [the frozen 47-coefficient model](../public/storm-model.js). It estimates a county Closed report in the next hour. The independent 1–5 scorecard, routing, notifications and SFINCS calculations are unchanged. A county closure overrides the percentage. An unavailable estimate gives no assurance of road conditions.
+
+## Same warning budget
+
+We replayed 2,833,834 eligible point-hours across 247 sampled dates in 2025–26. The models learned from 2021–24. The previous predictor was refit to keep test years out of training. FLASH CREST is the raw local streamflow ranking. It is one product, not an evaluation of the whole NOAA warning system.
+
+| Flagged barricade-days | New predictor | Previous trees | FLASH CREST |
+|---:|---:|---:|---:|
+| 1,000 | 98 | 39 | 39.0 |
+| 5,000 | 260 | 177 | 136.5 |
+| 10,000 | 309 | 264 | 194.0 |
+
+Each column counts hits among 365 eligible reports. One barricade on one Arizona date counts once toward the budget. A hit requires a flag in the immediately preceding issue hour. The replay allocates fractional credit at tied cutoffs. Selecting a fixed number of days after seeing the distribution is a ranking exercise. The app displays probabilities and never turns this budget into a warning threshold.
+
+At 10,000, misses fell from 101 to 56 (44.6%). Of those 10,000 flagged days, 9,667 had no eligible closure at that location. Other flagged days can still miss the correct hour. These seasons were used in earlier research. The sample includes July through September plus dates around county changes. It cannot estimate year-round alert volume. The separate local route check flagged 3 of 5 positive route-hours with 55 false route-days and predicted about 16 positive route-hours. Nearby closures can coincide, so combining points as independent tends to overstate the route percentage.
+
+[Benchmark details and code](https://github.com/Godfather38/FLOODplain/blob/f16bcd3ee4634dc62ef35889e0e04dfa1c009b4c/tools/closure/STORM-1H.md) · [Recorded results](https://github.com/Godfather38/FLOODplain/blob/f16bcd3ee4634dc62ef35889e0e04dfa1c009b4c/tools/closure/storm_results.json)
+
+## Persistent weather history
+
+- The [archive job](../.github/workflows/closure-weather.yml) updates the dedicated closure-weather branch hourly and on radar or map job completion. The seed covers 97 consecutive hours ending 2026-12-24 20 UTC at 526 county sites and 23 mapped crossings. Hourly NOAA MRMS radar rain and FLASH CREST each update a running total as current value plus 0.84 times the previous total. The last six checkpoints carry the earlier history forward. The 72-hour rainfall product is sampled separately at Arizona midnight.
+- The [browser](../public/storm-live.js) caches measurements locally, loads newer shared history when needed and can fill up to 12 missing hours directly from NOAA. It interpolates the older totals between hourly boundaries and adds the two newest scans at one-hour spacing. At exact hours this matches the training recurrence. A missing midnight file can be marked unknown for two hours. Missing archive coverage, stale radar or missing county history makes the estimate unavailable.
+- Archived county records are extended through the public ArcGIS change log. A report becomes usable only after both entry and effective time. Prior counts omit the newest seven full days. Historical site terrain uses [Mapzen Skadi tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md). Terrain describes the surrounding landscape, not surveyed road height. Mapped crossings without a matched county point have no prior counts of their own. Their caution range is exploratory.
+- The model is frozen. No automatic learning, online threshold tuning or official warning actions occur. Previous tree weights remain for the regression tests. To verify a checkpoint, run `node tools/storm-history.mjs history.json` on a local copy. A failed download leaves the original checkpoint intact.
+
+## Previous release notes through December 18
+
+The remaining sections document the earlier predictor and its historical tests.
+
+### Earlier tree predictor
 
 > **Two angles, never mixed:** the **scorecard** is the 1–5 risk rating; the **1-hour predictor** is this percent chance of closure. The percent is not a score or a rating. [SCORING.md](SCORING.md) has the rule for agents and every state the tile can show.
 
