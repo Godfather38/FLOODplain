@@ -1,3 +1,7 @@
+import {mountNavigation} from './metro-nav.js?v=dev';
+import {mountTraffic,visibleTraffic} from './metro-traffic.js?v=dev';
+import {freshEvents,matchEvent,outlook} from './metro-road.js?v=dev';
+import {bench} from './metro-bench.js?v=dev';
 // Metro scorecard and separate 1-hour county estimates. Independent of the routes app.
 import {outlines} from './metro-sites.js?v=dev';
 import {points,matches,evaluate,countyReports} from './metro-model.js?v=dev';
@@ -36,6 +40,32 @@ for(const [name,path] of Object.entries(outlines)){
 }
 const layer=L.layerGroup().addTo(map);
 let shown=[],selected=null,limit=18,busy=false,radar,flows={},reports=new Map(),checked=0;
+const nav=mountNavigation({map,L,points});
+const overlay=mountTraffic({map,L});
+let feed=null;
+const pct=q=>q<.0001?'&lt;0.01%':(q*100).toFixed(2)+'%';
+function range(low,high){
+  if(!Number.isFinite(low))return busy?'Loading…':'Unavailable';
+  return pct(low)===pct(high)?pct(low):pct(low)+'–'+pct(high);
+}
+function wards(){
+  $('wards').innerHTML=bench.map(b=>{
+    const name='Ward '+b.ward;
+    const local=points.filter(p=>p.city&&p.area===name);
+    const result=outlook(local);
+    const signals=local.map(p=>p.result?.weather?.road?.level);
+    const watch=signals.includes('caution')?'Road caution':signals.includes('watch')?'Road watch':signals.includes('ok')?'Low road signal':'No road data';
+    const level=result.closures?'Closure listed':result.count?range(result.low,result.high):busy?'Checking…':'Unavailable';
+    return `<button data-ward="${b.ward}" aria-pressed="${area.value===name}">Ward ${b.ward}<strong>${level}</strong><small>${watch}</small><small>${result.count}/${result.total} estimates</small></button>`;
+  }).join('');
+}
+$('wards').onclick=e=>{
+  const b=e.target.closest('[data-ward]');
+  if(!b)return;
+  area.value='Ward '+b.dataset.ward;search.value='';filter();
+};
+const hits=(n,d)=>d?n+'/'+d:'—';
+$('benchRows').innerHTML=bench.map(b=>`<tr><th>${b.ward}</th><td>${hits(b.roadClosures,b.closures)}</td><td>${hits(b.flagged,b.closures)}</td><td>${hits(b.roadHits,b.floodHours)}</td><td>${hits(b.roadPrior,b.floodHours)}</td></tr>`).join('');
 const loc=p=>[p.area,p.hood].filter(Boolean).join(' · ');
 const desc=p=>p.result?.status??'Checking…';
 function badge(p){
@@ -44,15 +74,19 @@ function badge(p){
 }
 function detail(){
   const p=selected;
+  nav.select(p);
   $('selection').hidden=!p;
   if(!p)return;
   const r=p.result,w=r?.weather,q=w?.chance;
-  const chance=q<.0001?'&lt;0.01%':(q*100).toFixed(2)+'%';
+  const chance=range(q,w?.high);
   $('selection').innerHTML=`<button id="dismiss" aria-label="Close details">×</button>
     <div style="display:flex;gap:10px;align-items:center">${badge(p)}<div><strong>${esc(p.name)}</strong><span class="sub">${esc(loc(p))}</span></div></div>
     <p><b>${words[r?.score??0]}</b> · ${esc(desc(p))}</p>
     ${w?`<p>Nearby rain · Last hour <b>${inches(w.hour)}</b> · AI next hour <b>${inches(w.mm)}</b></p>`:'<p>'+ (busy?'Checking weather…':'Weather unavailable')+'</p>'}
-    ${Number.isFinite(q)?`<p data-angle="one-hour-predictor">County closure in 1 hour · <b>${chance}</b></p>`:''}
+    ${Number.isFinite(q)?`<p data-angle="one-hour-predictor">${w.proxy?'1-hour closure estimate · Experimental':'County closure in 1 hour'} · <b>${chance}</b></p>`:''}
+    ${r?.event?`<p>TransView · ${esc(r.event.name)}</p>`:''}
+    ${w?.proxy?'<p class="sub">County model applied here. The range tests both possible caution states. City probabilities are uncalibrated.</p>':''}
+    ${w?.road?`<p>Road model · ${esc({ok:'Low signal',watch:'Watch',caution:'Caution'}[w.road.level])} · ${w.road.profile?'Terrain near '+esc(w.road.profile[5])+' ≈ '+Math.round(w.road.profile[0]*3.28084).toLocaleString('en-US')+' ft elevation':'Weather only'}</p>`:''}
     <p class="sub">${esc(p.city?'Operation Splash · '+p.kind:r?.details||'County flood inventory')} · ${p.lat.toFixed(5)}, ${p.lon.toFixed(5)}</p>`;
   $('dismiss').onclick=()=>{selected=null;detail();draw(false);fit();};
 }
@@ -65,10 +99,12 @@ function fit(){
   else map.setView([32.23,-110.96],10,{animate:false});
 }
 function list(){
+  wards();
   $('count').textContent=shown.length+' crossing'+(shown.length===1?'':'s');
   $('list').innerHTML=shown.slice(0,limit).map(p=>`<button class="item" data-index="${p.i}" aria-pressed="${p===selected}">
     ${badge(p)}<span class="label">${esc(p.name)}<span class="sub">${esc(loc(p))}</span>
-    <span class="status">${esc(desc(p))}</span></span><span aria-hidden="true">›</span></button>`).join('')+
+    <span class="status">${esc(desc(p))}</span>
+    ${Number.isFinite(p.result?.weather?.chance)?`<span data-angle="one-hour-predictor" class="chance">1 hr · ${range(p.result.weather.chance,p.result.weather.high)}${p.result.weather.proxy?' · Experimental':''}</span>`:''}</span><span aria-hidden="true">›</span></button>`).join('')+
     (shown.length>limit?'<button id="more">Show more</button>':shown.length?'':'<p class="empty">No matching crossings in this inventory. Try a nearby street or another area.</p>');
 }
 $('list').onclick=e=>{
@@ -117,11 +153,17 @@ async function gauges(now){
 }
 function update(){
   const now=Date.now();
+  const events=freshEvents(feed,now);
+  overlay.update(feed);
   for(const p of points){
+    const event=events&&p.city?matchEvent(p,events):null;
     const report=reports.get(p.id);
-    try{p.result=evaluate(p,radar,flows,report,now);}
-    catch{p.result=evaluate(p,null,flows,report,now);}
+    try{p.result=evaluate(p,radar,flows,report,now,event);}
+    catch{p.result=evaluate(p,null,flows,report,now,event);}
   }
+  const transport=visibleTraffic(feed,now);
+  nav.update(transport?.map(e=>({...e,kind:e.kind==='workClosure'?'work':e.kind==='work'?'construction':e.kind}))??events);
+  $('citytime').textContent=events?'Tucson · '+events.length+' listings · Checked '+time(feed.checked)+' MST':busy?'Checking Tucson…':'Tucson feed unavailable or stale';
   const weather=points.filter(p=>p.result.weather).length;
   $('stamp').textContent=(weather?'Weather '+time(radar.time)+' MST · '+weather+'/'+points.length+' rated':busy?'Reading radar…':'Weather unavailable')+
     (reports.size?' · County '+time(checked):busy?'':' · County feed unavailable');
@@ -134,15 +176,18 @@ async function refresh(){
   const query=new URLSearchParams({where:'1=1',outFields:'GlobalID,Location,Status,Direction,timeUpdated',returnGeometry:'true',outSR:4326,f:'json'});
   const status=read(SOURCES.closures+'/query?'+query).then(countyReports).catch(()=>new Map()).then(v=>{reports=v;checked=Date.now();update();});
   const weather=loadClosureRadar(now,(url,opts)=>fetch(url,opts??{signal:AbortSignal.timeout(30000)})).catch(()=>null);
+  const city=read('https://raw.githubusercontent.com/Godfather38/FLOODplain/metro-traffic/city.json')
+    .catch(()=>feed).then(value=>{feed=value;update();});
   const gauge=gauges(now).catch(()=>({}));
   await Promise.all([weather.then(value=>{radar=value;update();}),
-    gauge.then(value=>{flows=value;if(radar)update();}),status]);
+    gauge.then(value=>{flows=value;if(radar)update();}),status,city]);
   busy=false;$('refresh').disabled=false;$('refresh').textContent='Refresh';update();
 }
 $('refresh').onclick=refresh;
 filter();refresh();
 function tick(){
   if(document.hidden)return;
+  if(feed&&!freshEvents(feed,Date.now())){feed=null;update();}
   if(radar?.status==='ok'&&Date.now()-radar.time>1800000){radar=null;update();}
   if(!busy&&Date.now()-checked>=600000){reports.clear();update();refresh();}
 }

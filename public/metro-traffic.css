@@ -1,0 +1,8 @@
+#traffic{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:7px 0}
+#traffic button{min-height:38px;padding:6px 11px;border-radius:22px}
+#traffic button[aria-pressed=true]{background:var(--accent);color:var(--paper)}
+#traffic a{margin-left:auto;white-space:nowrap}
+.metro-traffic-pin{display:grid;place-items:center;box-sizing:border-box;font:800 16px/1 system-ui;color:white;border:1.5px solid white;border-radius:4px;background:#a95400;box-shadow:0 1px 4px #0005}
+.metro-traffic-pin.closure{background:#912042}
+.metro-traffic-pin.incident{background:#502e91}
+.metro-traffic-pin:focus-visible{outline:3px solid #163bdf}

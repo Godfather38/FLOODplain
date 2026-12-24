@@ -10,6 +10,8 @@
 <link rel="stylesheet" href="metro.css?v=dev">
 <script defer src="vendor/leaflet/leaflet.js"></script>
 <script type="module" src="metro.js?v=dev"></script>
+<link rel="stylesheet" href="metro-nav.css?v=dev">
+<link rel="stylesheet" href="metro-traffic.css?v=dev">
 </head>
 <body>
 <header><div class="wrap bar"><a href="./#/" aria-label="Back to FLOODplain routes">‹ &nbsp; FLOODplain</a><button id="refresh">Refresh</button></div></header>
@@ -21,16 +23,30 @@
 <input type="search" aria-label="Search roads and neighborhoods" placeholder="Street or neighborhood" id="search">
 </div>
 <nav aria-label="Quick areas" id="quick"></nav>
+<details id="compare">
+<summary>Compare all six wards · Next hour</summary>
+<p>Highest crossing estimate in each ward. These experimental ranges use city flood locations and a model trained on county reports. The road watch is a separate signal. The old county cutoff flagged only 1 of 13 closure hours in the city replay. A low percentage cannot establish that the road is clear. Tap a ward for details.</p>
+<div id="wards" data-angle="one-hour-predictor"></div>
+</details>
 <section class="layout">
 <div class="map-panel">
 <div id="map" aria-label="Flood crossing map"></div>
 <div class="key" aria-label="1 to 5 risk scale"><b>Live risk</b><span>Low</span><span id="scale"></span><span>Severe</span><span class="missing">– No data</span></div>
 <div id="selection" hidden></div>
+<div id="navigation"></div>
+<div id="traffic"></div>
+<div id="citytime" class="sub">Checking Tucson…</div>
 <p class="warning">Follow posted closures. Never enter floodwater.</p>
+<details id="results-table"><summary>Ward benchmarks · Historical replay</summary>
+<p>Each fraction counts hours flagged out of the hours tested. A flag can be anywhere in the same ward. A dash means no eligible case.</p>
+<table><thead><tr><th>Ward</th><th>Road<br>closure</th><th>1 hr<br>closure</th><th>Road<br>flood</th><th>Day<br>before</th></tr></thead><tbody id="benchRows"></tbody></table>
+<p>The first two columns compare the height-aware road watch and the original 1-hour probability cutoff on reported closure hours. The last two compare road watches during broader flood reports and at the same hour a day earlier.</p>
+<p>The road watch flagged 11 of 13 closure hours somewhere in the affected ward, including 7 of 11 at the particular matched crossing. It also flagged 6 of the 13 comparison hours. A day earlier can also be stormy. These tests cannot establish street-level accuracy. <a href="https://github.com/Godfather38/FLOODplain/blob/ccr-ae06b197-a01a6o/docs/METRO.md">Methods and counts</a></p>
+</details>
 <details><summary>How Metro works &amp; coverage</summary>
-<p>Metro rates known flood locations. The 1–5 scale uses recent radar rain, the AI model’s next-hour rain estimate and storm signal, plus county reports where available. A number cannot tell you water depth or whether a road is passable.</p>
+<p>Metro rates known flood locations. The 1–5 scale uses recent radar rain, the AI model’s next-hour rain estimate and storm signal, a terrain-based road model, and matching county or Tucson reports. The road model compares the road with nearby ground. Five sites without a reliable street match use weather only. A number cannot tell you water depth or whether a road is passable.</p>
 <p>City Operation Splash marks flood-prone places. It does not report whether they are open. Street labels starting with “Near” are approximate. A blank area means no matching inventory here.</p>
-<p>The separate 1-hour percentage estimates a new county closure report at that point. It is available only for matched county points. The experimental Metro rating has not been validated across the city. No route or alert settings change here.</p>
+<p>TransView reports closures and road work. A missing listing cannot establish that a street is open. The separate 1-hour percentage estimates a new closure report. On city streets, we run the county model with and without a caution to show how much that assumption matters. The experimental Metro rating has not been validated across the city. No route or alert settings change here.</p>
 <p><a href="https://www.tucsonaz.gov/Departments/Transportation-Mobility/DTM-Projects-Programs/Operation-Splash">Operation Splash</a> · <a href="https://www.pima.gov/road-closure-updates">Pima County</a> · <a href="https://maps.pagregion.com/transview/map.aspx">TransView</a></p>
 </details>
 </div>
