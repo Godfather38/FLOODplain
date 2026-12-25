@@ -6,7 +6,12 @@ on:
   schedule:
     - cron: '4,19,34,49 * * * *'
   workflow_run:
-    workflows: ['Radar rainfall outlook']
+    workflows:
+      - Radar rainfall outlook
+      - Live all-route map package
+      - Live all-route SFINCS when rain is forecast
+      - Snapshot Pima ALERT rain/stream data
+      - Wash Watch alerts
     types: [completed]
 permissions:
   contents: write

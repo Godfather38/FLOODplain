@@ -1,3 +1,4 @@
+import {showForecastProof} from './forecast-proof.js?v=dev';
 import { closureGaugeInputs, closureEstimateHtml, loadClosureRadar, routeClosureModel } from './closure-predictor.js?v=dev';
 import { projectedScore, refreshRadar } from './radar.js?v=dev';
 import { routeModelText } from './road-forecast.js?v=dev';
@@ -949,6 +950,7 @@ function render() {
     updateCheckAge();
   }
   updateRadar();
+  if(w.screen==='home')showForecastProof($('#screen .closure-banner')||$('#screen a[href="metro.html"]'));
   wire(w);
   if (['route', 'stretch'].includes(w.screen)) {
     const tracking = document.createElement('section');

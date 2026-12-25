@@ -6,7 +6,9 @@ This file is built from `public/updates.js` by `node tools/build_changelog.mjs`.
 
 ## December 24, 2026
 
-- Tucson Metro now shows experimental 1-hour estimates for all six wards, a terrain-based road watch, TransView traffic reports and route previews. Explore 493 flood locations without a flood simulation. Directions do not automatically avoid flooding.
+- Metro now looks for a detour around reported closures, road cautions and crossings flagged by the 1-hour predictor. Pick two points and tap Find route. Check the route again in Google Maps because it can change.
+- Across 367 county crossings on the Metro map, FLOODplain flagged 220 of 286 closure reports (77%) in the preceding hour. Raw NOAA FLASH CREST flagged about 115 (40%) at the same 16,291 crossing-hour flags in the 2025–26 replay. Only 1.35% of our flags preceded a report. City estimates and detours were outside this comparison.
+- Tucson Metro now shows experimental 1-hour estimates for all six wards, a terrain-based road watch, TransView traffic reports and route previews. Explore 493 flood locations without a flood simulation.
 - In a small Tucson replay, the road watch flagged 11 of 13 reported closure hours somewhere in the affected ward and 6 of 13 comparison hours a day earlier. At matched locations it flagged 7 of 11. The original county probability cutoff flagged 1 of the 13 closure hours. Ward 2 had flood reports but no qualifying closure case.
 - The 1-hour closure predictor now remembers earlier rain and streamflow between visits. It uses terrain, 72-hour rainfall and county reporting history alongside live radar and river readings.
 - How many of 365 Pima County closure reports did each method flag in the preceding hour? We replayed 2025 and 2026 with the same warning budget for each method. One flagged barricade on one Arizona date counts once.
