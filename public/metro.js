@@ -1,3 +1,4 @@
+import {showForecastProof} from './forecast-proof.js?v=dev';
 import {mountNavigation} from './metro-nav.js?v=dev';
 import {mountTraffic,visibleTraffic} from './metro-traffic.js?v=dev';
 import {freshEvents,matchEvent,outlook} from './metro-road.js?v=dev';
@@ -18,6 +19,7 @@ const tone=n=>RISK_COLORS[n]??UNKNOWN_COLOR;
 const words=['No data','Low','Minor','Moderate','High','Severe'];
 const inches=v=>(v/25.4).toFixed(2)+'″';
 const coords=p=>[p.lat,p.lon];
+showForecastProof($('stamp'));
 const area=$('area'),search=$('search');
 const regions=[...new Set(points.map(p=>p.area))].sort();
 for(const a of [...regions.filter(a=>a.startsWith('Ward ')),...regions.filter(a=>!a.startsWith('Ward '))])
@@ -162,7 +164,16 @@ function update(){
     catch{p.result=evaluate(p,null,flows,report,now,event);}
   }
   const transport=visibleTraffic(feed,now);
-  nav.update(transport?.map(e=>({...e,kind:e.kind==='workClosure'?'work':e.kind==='work'?'construction':e.kind}))??events);
+  // Include city incident closures even when absent from the regional traffic overlay.
+  const routing=transport?.map(e=>e.kind==='work'?{...e,kind:'construction'}:e)??events;
+  if(transport&&events){
+    for(const e of events){
+      if(!routing.some(r=>r.name===e.name&&(r.kind===e.kind||(r.kind==='workClosure'&&e.kind==='work'))&&
+          JSON.stringify(r.parts)===JSON.stringify(e.parts)))routing.push(e);
+    }
+  }
+  nav.update(routing,{loading:busy,county:reports.size>0,weather:points.some(p=>p.result.weather),
+    partial:!!routing&&!!feed&&(!transport||!feed.work||!feed.incidents)});
   $('citytime').textContent=events?'Tucson · '+events.length+' listings · Checked '+time(feed.checked)+' MST':busy?'Checking Tucson…':'Tucson feed unavailable or stale';
   const weather=points.filter(p=>p.result.weather).length;
   $('stamp').textContent=(weather?'Weather '+time(radar.time)+' MST · '+weather+'/'+points.length+' rated':busy?'Reading radar…':'Weather unavailable')+
@@ -171,7 +182,7 @@ function update(){
 }
 async function refresh(){
   if(busy)return;
-  busy=true;$('refresh').disabled=true;$('refresh').textContent='Checking…';
+  busy=true;nav.update(null,{loading:true});$('refresh').disabled=true;$('refresh').textContent='Checking…';
   const now=Date.now();
   const query=new URLSearchParams({where:'1=1',outFields:'GlobalID,Location,Status,Direction,timeUpdated',returnGeometry:'true',outSR:4326,f:'json'});
   const status=read(SOURCES.closures+'/query?'+query).then(countyReports).catch(()=>new Map()).then(v=>{reports=v;checked=Date.now();update();});

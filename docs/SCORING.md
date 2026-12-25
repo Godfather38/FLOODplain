@@ -10,7 +10,7 @@ Every route card shows two things side by side. They answer different questions,
 | Code | `public/logic.js` (`riskScore`, `routeScore`, `rateRoutes`) | `public/closure-predictor.js` (model in `public/storm-model.js`) |
 | Inputs | County closures and barricades, TransView, USGS gauges, county rain and stream sensors, weather alerts, HAND, SFINCS water over the road. | NOAA MRMS radar rain (last 1 h and 3 h), NOAA FLASH streamflow and rain over flash-flood guidance, the two nearest USGS gauges, the county list, terrain, accumulated weather and county reporting history. It does not use SFINCS, HAND or the scorecard. |
 | Output | 1 to 5, or No data. | A percent, a percent range, Closed, Loading, or Unavailable with its reason. Missing inputs are never shown as 0%. |
-| Changes routing, alerts or texts? | Yes. | No. |
+| Changes routing, alerts or texts? | Yes. | Only the Metro drive planner checks the forecast separately to select detours. No change to standard routes, alerts or texts. |
 
 ## Rule for every agent and contributor
 

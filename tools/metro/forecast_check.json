@@ -1,0 +1,49 @@
+{
+  "test_cut": 0.0036146585249464784,
+  "excluded_missing_crest": 0,
+  "excluded_reports": 0,
+  "combined": {
+    "pins": 367,
+    "hours": 1972078,
+    "reports": 286,
+    "flags": 16291,
+    "model_hits": 220,
+    "model_false_flags": 16071,
+    "flash_expected_hits": 114.96712948014208,
+    "flash_above_hits": 114,
+    "flash_tied_hits": 36,
+    "flash_tied_hours": 15485,
+    "flash_slots": 416,
+    "flash_cut": 0.20000000298023224
+  },
+  "by_year": {
+    "2025": {
+      "pins": 331,
+      "hours": 839399,
+      "reports": 52,
+      "flags": 4014,
+      "model_hits": 37,
+      "model_false_flags": 3977,
+      "flash_expected_hits": 17.37447573397244,
+      "flash_above_hits": 15,
+      "flash_tied_hits": 3,
+      "flash_tied_hours": 1669,
+      "flash_slots": 1321,
+      "flash_cut": 0.30000001192092896
+    },
+    "2026": {
+      "pins": 367,
+      "hours": 1132679,
+      "reports": 234,
+      "flags": 12277,
+      "model_hits": 183,
+      "model_false_flags": 12094,
+      "flash_expected_hits": 97.79798550315354,
+      "flash_above_hits": 96,
+      "flash_tied_hits": 25,
+      "flash_tied_hours": 10623,
+      "flash_slots": 764,
+      "flash_cut": 0.20000000298023224
+    }
+  }
+}

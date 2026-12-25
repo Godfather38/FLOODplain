@@ -13,7 +13,39 @@ Open [Metro](https://floodplain.duckdns.org/metro.html) directly or below the Ro
 
 [TransView](https://maps.pagregion.com/transview/map.aspx) supplies regional traffic and a separate Tucson list. The collector posts to Map.aspx/GetData with theDataType RoadClosure or Incident and to Map.aspx/GetConstructionEvents. This public website interface can change. It currently requires no key. The city list filters for Tucson jurisdiction. Matching to a pin requires both street text and geometry within 60 m. Missing events do not establish that a road is open.
 
-The [snapshot](https://raw.githubusercontent.com/Godfather38/FLOODplain/metro-traffic/city.json) runs on a 15-minute schedule and after radar jobs. Schedule delays are possible. The app drops snapshots older than 45 minutes. Regional traffic shows active work, restrictions and approximate crash locations. There are no live traffic speeds. Requesting a route sends endpoints to public OSRM. Google Maps directions are external. Neither route automatically avoids flood hazards.
+The [snapshot](https://raw.githubusercontent.com/Godfather38/FLOODplain/metro-traffic/city.json) runs on a 15-minute schedule and after radar jobs. Schedule delays are possible. The app drops snapshots older than 45 minutes. Regional traffic shows active work, restrictions and approximate crash locations. There are no live traffic speeds. Requesting a route sends endpoints to public OSRM. Google Maps directions are external. Metro checks OSRM alternatives using the rules below. External directions can change.
+
+## Automatic detours
+
+In **Plan a drive**, pick two locations, then tap **Find route**. Metro requests driving alternatives from [OSRM](https://project-osrm.org/) and checks every segment, including the gaps to the snapped start and destination. Map filters never limit these checks. The proximity window is 45 metres, so a parallel street, bridge or side road can trigger a detour.
+
+A listed closure, active work closure, flood restriction or a live scorecard rating of 3 or higher rules out a candidate. Independently, the 1-hour predictor rules out a candidate when the lower available estimate reaches the frozen 0.3615% cutoff. This is an intentionally sensitive setting for a rare report. A forecast never declares a road closed or changes its 1–5 rating. City estimates remain experimental.
+
+If no initial option passes, Metro can request up to two more paths via points on either side of the first conflict. It checks those paths the same way. If all fail, Metro withholds the directions link. Among remaining options, it prefers complete forecast coverage at nearby mapped crossings, then travel time with one minute per nearby traffic report capped at three. This preference is a heuristic. Travel times exclude traffic delays. Unmapped streets can flood and a drive can extend beyond the forecast hour.
+
+Refreshing the data rechecks loaded alternatives locally. Tap **Find route** again for a new search. Maps receives a waypoint on the detour when possible. Maps may calculate a different path. Review the route before starting. Never drive through floodwater or around barricades.
+
+## Local forecast check
+
+**77% versus about 40%** of county closure reports flagged in the preceding hour at the same number of flags. This compares the frozen 1-hour predictor against the raw [NOAA FLASH CREST](https://www.nssl.noaa.gov/projects/flash/) nearby unit streamflow ranking on the 367 county pins in Metro. FLOODplain uses FLASH among its inputs. This does not test official NOAA warnings, city closures, water depths or detour performance.
+
+Sample | Reports | FLOODplain | FLASH CREST, expected | Flags per method
+---|---:|---:|---:|---:
+2025 | 52 | 37 (71%) | 17.4 (33%) | 4,014
+2026 | 234 | 183 (78%) | 97.8 (42%) | 12,277
+Both years pooled | 286 | 220 (77%) | 115.0 (40%) | 16,291
+
+The 2021–24 fit stayed fixed. No local retraining. We used 1,972,078 paired crossing-hours from the original 247 sampled dates in 2025–26, counting only existing points without an effective closure. A flag is one crossing in one hour. The outcome is a county Closed report in the following 60 minutes. Historical records and nominal radar times cannot establish actual advance notice. These seasons were also used during earlier development.
+
+The predictor used its preset cutoff. FLASH got the same number of flags, highest values first, with fractional credit for ties. In the pooled comparison it caught 114 above the cutoff and had 416 slots left among 15,485 tied hours containing 36 reports. Even giving FLASH all 36 would yield 150. The two individual years rank FLASH separately. This hour-based comparison differs from the earlier 10,000 barricade-day countywide benchmark.
+
+**False flags matter.** 16,071 of FLOODplain’s flags had no qualifying closure in the next hour. That means 1.35% of flags preceded a report. Consecutive hours can flag the same location many times. The 77% figure describes the share of reports caught, not the share of flags that proved correct.
+
+[Recorded counts](../tools/metro/forecast_check.json) · [Replay code](../tools/metro/forecast_check.py). From the current repository root, run the following with the [research revision](https://github.com/Godfather38/FLOODplain/tree/f16bcd3ee4634dc62ef35889e0e04dfa1c009b4c/tools/closure) in a separate checkout. Use its county data, USGS files and terrain setup with the 2025 and 2026 daily, hourly and radar NPZs from the closure-data branch.
+
+```sh
+python tools/metro/forecast_check.py /path/to/research/tools/closure
+```
 
 ## Metro scorecard and 1-hour predictor
 
