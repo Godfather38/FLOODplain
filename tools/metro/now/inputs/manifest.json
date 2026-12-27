@@ -1,0 +1,59 @@
+{
+  "sha256": {
+    "history.json": "10843efa79e84af3692a4e1298c3a4891140bb0eabc1555e090c9be58e92c822",
+    "closures.json": "b46483ec17bd9a7d6a5c96b43e223edd90a1a177eabdbf35b05460d69b7fc110",
+    "points.json": "e5a69011bb63ae7f5969899a4fe7f750c2f67e0edd4797bef8440ca2693b1405",
+    "frozen.json": "24c66561e5991c3897e106e44c7c6239f53f49330443831ba4f114bc39102450",
+    "mrms-hourly-2021.npz": "c468d580f2a05a9f670231d6033e9b39bde9f10af5d00ebbf47cfa7ce73d3b1d",
+    "mrms-radar-2021.npz": "08fbfc790e51e0e5800cafd0d2944cdf2c3768f6ad04c56053b22d3299d4b195",
+    "mrms-hourly-2022.npz": "1fa704c6c4057bf09e8770e4f7b792e3a327057035ee16f822fe5c5c9b636027",
+    "mrms-radar-2022.npz": "84468b20c749b188a9d8dc3434803e7201f92191ae87565df5fb12ec79be06b7",
+    "mrms-hourly-2023.npz": "8309e82602f5add28f4d8f0f3bc43dfd808630fb401bfb34c655c5446e5d8401",
+    "mrms-radar-2023.npz": "c9ee40213d843a59779a2efb4430c6e86920f1704f7cc78170196ce02a42a0c2",
+    "mrms-hourly-2024.npz": "cd1d21c0985e9b174dbc9ab01c6c29a568c0300caf488b5fa5493ae527e032ef",
+    "mrms-radar-2024.npz": "6da08c1e9abc5e7a980d1e9c6579ce0e9d41033d2a1fb6abeeb924e2920cf0b6",
+    "mrms-hourly-2025.npz": "c73ed94a71462bdd5b19029a84363c9c1b130fccb8ad87f0180385d6faf5c43e",
+    "mrms-radar-2025.npz": "40c5a8f79f0c0a04adf2d26a6d796dfcd4c6d0d43e1efa69fbeec59298f3f405",
+    "mrms-hourly-2026.npz": "bfd9943335460715585552ee0596405fd817f42fff12528eb708a4405ed275bb",
+    "mrms-radar-2026.npz": "9f18a909c8079a1b3536f585980fb509ac58e8a53f57b98d49ee5a6fd638b93e"
+  },
+  "pins": 364,
+  "splits": {
+    "train": {
+      "rows": 3197625,
+      "hours": 12325,
+      "storms": 225,
+      "reported_storms": 69,
+      "reported_hours": 2210,
+      "closed_hours": 1048,
+      "background_hours": 2287815,
+      "first_scan": 1611133200,
+      "last_scan": 1730959200,
+      "sha256": "94b3aa92a4aa10ce56e12d0a8a6875c6982bdd77401038c706b583ee547efdca"
+    },
+    "validation": {
+      "rows": 821721,
+      "hours": 2626,
+      "storms": 50,
+      "reported_storms": 9,
+      "reported_hours": 349,
+      "closed_hours": 164,
+      "background_hours": 588214,
+      "first_scan": 1751360400,
+      "last_scan": 1764655200,
+      "sha256": "cdf63e2ecc39cfdcd5ade8b10972275c5fe2bbe7234a05c02312087c886f2699"
+    },
+    "test": {
+      "rows": 1044135,
+      "hours": 3255,
+      "storms": 52,
+      "reported_storms": 18,
+      "reported_hours": 1510,
+      "closed_hours": 716,
+      "background_hours": 724202,
+      "first_scan": 1767690000,
+      "last_scan": 1797314400,
+      "sha256": "9a37058566c60f98bf3ec165715cc1511165b806ef78963df43319825a110b3c"
+    }
+  }
+}

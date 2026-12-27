@@ -1,0 +1,11 @@
+__pycache__/
+*.npz
+*.csv
+*.log
+logs/
+results*/
+raw/
+*.part
+.venv/
+inputs/points.json
+inputs/frozen.json
