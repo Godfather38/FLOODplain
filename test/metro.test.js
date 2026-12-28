@@ -16,6 +16,26 @@ test('Metro scorecard uses weather once and respects county closures even withou
   assert.equal(evaluate(p,null,{},{...p,status:'Closed'},now).score,5);
   assert.equal(evaluate(p,{status:'ok',time:now-1800001},{},null,now).score,null);
   assert.equal(rate(p,null,{mm:0,hour:0,three:0,weight:0},now).score,1);
+  // Real December 28 dry-weather case: the October 6 El Tiro county caution.
+  const date=Date.UTC(2026,11,28,16,32);
+  const dry={mm:0,hour:0,three:0,weight:0,road:{level:'ok'},chance:.00001,high:.00001};
+  const older={...p,location:'El Tiro Rd west of Cocio Rd',status:'Proceed with Caution',updated:'10/06/26, 12:09'};
+  const lowered=rate(p,older,dry,date);
+  assert.equal(lowered.score,1);
+  assert.equal(lowered.status,'County caution · 10/06/26');
+  assert.match(lowered.details,/Proceed with Caution.*updated 10\/06\/26/);
+  assert.equal(lowered.officialCaution,true);
+  assert.equal(lowered.weather,dry);
+  assert.equal(rate(p,{...older,updated:'12/28/26, 08:00'},dry,date).score,3);
+  assert.equal(rate(p,{...older,updated:'11/31/26, 08:00'},dry,date).score,3);
+  assert.equal(rate(p,{...older,updated:null},dry,date).score,3);
+  assert.equal(rate(p,older,null,date).score,3);
+  assert.equal(rate(p,older,{...dry,road:null},date).score,3);
+  assert.equal(rate(p,older,{...dry,mm:NaN},date).score,3);
+  assert.equal(rate(p,older,wet,date).score,4);
+  assert.equal(rate(p,older,{...dry,road:{level:'caution'}},date).score,4);
+  assert.equal(rate(p,{...older,status:'Closed'},dry,date).score,5);
+  assert.equal(rate(p,older,dry,date,{kind:'closed'}).score,5);
 });
 test('Newest and lagged scans start concurrently',async()=>{
   let count=0,peak=0;

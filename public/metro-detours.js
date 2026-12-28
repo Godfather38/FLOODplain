@@ -32,8 +32,10 @@ export function routeChecks(line,points,events){
     if(!Number.isFinite(w?.chance))noForecast++;
     const predicted=Number.isFinite(w?.chance)&&w.chance>=STORM.testCut;
     if(predicted)forecasts.push(p);
-    if(score>=3)warnings.push(p);
-    if(predicted||score>=3)hazards.push({i,where,reason:(score===5?'Closure · ':predicted?'1-hour forecast · ':'Road caution · ')+p.name});
+    // Official road cautions retain the existing routing exclusion even if the current flood score is low.
+    const caution=score>=3||p.result?.officialCaution===true;
+    if(caution)warnings.push(p);
+    if(predicted||caution)hazards.push({i,where,reason:(score===5?'Closure · ':predicted?'1-hour forecast · ':'Road caution · ')+p.name});
   }
   for(const e of events??[]){
     for(const part of e.parts??[]){
