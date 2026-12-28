@@ -77,6 +77,11 @@ test('a stale estimate is unknown and a live scorecard caution independently div
   const unknown={...crossing,result:{score:1,weather:null}};
   assert.equal(rankRoutes([direct],from,to,[unknown],null).base.check.noForecast,1);
   assert.equal(rankRoutes(options,from,to,[{...crossing,result:{score:3}}],null).pick.route,other);
+  const dryClosure={...crossing,result:{score:1,officialClosed:true,weather:{chance:null}}};
+  const check=routeChecks(direct.geometry.coordinates,[dryClosure],[]);
+  assert.equal(check.blocked,true);
+  assert.match(check.hazards[0].reason,/Closure/);
+  assert.equal(rankRoutes(options,from,to,[dryClosure],[]).pick.route,other);
   const dryNotice={...crossing,result:{score:1,officialCaution:true,weather:{chance:0,high:0}}};
   assert.equal(rankRoutes(options,from,to,[dryNotice],null).pick.route,other);
   assert.equal(routeChecks(line,[dryNotice],[]).warnings.length,1);

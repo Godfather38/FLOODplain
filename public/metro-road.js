@@ -44,5 +44,5 @@ export function outlook(rows){
   const scored=rows.filter(p=>Number.isFinite(p.result?.weather?.chance));
   const max=k=>scored.length?Math.max(...scored.map(p=>p.result.weather[k])):null;
   return {count:scored.length,total:rows.length,low:max('chance'),high:max('high'),
-    closures:rows.filter(p=>p.result?.score===5).length};
+    closures:rows.filter(p=>p.result?.officialClosed||p.result?.score===5).length};
 }

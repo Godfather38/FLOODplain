@@ -34,7 +34,20 @@ test('Metro scorecard uses weather once and respects county closures even withou
   assert.equal(rate(p,older,{...dry,mm:NaN},date).score,3);
   assert.equal(rate(p,older,wet,date).score,4);
   assert.equal(rate(p,older,{...dry,road:{level:'caution'}},date).score,4);
-  assert.equal(rate(p,{...older,status:'Closed'},dry,date).score,5);
+  const closed={...older,status:'Closed',updated:'11/01/26, 19:57'};
+  const wilds=rate(p,closed,dry,date);
+  assert.equal(wilds.score,1);
+  assert.equal(wilds.officialClosed,true);
+  assert.match(wilds.status,/CLOSED.*11\/01\/26.*Do not enter/);
+  assert.equal(wilds.weather.chance,null);
+  assert.equal(wilds.weather.high,null);
+  for(const w of [null,wet,{...dry,road:null}])assert.equal(rate(p,closed,w,date).score,5);
+  for(const updated of [null,'12/02/26, 10:53','12/28/26, 09:01'])
+    assert.equal(rate(p,{...closed,updated},dry,date).score,5);
+  const nogales=rate(p,{...older,updated:'12/02/26, 10:53'},dry,date);
+  assert.equal(nogales.score,1);
+  assert.equal(nogales.officialCaution,true);
+  assert.equal(rate(p,{...older,updated:'12/21/26, 01:00'},dry,date).score,3);
   assert.equal(rate(p,older,dry,date,{kind:'closed'}).score,5);
 });
 test('Newest and lagged scans start concurrently',async()=>{

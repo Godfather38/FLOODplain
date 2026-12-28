@@ -29,10 +29,9 @@ export function countyReports(body){
   }
   return reports;
 }
-// Match the existing county stale-Open convention (30 days), not an arbitrary weather timeout.
-// A longstanding caution is still a road notice, but cannot alone prove present flood risk.
-const OLD_CAUTION_MS=30*86400000;
-function oldCountyCaution(official,now){
+// Use the historical county window in storm-live (seven full prior Arizona days).
+// Keep the longer 30-day threshold for a full closure. Neither limit expires access restrictions.
+function historicalNotice(official,now,closed){
   const m=/^(\d\d)\/(\d\d)\/(\d\d), (\d\d):(\d\d)$/.exec(String(official?.updated??'').trim());
   if(!m||!Number.isFinite(now))return false;
   const [,month,day,year,hour,minute]=m.map(Number);
@@ -40,7 +39,8 @@ function oldCountyCaution(official,now){
   const date=new Date(local);
   if(date.getUTCFullYear()!==2000+year||date.getUTCMonth()!==month-1||date.getUTCDate()!==day||
      date.getUTCHours()!==hour||date.getUTCMinutes()!==minute)return false;
-  return now-(local+7*3600000)>OLD_CAUTION_MS; // county timestamps are Arizona local time
+  const mst=now-7*3600000;
+  return closed?mst-local>30*86400000:Math.floor(mst/86400000)-Math.floor(local/86400000)>7; // county timestamps are Arizona local time
 }
 // SCORECARD. One weather vote, even when radar and the learned forecast agree.
 // A model signal alone cannot declare a road closed. Unknown status never becomes Open.
@@ -61,15 +61,17 @@ export function rate(point,official,weather,now,event){
     dryLow=[mm,hour,three,weight].every(v=>Number.isFinite(v)&&v>=0)&&
       weatherLevel==='ok'&&weather.road?.level==='ok';
   }
-  const oldCaution=check?.level==='caution'&&oldCountyCaution(official,now);
-  const datedCaution=oldCaution&&dryLow;
-  if(check && (check.level==='danger'||check.level==='caution'&&!datedCaution))checks.push(check);
+  const officialClosed=check?.level==='danger';
+  const officialCaution=check?.level==='caution';
+  const historical=(officialCaution||officialClosed&&official.status==='Closed')&&
+    historicalNotice(official,now,officialClosed);
+  if((officialClosed||officialCaution)&&!(historical&&dryLow&&!event))checks.push(check);
   const level=checks.length?worst(checks.map(c=>c.level)):'unknown';
   const score=riskScore({level,checks});
-  const status=check?.level==='danger'?'County closure':check?.level==='caution'?(oldCaution?'County caution · '+official.updated.slice(0,8):'County caution'):
+  const status=officialClosed?(historical?'County CLOSED · '+official.updated.slice(0,8)+' · Do not enter':'County closure'):officialCaution?(historical?'County caution · '+official.updated.slice(0,8):'County caution'):
     point.city?'City inventory · status unknown':check?.level==='ok'?'County lists open':'County status unknown';
   const label=event?({closed:'TransView closure listed',work:'Scheduled work closure',restriction:'Restriction listed',caution:'TransView caution'})[event.kind]:status;
-  return {score,status:check?.level==='danger'?status:label,weather:score===5&&weather?{...weather,chance:null,high:null}:weather,details:check?.detail,event,officialCaution:check?.level==='caution'};
+  return {score,status:check?.level==='danger'?status:label,weather:(officialClosed||score===5)&&weather?{...weather,chance:null,high:null}:weather,details:check?.detail,event,officialCaution,officialClosed};
 }
 export function evaluate(point,radar,closureFlows,report,now,event){
   const official=report&&Math.hypot((report.lon-point.lon)*94000,(report.lat-point.lat)*111000)<20?report:null;

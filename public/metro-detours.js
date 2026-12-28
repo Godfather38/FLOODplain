@@ -33,9 +33,10 @@ export function routeChecks(line,points,events){
     const predicted=Number.isFinite(w?.chance)&&w.chance>=STORM.testCut;
     if(predicted)forecasts.push(p);
     // Official road cautions retain the existing routing exclusion even if the current flood score is low.
-    const caution=score>=3||p.result?.officialCaution===true;
+    const closure=score===5||p.result?.officialClosed===true;
+    const caution=closure||score>=3||p.result?.officialCaution===true;
     if(caution)warnings.push(p);
-    if(predicted||caution)hazards.push({i,where,reason:(score===5?'Closure · ':predicted?'1-hour forecast · ':'Road caution · ')+p.name});
+    if(predicted||caution)hazards.push({i,where,reason:(closure?'Closure · ':predicted?'1-hour forecast · ':'Road caution · ')+p.name});
   }
   for(const e of events??[]){
     for(const part of e.parts??[]){
@@ -53,7 +54,7 @@ export function routeChecks(line,points,events){
   }
   warnings.sort((a,b)=>b.result.score-a.result.score);
   hazards.sort((a,b)=>a.i-b.i);
-  const blocked=traffic.some(closed)||warnings.some(p=>p.result.score===5);
+  const blocked=traffic.some(closed)||warnings.some(p=>p.result.officialClosed||p.result.score===5);
   return {nearby,unknown,noForecast,warnings,forecasts,traffic,blocked,hazards};
 }
 
