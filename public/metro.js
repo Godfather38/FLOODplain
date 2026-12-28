@@ -33,7 +33,7 @@ for(const a of ['','Tucson','Marana',...regions.filter(n=>n.startsWith('Ward '))
   b.onclick=()=>{area.value=a;search.value='';filter();};
   $('quick').append(b);
 }
-$('scale').innerHTML=[1,2,3,4,5].map(n=>`<i style="--tone:${tone(n)}">${n}</i>`).join('');
+$('scale').innerHTML=[1,2,3,4,5].map(n=>`<i style="--tone:${tone(p.result?.officialClosed?5:n)}">${n}</i>`).join('');
 const map=L.map('map',{minZoom:8,maxZoom:18,preferCanvas:true,scrollWheelZoom:false,zoomSnap:.25});
 const streets=createStreetMap(L,map);
 streets.street.addTo(map);streets.names.addTo(map);
@@ -70,9 +70,10 @@ const hits=(n,d)=>d?n+'/'+d:'—';
 $('benchRows').innerHTML=bench.map(b=>`<tr><th>${b.ward}</th><td>${hits(b.roadClosures,b.closures)}</td><td>${hits(b.flagged,b.closures)}</td><td>${hits(b.roadHits,b.floodHours)}</td><td>${hits(b.roadPrior,b.floodHours)}</td></tr>`).join('');
 const loc=p=>[p.area,p.hood].filter(Boolean).join(' · ');
 const desc=p=>p.result?.status??'Checking…';
+const priority=p=>p.result?.officialClosed?5:Math.max(p.result?.score??0,p.result?.officialCaution?3:0);
 function badge(p){
   const n=p.result?.score;
-  return `<span data-angle="scorecard" class="badge" aria-label="Live risk ${n?n+' of 5':'unavailable'}" style="--tone:${tone(n)}">${n??'–'}</span>`;
+  return `<span data-angle="scorecard" class="badge" aria-label="Flood risk ${n?n+' of 5':'unavailable'}" style="--tone:${tone(n)}">${n??'–'}</span>`;
 }
 function detail(){
   const p=selected;
@@ -83,7 +84,7 @@ function detail(){
   const chance=range(q,w?.high);
   $('selection').innerHTML=`<button id="dismiss" aria-label="Close details">×</button>
     <div style="display:flex;gap:10px;align-items:center">${badge(p)}<div><strong>${esc(p.name)}</strong><span class="sub">${esc(loc(p))}</span></div></div>
-    <p><b>${words[r?.score??0]}</b> · ${esc(desc(p))}</p>
+    <p><b>Flood risk · ${words[r?.score??0]}</b> · ${esc(desc(p))}</p>
     ${w?`<p>Nearby rain · Last hour <b>${inches(w.hour)}</b> · AI next hour <b>${inches(w.mm)}</b></p>`:'<p>'+ (busy?'Checking weather…':'Weather unavailable')+'</p>'}
     ${Number.isFinite(q)?`<p data-angle="one-hour-predictor">${w.proxy?'1-hour closure estimate · Experimental':'County closure in 1 hour'} · <b>${chance}</b></p>`:''}
     ${r?.event?`<p>TransView · ${esc(r.event.name)}</p>`:''}
@@ -116,11 +117,11 @@ $('list').onclick=e=>{
 function draw(refit){
   layer.clearLayers();
   shown=[...points].filter(p=>matches(p,area.value,search.value))
-    .sort((a,b)=>(b.result?.score??0)-(a.result?.score??0)||a.name.localeCompare(b.name));
+    .sort((a,b)=>priority(b)-priority(a)||a.name.localeCompare(b.name));
   for(const p of [...shown].reverse()){
     const n=p.result?.score;
-    L.circleMarker(coords(p),{radius:6,weight:1.5,color:'#fff',fillColor:tone(n),fillOpacity:.94})
-      .bindTooltip(esc(p.name)+' · '+(n?n+'/5':'–')).on('click',()=>select(p)).addTo(layer);
+    L.circleMarker(coords(p),{radius:6,weight:1.5,color:'#fff',fillColor:tone(p.result?.officialClosed?5:n),fillOpacity:.94})
+      .bindTooltip(esc(p.name)+' · '+(p.result?.officialClosed||p.result?.officialCaution?esc(desc(p))+' · ':'')+'Flood risk '+(n?n+'/5':'–')).on('click',()=>select(p)).addTo(layer);
   }
   if(selected)L.circleMarker(coords(selected),{radius:12,weight:3,color:'#143e43',fill:false,interactive:false}).addTo(layer);
   list();detail();if(refit)fit();
