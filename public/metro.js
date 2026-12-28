@@ -33,7 +33,7 @@ for(const a of ['','Tucson','Marana',...regions.filter(n=>n.startsWith('Ward '))
   b.onclick=()=>{area.value=a;search.value='';filter();};
   $('quick').append(b);
 }
-$('scale').innerHTML=[1,2,3,4,5].map(n=>`<i style="--tone:${tone(p.result?.officialClosed?5:n)}">${n}</i>`).join('');
+$('scale').innerHTML=[1,2,3,4,5].map(n=>`<i style="--tone:${tone(n)}">${n}</i>`).join('');
 const map=L.map('map',{minZoom:8,maxZoom:18,preferCanvas:true,scrollWheelZoom:false,zoomSnap:.25});
 const streets=createStreetMap(L,map);
 streets.street.addTo(map);streets.names.addTo(map);
@@ -73,7 +73,7 @@ const desc=p=>p.result?.status??'Checking…';
 const priority=p=>p.result?.officialClosed?5:Math.max(p.result?.score??0,p.result?.officialCaution?3:0);
 function badge(p){
   const n=p.result?.score;
-  return `<span data-angle="scorecard" class="badge" aria-label="Flood risk ${n?n+' of 5':'unavailable'}" style="--tone:${tone(n)}">${n??'–'}</span>`;
+  return `<span data-angle="scorecard" class="badge" aria-label="Flood risk ${n?n+' of 5':'unavailable'}" style="--tone:${tone(p.result?.officialClosed?5:n)}">${n??'–'}</span>`;
 }
 function detail(){
   const p=selected;
