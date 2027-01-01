@@ -1,0 +1,10 @@
+{
+ "rule": "trees+live: 0.25*closed + 0.25*(report * closed given report) + 0.5*live 47-weight model, in log odds/log chance",
+ "chosen_on": "2021-24, each season held out",
+ "calibration": [
+  0.03463388417578663,
+  0.9737978254684991
+ ],
+ "models_sha256": "57cc8772207b78ca53477f52109b270e6701bfae126741617ca5a421fcc66b2c",
+ "predictions_sha256": "e9ef818374935a60c28144e3c5e99c0b618b7f1a8c7b75f3df9ad95d35aa866f"
+}
