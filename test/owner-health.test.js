@@ -351,7 +351,7 @@ test('an already-handled minute still retries pending owner delivery without rep
   assert.match(gas.mails[0].body, /PROBLEM: x/);
 });
 
-test('Arizona midnight rollover: nine future reports and a delayed tenth do not create alarm/recovery mail when they recover in an hour', () => {
+test('Arizona midnight rollover: 12:00 AM reports stamped 5:00 PM are usable and create no mail', () => {
   const {gas,clock}=setup();
   clock.now=Date.parse('2026-12-02T07:06:00Z');
   const raw=healthy(), pins=raw.rain.data.filter(r=>['6110','6460','6480','6440','6420','6130','6500','6490'].includes(r.site));
@@ -369,10 +369,10 @@ test('Arizona midnight rollover: nine future reports and a delayed tenth do not 
     gas.api.noteOwnerHealth_(rows,clock.now);gas.api.ownerHealthWatch_(clock.now);
     return rows.filter(r=>r.reason);
   };
-  assert.equal(cycle().filter(r=>r.reason==='Missing or invalid observation time' && r.ageMinutes < 0 && r.observedAt==='2026-12-03T00:00:00.000Z').length,9);
+  assert.equal(cycle().length,0);
   tickWindow(clock,20,cycle);
   raw.rain.data.find(r=>r.site==='6520').last_rpt=stamp;
-  assert.equal(cycle().filter(r=>r.reason==='Missing or invalid observation time' && r.ageMinutes < 0).length,10);
+  assert.equal(cycle().length,0);
   tickWindow(clock,40,cycle);
   setCounty('2026-12-02T01:00:00');
   assert.equal(cycle().length,0);

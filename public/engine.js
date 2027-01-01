@@ -3,7 +3,7 @@
 import * as cfg from './config.js';
 import {
   parseContinuous, summarizeFlow, rateFailurePoint, rateRoutes, recommend, routeScore, againstIt, routeClosures, parseCountyClosures,
-  worst,
+  worst, countyReportTime,
 } from './logic.js';
 import { roadForecastPoint } from './road-forecast.js';
 
@@ -16,7 +16,7 @@ const BOX = [-111.50, 32.05, -110.95, 32.56];
 export function alertSnapshot(rainData, streamData, fetchedAt) {
   const inside = (d) => { const x = Number(d.longitude); const y = Number(d.latitude); return x >= BOX[0] && x <= BOX[2] && y >= BOX[1] && y <= BOX[3]; };
   const ours = (d) => inside(d) && (d.source === 'pima' || d.source === 'pinal');
-  const iso = (t) => (t ? `${t}-07:00` : null);
+  const iso = (t) => countyReportTime(t, fetchedAt);
   const num = (v) => { if (v == null || String(v).trim() === '') return null; const n = Number(v); return Number.isFinite(n) && n > -90 ? n : null; };
   return {
     fetched_at: new Date(fetchedAt).toISOString(),

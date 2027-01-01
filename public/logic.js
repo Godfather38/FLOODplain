@@ -78,6 +78,21 @@ export function checkRiverEarly(flows, siteIds, names, R) {
   return { level: 'watch', why: `${running.map((id) => `${siteName(names, id)} at ${fmtCfs(flows[id].cfs)} cfs`).join(', ')}: that water reaches the Santa Cruz bridges in a few hours` };
 }
 
+// Scorecard rain and wash checks, and the owner input alerts: when a county ALERT gauge last
+// reported (Arizona time). The county feed stamps a gauge's 12:00 AM report 5:00 PM the same day,
+// 17 hours late, until that gauge reports again. Every other stamp is used as sent, so any other
+// future time is still refused. blankTotals = the county has emptied this gauge's rain totals,
+// which it does only after 12 hours without a report: a 5:00 PM stamp newer than that is midnight.
+const QUIET_MS = 12 * 3_600_000;
+export function countyReportTime(stamp, now, blankTotals = false) {
+  if (!stamp) return null;
+  const sent = `${stamp}-07:00`;
+  const t = Date.parse(sent);
+  const late = String(stamp).endsWith('T17:00:00') && t - 17 * 3_600_000 <= now
+    && (t > now || (blankTotals && now - t < QUIET_MS));
+  return late ? sent.replace('T17:00:00', 'T00:00:00') : sent;
+}
+
 // 2. Rain in inches at ALERT gauges against a rule set; the heaviest gauge wins.
 export function checkRain(snapshot, gaugeIds, rules, names, now, staleMs) {
   const gauges = (snapshot?.rain ?? []).filter((g) => gaugeIds.includes(g.site));

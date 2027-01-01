@@ -63,7 +63,7 @@ Distances come from the map data and are approximate.
 ### 7. A reading is old or unavailable
 - **What happens:** river/wash flow older than three hours is excluded by the app; rain has a separate historical-reading policy. The route still receives a number based on available evidence, so a low number is not confirmation from a sensor at the crossing.
 - **County reporting:** unchanged ALERT sensors can report only every 12 hours. An old timestamp alone does not prove a broken sensor. See [the source audit](SENSOR-AUDIT.md) and the county map for source context.
-- **A reading stamped in the future** (a clock or feed problem) is not used, for rain or stream sensors, and a river gauge reading is only used if its number is a real, non-negative figure with its own timestamp in the past.
+- **A reading stamped in the future** (a clock or feed problem) is not used, for rain or stream sensors, and a river gauge reading is only used if its number is a real, non-negative figure with its own timestamp in the past. One known case is corrected instead: the county stamps a gauge's 12:00 AM report 5:00 PM the same day, so that exact stamp is read as 12:00 AM.
 - **A barricade point with no status, or wording the app doesn't recognize,** now reads as unknown with the county's raw text shown. It used to read as Open. Only the word "Open" means Open; a closure or "Proceed with Caution" always wins.
 
 ## The morning routine
