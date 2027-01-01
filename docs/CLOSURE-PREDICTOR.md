@@ -14,7 +14,38 @@ We replayed 2,833,834 eligible point-hours across 247 sampled dates in 2025–26
 
 Each column counts hits among 365 eligible reports. One barricade on one Arizona date counts once toward the budget. A hit requires a flag in the immediately preceding issue hour. The replay allocates fractional credit at tied cutoffs. Selecting a fixed number of days after seeing the distribution is a ranking exercise. The app displays probabilities and never turns this budget into a warning threshold.
 
-At 10,000, misses fell from 101 to 56 (44.6%). Of those 10,000 flagged days, 9,667 had no eligible closure at that location. Other flagged days can still miss the correct hour. These seasons were used in earlier research. The sample includes July through September plus dates around county changes. It cannot estimate year-round alert volume. The separate local route check flagged 3 of 5 positive route-hours with 55 false route-days and predicted about 16 positive route-hours. Nearby closures can coincide, so combining points as independent tends to overstate the route percentage.
+At 10,000, misses fell from 101 to 56 (44.6%). Of those 10,000 flagged days, 9,667 had no eligible closure at that location. Other flagged days can still miss the correct hour. These seasons were used in earlier research. The sample includes July through September plus dates around county changes. It cannot estimate year-round alert volume. The separate local route check flagged 3 of 5 positive route-hours with 55 false route-days and predicted about 16 positive route-hours. Nearby closures coincide, so combining points as independent overstated the route percentage. See the next section for the rule that replaced it.
+
+## Route percent: one storm is counted once
+
+The 1-hour predictor gives each barricade point its own percent chance. A route's percent is the chance that at least one of its points closes. Until this change the points were combined as if they closed separately, but neighbours close together in the same storm, so the route percent ran high. Now the highest point counts in full and the other points add 0.4 of what separate points would (`combineRoutePoints` in `public/closure-predictor.js`). The point model is unchanged, and so are the crossing percents and the Metro detour cutoff.
+
+The 0.4 was picked on 2021–24 only, from held-out seasons, then checked on 2025–26:
+
+| Locked 2025–26 seasons | Closure hours reported | Expected, old rule | Expected, new rule |
+|---|---:|---:|---:|
+| The app's six routes with county points | 5 | 16.2 | 10.1 |
+| Every group of 6 nearest points | 339 | 557 | 373 |
+| Every group of 8 nearest points | 427 | 722 | 458 |
+| Every group of 10 nearest points | 503 | 893 | 549 |
+
+The log likelihood improved in all four rows, and its 95% range over resampled weeks stays above zero in each. The Brier score improved on the routes (0.000160 against 0.000166) and was 0.3 to 0.5% worse on the nearest-point groups, because in the heaviest hours the old, higher percents were closer. With a cutoff set on 2021–24, both rules flag the same 3 of 5 route closure hours. So this corrects the size of the route percent and does not find more closures. Five route closures is still a small sample, and the percent still runs about twice too high there.
+
+Repeat it with `python tools/closure/route_chance.py <research checkout>/tools/closure`. Results: [route_chance.json](../tools/closure/route_chance.json).
+
+## The expanded model was tested and is not shipped
+
+`experiment/storm-release-1h` holds a frozen 65-weight version that adds HRRR rain, soil moisture, 30 county rain gauges and 9 more river gauges. Its locked comparison had no saved result, so it was rerun from the frozen `release/model.json` on January 1, 2027, with no refitting. It does not beat the live 47-weight model:
+
+| January 8, 2025 to October 7, 2026, 297 closures | Live 47 weights | Expanded 65 weights |
+|---|---:|---:|
+| Caught at 1,000 flagged barricade-days | 94 | 82 |
+| Caught at 5,000 | 223 | 209 |
+| Caught at 10,000 | 255 | 256 |
+| Average precision | 3.17% | 3.80% |
+| Brier score, lower is better | 0.0001151 | 0.0001151 |
+
+At 10,000 the difference is 1 closure, with a 95% range of −7 to +10 over resampled weeks. Averaging the two models caught 257 there, also within noise. Every closure season on record has now been used for choosing or checking, so more inputs or retuning on 2021–26 can't show a real gain. The next fair test is closures reported after December 24, 2026, when the live weights were frozen.
 
 [Benchmark details and code](https://github.com/Godfather38/FLOODplain/blob/f16bcd3ee4634dc62ef35889e0e04dfa1c009b4c/tools/closure/STORM-1H.md) · [Recorded results](https://github.com/Godfather38/FLOODplain/blob/f16bcd3ee4634dc62ef35889e0e04dfa1c009b4c/tools/closure/storm_results.json)
 
@@ -60,8 +91,8 @@ the radius a crossing reads), inside the box the app queries:
 
 The browser reads the MRMS files straight from NOAA's public archive (`public/mrms.js` unpacks
 the PNG-packed GRIB2 rows for the box only). Points already Closed are left out; the route figure
-is the chance at least one of the rest is reported Closed within the hour, treating the points as
-separate (it overstates when they close together). A route without a matched county point uses the highest available mapped-crossing percent chance, labeled separately. Missing inputs mean unavailable, never 0%. An official closure still replaces the figure.
+is the chance at least one of the rest is reported Closed within the hour, with
+neighbouring points sharing most of one storm's chance (see the route percent section above). A route without a matched county point uses the highest available mapped-crossing percent chance, labeled separately. Missing inputs mean unavailable, never 0%. An official closure still replaces the figure.
 
 ## Mapped crossing coverage
 

@@ -116,8 +116,17 @@ function probability(c,config) {
 
 // 1-HOUR PREDICTOR (percent chance), route level. The county points this route uses: on its road
 // line (any status), or within the radius a crossing reads. Each gets its own percent chance; the
-// route's percent chance is the chance that at least one closes,
-// treating them as separate, which overstates it when they close together.
+// route's percent chance is the chance that at least one closes (combineRoutePoints below).
+// Neighbouring points close in the same storm, so treating them as separate counted one storm
+// several times: it expected 16 closure hours on these routes in 2025-2026 and 5 were reported.
+// The highest point counts in full and the others add 0.4 of what separate points would. That
+// share was picked on 2021-2024 only: tools/closure/route_chance.py, docs/CLOSURE-PREDICTOR.md.
+export const OTHER_POINTS_SHARE = 0.4;
+export function combineRoutePoints(chances) {
+  const top = Math.max(...chances);
+  const others = chances.filter((_, i) => i !== chances.indexOf(top)).reduce((keep, p) => keep * (1 - p), 1);
+  return 1 - (1 - top) * others ** OTHER_POINTS_SHARE;
+}
 export function routeClosureModel(feature, fps, data, { radiusM = 0, now = data?.now ?? Date.now() } = {}) {
   if (data?.closureRadar?.status !== 'ok' || !Number.isFinite(now) || now-data.closureRadar.time>RADAR_STALE_MS) return { status: 'unavailable', hour: null, points: [] };
   const closures = (data.closures ?? []).filter((c) => c.statusKnown !== false && Number.isFinite(c.lat) && Number.isFinite(c.lon));
@@ -128,7 +137,7 @@ export function routeClosureModel(feature, fps, data, { radiusM = 0, now = data?
   const points = [...own].filter((c) => inBox(c, trees.box) && closureStatusClass(c.status) !== 2)
     .map((c) => ({ location: c.location, p: probability(c, { ...data, radar: data.closureRadar, closures, now }) }));
   if (!points.length || points.some(q=>!Number.isFinite(q.p))) return { status: 'unavailable', hour: null, points: [] };
-  return { status: 'estimated', hour: 1 - points.reduce((keep, q) => keep * (1 - q.p), 1), points: points.sort((a, b) => b.p - a.p) };
+  return { status: 'estimated', hour: combineRoutePoints(points.map((q) => q.p)), points: points.sort((a, b) => b.p - a.p) };
 }
 
 // 1-HOUR PREDICTOR (percent chance), crossing level: the percent chance of closure at a mapped
@@ -232,7 +241,7 @@ export function closureEstimateHtml(route, data, now = Date.now()) {
     + '<details class="closure-estimate-info"><summary>About this estimate</summary><p>'
     + 'Experimental percent chance that the county reports a barricade on this route Closed within the next hour. It is not the 1–5 scorecard rating. '
     + 'It uses radar rain, streamflow, terrain, the previous 72 hours of rain and county reporting history. '
-    + 'In a historical replay it flagged 3 of 5 closure hours on these routes and substantially overestimated how often they closed. A low percentage does not establish that a crossing is passable. '
+    + 'In a historical replay it flagged 3 of 5 closure hours on these routes and expected about twice as many as were reported. A low percentage does not establish that a crossing is passable. '
     + 'Official closure reports remain separate.'
     + (top ? ' Highest point: '+esc(top.location)+', '+percent(top.p)+'.' : '')
     + (estimate.status === 'unavailable' ? ' Current radar files and a county barricade point on the route are needed; missing data is not 0%.' : '')

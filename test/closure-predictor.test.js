@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {closureGaugeInputs,closureProbability,routeClosureEstimate,closureEstimateHtml,closureTreeProbability,closurePointFeatures,routeClosureModel,closureStatusClass} from '../public/closure-predictor.js';
+import {closureGaugeInputs,closureProbability,routeClosureEstimate,closureEstimateHtml,closureTreeProbability,closurePointFeatures,routeClosureModel,combineRoutePoints,closureStatusClass} from '../public/closure-predictor.js';
 import {CLOSURE_TREE_MODEL as trees} from '../public/closure-tree-model.js';
 const fixture=JSON.parse(fs.readFileSync(new URL('./fixtures/closure-status-pilot.json',import.meta.url)));
 const H=3600000,now=fixture.issueTime;
@@ -58,6 +58,17 @@ test('route figure combines its open county points, and needs current radar',()=
  assert.equal(dry.status,'estimated');assert.equal(dry.points.length,1);
  assert.ok(wet.hour>dry.hour,`${wet.hour} > ${dry.hour}`);
  assert.equal(routeClosureModel({...feature,properties:{id:'x',legs:[{road:'Other Rd'}]}},[],{closures,closureRadar:radar(0)}).status,'unavailable');
+});
+test('1-hour predictor route percent: one storm over neighbouring points is not counted several times',()=>{
+ const separate=ps=>1-ps.reduce((keep,p)=>keep*(1-p),1);
+ assert.ok(Math.abs(combineRoutePoints([.03])-.03)<1e-12);
+ assert.equal(combineRoutePoints([0,0]),0);
+ for(const ps of [[.03,.03,.03],[.001,.2,.05],[.035,0,0]]){
+   const route=combineRoutePoints(ps);
+   assert.ok(route>=Math.max(...ps)-1e-12&&route<=separate(ps)+1e-12,`${ps}: ${route}`);
+   assert.ok(Math.abs(route-combineRoutePoints([...ps].reverse()))<1e-12);
+ }
+ assert.ok(Math.abs(combineRoutePoints([.03,.03,.03])-(1-.97*.97**.8))<1e-12);
 });
 test('missing input is unavailable, never a zero-percent claim',()=>{
  const html=closureEstimateHtml({id:'trico',points:[]},{},now);
