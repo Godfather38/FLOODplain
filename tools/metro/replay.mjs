@@ -42,7 +42,7 @@ for(let ward=1;ward<=6;ward++){
      for(const obs of x.observations.filter(y=>y.point)){
        const m=event.list.find(p=>p.id===obs.point);
        if(!m?.result.weather)throw Error(obs.point);
-       row.matched++;row.roadExact+=+(m.result.weather.road.level!=="ok");row.exactHits+=+(m.result.weather.chance>=STORM.testCut);
+       row.matched++;row.roadExact+=+(m.result.weather.road.level!=="ok");row.exactHits+=+(m.result.oneHour.chance>=STORM.testCut);
      }
    }
    if(x.at>=Date.UTC(2025,0)/1000){

@@ -4,6 +4,10 @@ What changed in the app, newest first. The same list is in the app under More > 
 
 This file is built from `public/updates.js` by `node tools/build_changelog.mjs`. Edit that list, then rebuild.
 
+## January 1, 2027
+
+- The 1–5 rating on Tucson Metro no longer reads anything from the 1-hour predictor. It uses measured radar rain, the road model and official reports. The percent chance of closure is unchanged.
+
 ## December 24, 2026
 
 - Metro now looks for a detour around reported closures, road cautions and crossings flagged by the 1-hour predictor. Pick two points and tap Find route. Check the route again in Google Maps because it can change.

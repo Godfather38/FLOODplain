@@ -31,7 +31,7 @@
 <section class="layout">
 <div class="map-panel">
 <div id="map" aria-label="Flood crossing map"></div>
-<div class="key" aria-label="1 to 5 risk scale"><b>Live risk</b><span>Low</span><span id="scale"></span><span>Severe</span><span class="missing">– No data</span></div>
+<div class="key" data-angle="scorecard" aria-label="1 to 5 risk scale"><b>Live risk</b><span>Low</span><span id="scale"></span><span>Severe</span><span class="missing">– No data</span></div>
 <div id="selection" hidden></div>
 <div id="navigation"></div>
 <div id="traffic"></div>
@@ -44,7 +44,7 @@
 <p>The road watch flagged 11 of 13 closure hours somewhere in the affected ward, including 7 of 11 at the particular matched crossing. It also flagged 6 of the 13 comparison hours. A day earlier can also be stormy. These tests cannot establish street-level accuracy. <a href="https://github.com/Godfather38/FLOODplain/blob/ccr-ae06b197-a01a6o/docs/METRO.md">Methods and counts</a></p>
 </details>
 <details><summary>How Metro works &amp; coverage</summary>
-<p>Metro rates known flood locations. The 1–5 scale uses recent radar rain, the AI model’s next-hour rain estimate and storm signal, a terrain-based road model, and matching county or Tucson reports. The road model compares the road with nearby ground. Five sites without a reliable street match use weather only. A number cannot tell you water depth or whether a road is passable.</p>
+<p>Metro rates known flood locations. The 1–5 scale uses recent radar rain, a terrain-based road model, and matching county or Tucson reports. It does not use the 1-hour percentage or the AI next-hour rain. The road model compares the road with nearby ground. Five sites without a reliable street match use weather only. A number cannot tell you water depth or whether a road is passable.</p>
 <p>City Operation Splash marks flood-prone places. It does not report whether they are open. Street labels starting with “Near” are approximate. A blank area means no matching inventory here.</p>
 <p>TransView reports closures and road work. A missing listing cannot establish that a street is open. The separate 1-hour percentage estimates a new closure report. On city streets, we run the county model with and without a caution to show how much that assumption matters. The experimental Metro rating has not been validated across the city. No route or alert settings change here.</p>
 <p><a href="https://www.tucsonaz.gov/Departments/Transportation-Mobility/DTM-Projects-Programs/Operation-Splash">Operation Splash</a> · <a href="https://www.pima.gov/road-closure-updates">Pima County</a> · <a href="https://maps.pagregion.com/transview/map.aspx">TransView</a></p>

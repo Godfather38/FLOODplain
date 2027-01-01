@@ -39,7 +39,7 @@ import {readRoutes} from '../public/metro-nav.js';
 import {STORM} from '../public/storm-model.js';
 const direct={geometry:{coordinates:line},duration:80,distance:940};
 const other={geometry:{coordinates:[line[0],[-110.995,32.204],line[1]]},duration:100,distance:1150};
-const crossing={lon:-110.995,lat:32.2,name:'Dip',result:{score:1,weather:{chance:STORM.testCut}}};
+const crossing={lon:-110.995,lat:32.2,name:'Dip',result:{score:1,oneHour:{chance:STORM.testCut}}};
 const options=[direct,other];
 test('a 1-hour forecast alone diverts the drive, including the exact cutoff',()=>{
   const {base,pick}=rankRoutes(options,from,to,[crossing],[]);
@@ -74,18 +74,18 @@ test('traffic closure and flood notices veto. Routine work only influences prefe
   assert.equal(rankRoutes(options,from,to,[],[{...event,kind:'incident'}]).pick.route,other);
 });
 test('a stale estimate is unknown and a live scorecard caution independently diverts',()=>{
-  const unknown={...crossing,result:{score:1,weather:null}};
+  const unknown={...crossing,result:{score:1,oneHour:null}};
   assert.equal(rankRoutes([direct],from,to,[unknown],null).base.check.noForecast,1);
   assert.equal(rankRoutes(options,from,to,[{...crossing,result:{score:3}}],null).pick.route,other);
-  const dryClosure={...crossing,result:{score:1,officialClosed:true,weather:{chance:null}}};
+  const dryClosure={...crossing,result:{score:1,officialClosed:true,oneHour:{chance:null}}};
   const check=routeChecks(direct.geometry.coordinates,[dryClosure],[]);
   assert.equal(check.blocked,true);
   assert.match(check.hazards[0].reason,/Closure/);
   assert.equal(rankRoutes(options,from,to,[dryClosure],[]).pick.route,other);
-  const dryNotice={...crossing,result:{score:1,officialCaution:true,weather:{chance:0,high:0}}};
+  const dryNotice={...crossing,result:{score:1,officialCaution:true,oneHour:{chance:0,high:0}}};
   assert.equal(rankRoutes(options,from,to,[dryNotice],null).pick.route,other);
   assert.equal(routeChecks(line,[dryNotice],[]).warnings.length,1);
-  assert.equal(rankRoutes(options,from,to,[{...crossing,result:{score:1,weather:{chance:0,high:1}}}],[]).pick.route,direct);
+  assert.equal(rankRoutes(options,from,to,[{...crossing,result:{score:1,oneHour:{chance:0,high:1}}}],[]).pick.route,direct);
 });
 test('check gaps to snapped endpoints and reject broken provider geometry',()=>{
   const stop={...crossing,lon:-110.9999,result:{score:5}};
