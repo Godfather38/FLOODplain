@@ -856,6 +856,20 @@ function expectedInputHealth_(raw, now) {
     const p = rows[0];
     add('usgs:'+id, site.name+' discharge within 3 hours', affected(p => (p.river || []).includes(id) || (p.wash?.usgs || []).includes(id)), !body ? 'Source unavailable' : reading(numeric(p?.value), p?.time, STALE_MS), p?.time);
   }
+  // County rain gauges (owner input alerts only). After 12 hours without a report the county empties
+  // a gauge's totals, so an empty gauge is a quiet one, not a broken reading. It is a problem once it
+  // has been quiet 24 hours, or right away if a crossing has no other rain gauge left to go by.
+  const rainRow = id => Array.isArray(raw.rain?.data) ? raw.rain.data.find(d => String(d.site) === id) : null;
+  const emptied = row => Array.isArray(row?.rain) && row.rain.length > 0 && !row.rain.some(numeric);
+  const reportedAt = (row, empty) => countyReportTime(row?.last_rpt, now, empty);
+  const rainUsable = row => !!row && !row.UnderMaintenance && Array.isArray(row.rain) && row.rain.some(numeric) && !reading(true, reportedAt(row, false), 24*3600000);
+  const quietReason = (id, time) => {
+    const age = now - Date.parse(time);
+    if (!(age >= 12*3600000)) return 'Missing or malformed reading';
+    if (age > 24*3600000) return 'No report from this gauge in over 24 hours';
+    const covered = FAILURE_POINTS.every(p => Object.values(p.rain || {}).every(list => !list.includes(id) || list.some(other => rainUsable(rainRow(other)))));
+    return covered ? '' : 'No report from this gauge in over 12 hours, and a crossing has no other rain gauge reading';
+  };
   for (const kind of ['rain','stream']) {
     const body = raw[kind];
     const ids = kind === 'rain' ? [...new Set(FAILURE_POINTS.flatMap(p => Object.values(p.rain || {}).flat()))] : [...new Set(FAILURE_POINTS.flatMap(p => p.wash?.alert || []))];
@@ -864,8 +878,10 @@ function expectedInputHealth_(raw, now) {
       const points = affected(p => kind === 'rain' ? Object.values(p.rain || {}).flat().includes(id) : (p.wash?.alert || []).includes(id));
       const windows = kind === 'rain' ? [...new Set(FAILURE_POINTS.flatMap(p => Object.entries(p.rain || {}).filter(([,ids]) => ids.includes(id)).flatMap(([rule]) => ['h6', ...Object.values(RAIN[rule]).flatMap(r => Object.keys(r))])))]: [];
       const values = kind === 'rain' ? windows.map(w => row?.rain?.[['m10','m30','h1','h3','h6','d1','d3','d7','d30'].indexOf(w)]) : [row?.flow];
-      const reason = !body ? 'Source unavailable' : !row ? 'Expected station absent' : row.UnderMaintenance ? 'Station under maintenance' : reading(values.every(numeric), row.last_rpt ? row.last_rpt+'-07:00' : null, kind === 'rain' ? 24*3600000 : STALE_MS);
-      add(kind+':'+id, (RAIN_GAUGES[id] || id)+(kind === 'rain' ? ' rain windows '+windows.join('/')+' within 24 hours' : ' stream discharge within 3 hours'), points, reason, row?.last_rpt ? row.last_rpt+'-07:00' : null);
+      const empty = kind === 'rain' && emptied(row);
+      const time = reportedAt(row, empty);
+      const reason = !body ? 'Source unavailable' : !row ? 'Expected station absent' : row.UnderMaintenance ? 'Station under maintenance' : empty ? quietReason(id, time) : reading(values.every(numeric), time, kind === 'rain' ? 24*3600000 : STALE_MS);
+      add(kind+':'+id, (RAIN_GAUGES[id] || id)+(kind === 'rain' ? ' rain windows '+windows.join('/')+' within 24 hours' : ' stream discharge within 3 hours'), points, reason, time);
     }
   }
   const county = parseCountyClosures(raw.closures);

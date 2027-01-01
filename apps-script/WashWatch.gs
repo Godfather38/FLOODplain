@@ -649,6 +649,14 @@ function checkRiverEarly(flows, siteIds, names, R) {
   if (!running.length) return null;
   return { level: "watch", why: `${running.map((id) => `${siteName(names, id)} at ${fmtCfs(flows[id].cfs)} cfs`).join(", ")}: that water reaches the Santa Cruz bridges in a few hours` };
 }
+const QUIET_MS = 12 * 36e5;
+function countyReportTime(stamp, now, blankTotals = false) {
+  if (!stamp) return null;
+  const sent = `${stamp}-07:00`;
+  const t = Date.parse(sent);
+  const late = String(stamp).endsWith("T17:00:00") && t - 17 * 36e5 <= now && (t > now || blankTotals && now - t < QUIET_MS);
+  return late ? sent.replace("T17:00:00", "T00:00:00") : sent;
+}
 function checkRain(snapshot, gaugeIds, rules, names, now, staleMs) {
   var _a, _b, _c;
   const gauges = ((_a = snapshot == null ? void 0 : snapshot.rain) != null ? _a : []).filter((g) => gaugeIds.includes(g.site));
@@ -1262,7 +1270,7 @@ function alertSnapshot(rainData, streamData, fetchedAt) {
     return x >= BOX[0] && x <= BOX[2] && y >= BOX[1] && y <= BOX[3];
   };
   const ours = (d) => inside(d) && (d.source === "pima" || d.source === "pinal");
-  const iso = (t) => t ? `${t}-07:00` : null;
+  const iso = (t) => countyReportTime(t, fetchedAt);
   const num = (v) => {
     if (v == null || String(v).trim() === "") return null;
     const n = Number(v);
@@ -2262,6 +2270,20 @@ function expectedInputHealth_(raw, now) {
       return (p2.river || []).includes(id) || (((_a = p2.wash) == null ? void 0 : _a.usgs) || []).includes(id);
     }), !body ? "Source unavailable" : reading(numeric(p == null ? void 0 : p.value), p == null ? void 0 : p.time, STALE_MS), p == null ? void 0 : p.time);
   }
+  const rainRow = (id) => {
+    var _a;
+    return Array.isArray((_a = raw.rain) == null ? void 0 : _a.data) ? raw.rain.data.find((d) => String(d.site) === id) : null;
+  };
+  const emptied = (row) => Array.isArray(row == null ? void 0 : row.rain) && row.rain.length > 0 && !row.rain.some(numeric);
+  const reportedAt = (row, empty) => countyReportTime(row == null ? void 0 : row.last_rpt, now, empty);
+  const rainUsable = (row) => !!row && !row.UnderMaintenance && Array.isArray(row.rain) && row.rain.some(numeric) && !reading(true, reportedAt(row, false), 24 * 36e5);
+  const quietReason = (id, time) => {
+    const age = now - Date.parse(time);
+    if (!(age >= 12 * 36e5)) return "Missing or malformed reading";
+    if (age > 24 * 36e5) return "No report from this gauge in over 24 hours";
+    const covered = FAILURE_POINTS.every((p) => Object.values(p.rain || {}).every((list) => !list.includes(id) || list.some((other) => rainUsable(rainRow(other)))));
+    return covered ? "" : "No report from this gauge in over 12 hours, and a crossing has no other rain gauge reading";
+  };
   for (const kind of ["rain", "stream"]) {
     const body = raw[kind];
     const ids = kind === "rain" ? [...new Set(FAILURE_POINTS.flatMap((p) => Object.values(p.rain || {}).flat()))] : [...new Set(FAILURE_POINTS.flatMap((p) => {
@@ -2279,8 +2301,10 @@ function expectedInputHealth_(raw, now) {
         var _a;
         return (_a = row == null ? void 0 : row.rain) == null ? void 0 : _a[["m10", "m30", "h1", "h3", "h6", "d1", "d3", "d7", "d30"].indexOf(w)];
       }) : [row == null ? void 0 : row.flow];
-      const reason = !body ? "Source unavailable" : !row ? "Expected station absent" : row.UnderMaintenance ? "Station under maintenance" : reading(values.every(numeric), row.last_rpt ? row.last_rpt + "-07:00" : null, kind === "rain" ? 24 * 36e5 : STALE_MS);
-      add(kind + ":" + id, (RAIN_GAUGES[id] || id) + (kind === "rain" ? " rain windows " + windows.join("/") + " within 24 hours" : " stream discharge within 3 hours"), points, reason, (row == null ? void 0 : row.last_rpt) ? row.last_rpt + "-07:00" : null);
+      const empty = kind === "rain" && emptied(row);
+      const time = reportedAt(row, empty);
+      const reason = !body ? "Source unavailable" : !row ? "Expected station absent" : row.UnderMaintenance ? "Station under maintenance" : empty ? quietReason(id, time) : reading(values.every(numeric), time, kind === "rain" ? 24 * 36e5 : STALE_MS);
+      add(kind + ":" + id, (RAIN_GAUGES[id] || id) + (kind === "rain" ? " rain windows " + windows.join("/") + " within 24 hours" : " stream discharge within 3 hours"), points, reason, time);
     }
   }
   const county = parseCountyClosures(raw.closures);

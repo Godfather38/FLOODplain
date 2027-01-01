@@ -33,11 +33,18 @@ def inside(d):
     return BOX[0] <= x <= BOX[2] and BOX[1] <= y <= BOX[3]
 
 
-def iso(local):
+def iso(local, now=None):
+    """County report time. Same rule as countyReportTime in public/logic.js: the feed stamps a
+    gauge's 12:00 AM report 5:00 PM the same day until the gauge reports again."""
     try:
-        return datetime.fromisoformat(local).replace(tzinfo=AZ).isoformat()
+        t = datetime.fromisoformat(local).replace(tzinfo=AZ)
     except (TypeError, ValueError):
         return None
+    now = now or datetime.now(timezone.utc)
+    midnight = t - timedelta(hours=17)
+    if local.endswith("T17:00:00") and midnight <= now < t:
+        t = midnight
+    return t.isoformat()
 
 
 def num(v):
