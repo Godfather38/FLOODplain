@@ -4,7 +4,7 @@ What changed in the app, newest first. The same list is in the app under More > 
 
 This file is built from `public/updates.js` by `node tools/build_changelog.mjs`. Edit that list, then rebuild.
 
-## January 2, 2027
+## January 1, 2027
 
 - The 1-hour closure predictor now looks upstream. It adds the rain that fell on the land draining to each crossing, when that water should arrive, where the storm is heading and any National Weather Service flash flood warning.
 - How many of 286 Metro closure reports in the 2025 and 2026 storms did each flag in the hour before, at the same number of flagged barricade-days as the warnings?

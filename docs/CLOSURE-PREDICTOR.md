@@ -1,4 +1,4 @@
-# 1-hour predictor: upstream half · January 2, 2027
+# 1-hour predictor: upstream half · January 1, 2027
 
 The **1-hour predictor** is the percent chance of a county Closed report in the next hour. It is not the 1–5 **scorecard**, and nothing here changes the scorecard, texts or alerts.
 

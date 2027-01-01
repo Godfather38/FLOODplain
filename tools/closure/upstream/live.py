@@ -177,17 +177,24 @@ def county():
             if i is not None and a['_event'] in('Flooding','Ponding Area (Hazard)','Ponding Area Hazard') and a['_date_time'] and (a['CreationDate'] or 0)>=since: ev[i].append((max(a['_date_time'],a['CreationDate'])/1000,status(a['_status'])))
         off+=len(b['features'])
         if not b.get('exceededTransferLimit') or not b['features']: return ev
+def flows(s):
+    """Recent flow at one USGS gauge as (time, cfs): the service the site itself uses, then USGS's older one."""
+    try:
+        q=urllib.parse.urlencode(dict(f='json',monitoring_location_id='USGS-'+s,parameter_code='00060',time='PT6H',limit=500,skipGeometry='true',properties='time,value,parameter_code'))
+        v=[(f['properties']['time'],f['properties']['value']) for f in json.loads(get('https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?'+q))['features']]
+    except Exception as e: print('gauge',s,repr(e)[:100]);v=[]
+    if not v:
+        b=json.loads(get(f'https://waterservices.usgs.gov/nwis/iv/?sites={s}&parameterCd=00060&period=PT6H&format=json'));v=[(p['dateTime'],p['value']) for q in b['value']['timeSeries'] for w in q['values'] for p in w['value']]
+    return sorted((datetime.fromisoformat(t.replace('Z','+00:00')).timestamp(),float(x)) for t,x in v if x is not None and float(x)>=0)
 def river(T):
     """Same rule as the phone: last reading at most 2 h old, and the last one at least an hour before it."""
     out={}
     for s in GAUGES:
-        try:
-            b=json.loads(get(f'https://waterservices.usgs.gov/nwis/iv/?sites={s}&parameterCd=00060&period=PT6H&format=json'))
-            v=sorted((datetime.fromisoformat(p['dateTime']).timestamp(),float(p['value'])) for q in b['value']['timeSeries'] for p in q['values'][0]['value']);v=[p for p in v if p[0]<=T and p[1]>=0]
-            if not v or T-v[-1][0]>2*H: continue
-            e=[p for p in v if p[0]<=v[-1][0]-H]
-            if e and v[-1][0]-e[-1][0]<=2*H: out[s]=(v[-1][1],(v[-1][1]-e[-1][1])/((v[-1][0]-e[-1][0])/H))
-        except Exception as e: print('gauge',s,repr(e)[:100])
+        try: v=[p for p in flows(s) if p[0]<=T]
+        except Exception as e: print('gauge',s,repr(e)[:100]);continue
+        e=[p for p in v if p[0]<=v[-1][0]-H] if v else []
+        if e and T-v[-1][0]<=2*H and v[-1][0]-e[-1][0]<=2*H: out[s]=(v[-1][1],(v[-1][1]-e[-1][1])/((v[-1][0]-e[-1][0])/H))
+        else: print('gauge',s,'no usable flow,',len(v),'readings')
     return out
 def alerts(feats):
     """One entry per Tucson-office flash flood warning from its updates: outline, first issued, and when it ended or will end."""
@@ -207,8 +214,8 @@ def run(G,T,call,wet):
     p=[(k,T-H*i) for i in range(STORE) for k in('rain','crest','hp')]+[('rain15',T//900*900-900*i) for i in range(4)]+[('ari',T),('ffg',T),('wet',((T-7*H)//86400)*86400+7*H)]
     G.load(p)
     if G.one(('rain',T)) is None or sum(G.one(('rain',T-H*i)) is None for i in range(LAGS))>2: raise RuntimeError('radar rain missing')
-    X=features(T,call,G,county(),river(T),warned(call),wet);m0,m1=both(X)
-    return dict(what='1-hour predictor, upstream half (log odds). Percent chance of closure, not the 1-5 scorecard.',schema='upstream-v1-675',time=T*1000,made=int(call*1000),open=[round(float(v),3) for v in m0],caution=[round(float(v),3) for v in m1]),X
+    ga=river(T);X=features(T,call,G,county(),ga,warned(call),wet);m0,m1=both(X)
+    return dict(what='1-hour predictor, upstream half (log odds). Percent chance of closure, not the 1-5 scorecard.',schema='upstream-v1-675',time=T*1000,made=int(call*1000),gauges={k:round(v[0],1) for k,v in ga.items()},open=[round(float(v),3) for v in m0],caution=[round(float(v),3) for v in m1]),X
 def newest(now):
     """Newest ten-minute mark with both radar rain and FLASH posted."""
     t=int(now)//600*600
