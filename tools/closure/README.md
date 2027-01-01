@@ -53,3 +53,8 @@ fell on the app's routes in the locked seasons, too few to rank models that way.
    are worse than guessing the base rate, even when the ranking (AUC) looks good.
 5. **Check the label.** County reports lag the water: 40% of closures are reported with no
    rain in the last hour, so "closed in exactly the next hour" is a noisy target.
+
+## NOAA scoreboard
+
+[`noaa_benchmark/`](noaa_benchmark/README.md) compares the 1-hour predictor (a percent chance, not the 1 to 5 scorecard) with ten
+NOAA tools and the National Weather Service's flash flood warnings on the same closures.
