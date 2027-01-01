@@ -22,6 +22,21 @@ function calibrated(p,curve) {
   return .999999*q+.000001*p;
 }
 
+// 1-hour predictor, upstream half. Hundreds of small decision trees read rain over the land that drains to each crossing and
+// when it arrives, storm movement, Weather Service warnings and county reports. tools/closure/upstream/live.py works them out
+// about every ten minutes. The percent is the even blend of that half and the 47-weight half here, calibrated on 2021-24.
+// More than UPSTREAM_MS old, or missing, and the 47-weight half stands alone, exactly as before. Not the 1-5 scorecard.
+export const UPSTREAM = {"scale":[0.03463388417578663,0.9737978254684991],"schema":"upstream-v1-675"};
+export const UPSTREAM_MS = 30*60000;
+export function validUpstream(u,sites) {
+  const ok=a=>Array.isArray(a)&&a.length===sites&&a.every(Number.isFinite);
+  return u?.schema===UPSTREAM.schema&&Number.isFinite(u.time)&&ok(u.open)&&ok(u.caution);
+}
+export function blendUpstream(p,trees) {
+  const [a,b]=UPSTREAM.scale, s=(trees+Math.log(Math.max(p,1e-12)))/2;
+  return 1/(1+Math.exp(-(a+b*Math.max(s,-40))));
+}
+
 export function predictStorm(model,row) {
   if(!model.calibration || model.weights.length!==47 || model.rainTableMm.length!==151)
     throw new Error('Expected the 47-coefficient storm model');
@@ -48,5 +63,6 @@ export function predictStorm(model,row) {
   const node=(arr,start)=>1/(1+Math.exp(-arr.reduce((sum,v,i)=>sum+model.weights[start+i]*v,0)));
   const g=node(h,0),low=node(c,17),high=node(c,32);
   const p=calibrated((1-g)*low+g*high,model.calibration);
-  return {rainNext60Mm:mm,stormWeight:g,closureNext60:p};
+  const trees=row.upstream?.[row.caution];
+  return {rainNext60Mm:mm,stormWeight:g,closureNext60:Number.isFinite(trees)?blendUpstream(p,trees):p};
 }

@@ -4,6 +4,15 @@ What changed in the app, newest first. The same list is in the app under More > 
 
 This file is built from `public/updates.js` by `node tools/build_changelog.mjs`. Edit that list, then rebuild.
 
+## January 2, 2027
+
+- The 1-hour closure predictor now looks upstream. It adds the rain that fell on the land draining to each crossing, when that water should arrive, where the storm is heading and any National Weather Service flash flood warning.
+- How many of 286 Metro closure reports in the 2025 and 2026 storms did each flag in the hour before, at the same number of flagged barricade-days as the warnings?
+  - New predictor: 220.
+  - National Weather Service flash flood warnings: 131.
+- At about 3,000 flagged barricade-days, the new predictor flagged 208 and the one before it 193. On the routes here it did no better than before: 6 of 10. It learned from 2021 to 2024 only, but earlier versions were tested on these same storms, so the 2027 monsoon is the real test.
+- If the upstream half is more than 30 minutes old, the percent falls back to the earlier predictor. The 1–5 rating, texts and alerts are unchanged.
+
 ## December 24, 2026
 
 - Metro now looks for a detour around reported closures, road cautions and crossings flagged by the 1-hour predictor. Pick two points and tap Find route. Check the route again in Google Maps because it can change.

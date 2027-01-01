@@ -34,7 +34,7 @@ test('1-hour predictor loads shared history once, reuses local data, rejects sta
   Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)}});
   try{
     const count={calls:0};
-    const read=async()=>{count.calls++;return Response.json(seed);};
+    const read=async(url)=>{if(String(url).includes('closure-upstream'))return new Response('',{status:404});count.calls++;return Response.json(seed);};
     await weather(end,read);
     await weather(end,read);
     assert.equal(count.calls,1);

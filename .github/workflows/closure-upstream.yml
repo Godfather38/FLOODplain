@@ -1,0 +1,59 @@
+name: 1-hour predictor upstream half
+# Label: this is the 1-hour predictor (percent chance of closure in the next hour). NOT the scorecard (1-5 rating).
+# GitHub starts scheduled runs hours late on this repo, and this half loses its edge within the hour, so one job keeps
+# going: a new estimate about every ten minutes for five and a half hours, then it starts the next job. The schedule only
+# restarts a chain that broke. It publishes upstream.json to the closure-upstream branch, which the site reads.
+on:
+  schedule:
+    - cron: '27 * * * *'
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/closure-upstream.yml', 'tools/closure/upstream/live.py', 'tools/closure/upstream/model.npz']
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: closure-upstream-${{ github.ref_name }}
+  cancel-in-progress: false
+jobs:
+  # On any other branch: one estimate from live sources, printed and not published.
+  check:
+    if: github.ref_name != github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools/closure/upstream
+            public
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -q numpy pillow
+      - run: python tools/closure/upstream/live.py once upstream.json && head -c 400 upstream.json
+  serve:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools/closure/upstream
+            public
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -q numpy pillow
+      - name: Estimate and publish about every ten minutes
+        run: |
+          out="$RUNNER_TEMP/upstream"; mkdir -p "$out"
+          # Keep the heavy-rain days counted since training.
+          if git fetch -q --depth=1 origin refs/heads/closure-upstream; then git show FETCH_HEAD:wet.json > "$out/wet.json" || rm -f "$out/wet.json"; fi
+          python tools/closure/upstream/live.py serve "$out" 330
+      - name: Start the next job
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run closure-upstream.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"
