@@ -1,4 +1,5 @@
-// Empirical next-hour flood-closure signal for the scorecard. No hydraulic depth estimate.
+// SCORECARD input. Terrain road signal with its own weights (metro-heights.js), fitted to past county
+// closure hours. Not the 1-hour predictor and never a percent chance. No hydraulic depth estimate.
 import {model,profiles} from './metro-heights.js?v=dev';
 const clip=n=>Math.min(3,Math.max(-3,n));
 export function roadSignal(p,rain,prior,flow){
@@ -40,9 +41,10 @@ export function freshEvents(feed,now){
   if(!Number.isFinite(feed?.checked)||feed.checked>now+60000||now-feed.checked>45*60000||!Array.isArray(feed.entries))return null;
   return feed.entries.filter(e=>e&&typeof e.name==='string'&&Array.isArray(e.parts)&&(!e.stop||e.stop>now));
 }
+// 1-HOUR PREDICTOR (percent chance). Highest crossing estimate in a ward.
 export function outlook(rows){
-  const scored=rows.filter(p=>Number.isFinite(p.result?.weather?.chance));
-  const max=k=>scored.length?Math.max(...scored.map(p=>p.result.weather[k])):null;
-  return {count:scored.length,total:rows.length,low:max('chance'),high:max('high'),
+  const estimated=rows.filter(p=>Number.isFinite(p.result?.oneHour?.chance));
+  const max=k=>estimated.length?Math.max(...estimated.map(p=>p.result.oneHour[k])):null;
+  return {count:estimated.length,total:rows.length,low:max('chance'),high:max('high'),
     closures:rows.filter(p=>p.result?.officialClosed||p.result?.score===5).length};
 }

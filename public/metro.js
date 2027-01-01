@@ -3,7 +3,8 @@ import {mountNavigation} from './metro-nav.js?v=dev';
 import {mountTraffic,visibleTraffic} from './metro-traffic.js?v=dev';
 import {freshEvents,matchEvent,outlook} from './metro-road.js?v=dev';
 import {bench} from './metro-bench.js?v=dev';
-// Metro scorecard and separate 1-hour county estimates. Independent of the routes app.
+// Metro shows the SCORECARD (1-5 rating: result.score, result.weather) beside the 1-HOUR PREDICTOR
+// (percent chance: result.oneHour). Neither feeds the other. Independent of the routes app.
 import {outlines} from './metro-sites.js?v=dev';
 import {points,matches,evaluate,countyReports} from './metro-model.js?v=dev';
 import {closureGaugeInputs,loadClosureRadar} from './closure-predictor.js?v=dev';
@@ -45,6 +46,7 @@ let shown=[],selected=null,limit=18,busy=false,radar,flows={},reports=new Map(),
 const nav=mountNavigation({map,L,points});
 const overlay=mountTraffic({map,L});
 let feed=null;
+// 1-HOUR PREDICTOR (percent chance) text.
 const pct=q=>q<.0001?'&lt;0.01%':(q*100).toFixed(2)+'%';
 function range(low,high){
   if(!Number.isFinite(low))return busy?'Loading…':'Unavailable';
@@ -55,10 +57,11 @@ function wards(){
     const name='Ward '+b.ward;
     const local=points.filter(p=>p.city&&p.area===name);
     const result=outlook(local);
+    // SCORECARD input shown beside it: the terrain road signal.
     const signals=local.map(p=>p.result?.weather?.road?.level);
     const watch=signals.includes('caution')?'Road caution':signals.includes('watch')?'Road watch':signals.includes('ok')?'Low road signal':'No road data';
     const level=result.closures?'Closure listed':result.count?range(result.low,result.high):busy?'Checking…':'Unavailable';
-    return `<button data-ward="${b.ward}" aria-pressed="${area.value===name}">Ward ${b.ward}<strong>${level}</strong><small>${watch}</small><small>${result.count}/${result.total} estimates</small></button>`;
+    return `<button data-ward="${b.ward}" aria-pressed="${area.value===name}">Ward ${b.ward}<strong>${level}</strong><small data-angle="scorecard">${watch}</small><small>${result.count}/${result.total} estimates</small></button>`;
   }).join('');
 }
 $('wards').onclick=e=>{
@@ -71,6 +74,7 @@ $('benchRows').innerHTML=bench.map(b=>`<tr><th>${b.ward}</th><td>${hits(b.roadCl
 const loc=p=>[p.area,p.hood].filter(Boolean).join(' · ');
 const desc=p=>p.result?.status??'Checking…';
 const priority=p=>p.result?.officialClosed?5:Math.max(p.result?.score??0,p.result?.officialCaution?3:0);
+// SCORECARD (1-5 rating) badge.
 function badge(p){
   const n=p.result?.score;
   return `<span data-angle="scorecard" class="badge" aria-label="Flood risk ${n?n+' of 5':'unavailable'}" style="--tone:${tone(p.result?.officialClosed?5:n)}">${n??'–'}</span>`;
@@ -80,16 +84,17 @@ function detail(){
   nav.select(p);
   $('selection').hidden=!p;
   if(!p)return;
-  const r=p.result,w=r?.weather,q=w?.chance;
-  const chance=range(q,w?.high);
+  const r=p.result,w=r?.weather; // SCORECARD
+  const o=r?.oneHour,q=o?.chance; // 1-HOUR PREDICTOR
+  const chance=range(q,o?.high);
   $('selection').innerHTML=`<button id="dismiss" aria-label="Close details">×</button>
     <div style="display:flex;gap:10px;align-items:center">${badge(p)}<div><strong>${esc(p.name)}</strong><span class="sub">${esc(loc(p))}</span></div></div>
-    <p><b>Flood risk · ${words[r?.score??0]}</b> · ${esc(desc(p))}</p>
-    ${w?`<p>Nearby rain · Last hour <b>${inches(w.hour)}</b> · AI next hour <b>${inches(w.mm)}</b></p>`:'<p>'+ (busy?'Checking weather…':'Weather unavailable')+'</p>'}
-    ${Number.isFinite(q)?`<p data-angle="one-hour-predictor">${w.proxy?'1-hour closure estimate · Experimental':'County closure in 1 hour'} · <b>${chance}</b></p>`:''}
+    <p data-angle="scorecard"><b>Flood risk · ${words[r?.score??0]}</b> · ${esc(desc(p))}</p>
+    ${w?`<p>Nearby rain · Last hour <b>${inches(w.hour)}</b>${o?` · <span data-angle="one-hour-predictor">AI next hour <b>${inches(o.rainNext)}</b></span>`:''}</p>`:'<p>'+ (busy?'Checking weather…':'Weather unavailable')+'</p>'}
+    ${Number.isFinite(q)?`<p data-angle="one-hour-predictor">${o.proxy?'1-hour closure estimate · Experimental':'County closure in 1 hour'} · <b>${chance}</b></p>`:''}
     ${r?.event?`<p>TransView · ${esc(r.event.name)}</p>`:''}
-    ${w?.proxy?'<p class="sub">County model applied here. The range tests both possible caution states. City probabilities are uncalibrated.</p>':''}
-    ${w?.road?`<p>Road model · ${esc({ok:'Low signal',watch:'Watch',caution:'Caution'}[w.road.level])} · ${w.road.profile?'Terrain near '+esc(w.road.profile[5])+' ≈ '+Math.round(w.road.profile[0]*3.28084).toLocaleString('en-US')+' ft elevation':'Weather only'}</p>`:''}
+    ${o?.proxy?'<p class="sub" data-angle="one-hour-predictor">County model applied here. The range tests both possible caution states. City probabilities are uncalibrated.</p>':''}
+    ${w?.road?`<p data-angle="scorecard">Road model · ${esc({ok:'Low signal',watch:'Watch',caution:'Caution'}[w.road.level])} · ${w.road.profile?'Terrain near '+esc(w.road.profile[5])+' ≈ '+Math.round(w.road.profile[0]*3.28084).toLocaleString('en-US')+' ft elevation':'Weather only'}</p>`:''}
     <p class="sub">${esc(p.city?'Operation Splash · '+p.kind:r?.details||'County flood inventory')} · ${p.lat.toFixed(5)}, ${p.lon.toFixed(5)}</p>`;
   $('dismiss').onclick=()=>{selected=null;detail();draw(false);fit();};
 }
@@ -107,7 +112,7 @@ function list(){
   $('list').innerHTML=shown.slice(0,limit).map(p=>`<button class="item" data-index="${p.i}" aria-pressed="${p===selected}">
     ${badge(p)}<span class="label">${esc(p.name)}<span class="sub">${esc(loc(p))}</span>
     <span class="status">${esc(desc(p))}</span>
-    ${Number.isFinite(p.result?.weather?.chance)?`<span data-angle="one-hour-predictor" class="chance">1 hr · ${range(p.result.weather.chance,p.result.weather.high)}${p.result.weather.proxy?' · Experimental':''}</span>`:''}</span><span aria-hidden="true">›</span></button>`).join('')+
+    ${Number.isFinite(p.result?.oneHour?.chance)?`<span data-angle="one-hour-predictor" class="chance">1 hr · ${range(p.result.oneHour.chance,p.result.oneHour.high)}${p.result.oneHour.proxy?' · Experimental':''}</span>`:''}</span><span aria-hidden="true">›</span></button>`).join('')+
     (shown.length>limit?'<button id="more">Show more</button>':shown.length?'':'<p class="empty">No matching crossings in this inventory. Try a nearby street or another area.</p>');
 }
 $('list').onclick=e=>{

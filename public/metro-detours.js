@@ -26,11 +26,12 @@ export function routeChecks(line,points,events){
     const i=segments.findIndex(([a,b])=>close(where,a,b));
     if(i<0)continue;
     nearby++;
-    const score=p.result?.score,w=p.result?.weather;
+    const score=p.result?.score; // SCORECARD (1-5 rating)
+    const oneHour=p.result?.oneHour; // 1-HOUR PREDICTOR (percent chance)
     if(!Number.isFinite(score))unknown++;
     // Lower scenario when caution status is unknown. Never assume a missing value is zero.
-    if(!Number.isFinite(w?.chance))noForecast++;
-    const predicted=Number.isFinite(w?.chance)&&w.chance>=STORM.testCut;
+    if(!Number.isFinite(oneHour?.chance))noForecast++;
+    const predicted=Number.isFinite(oneHour?.chance)&&oneHour.chance>=STORM.testCut;
     if(predicted)forecasts.push(p);
     // Official road cautions retain the existing routing exclusion even if the current flood score is low.
     const closure=score===5||p.result?.officialClosed===true;

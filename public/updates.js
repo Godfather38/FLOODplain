@@ -2,6 +2,9 @@
 // An item is a sentence, or { text, list } for a sentence with a short list under it.
 // CHANGELOG.md in the repo is built from this list: run `node tools/build_changelog.mjs`.
 export const UPDATES = [
+  ['January 1, 2027', [
+    'The 1–5 rating on Tucson Metro no longer reads anything from the 1-hour predictor. It uses measured radar rain, the road model and official reports. The percent chance of closure is unchanged.',
+  ]],
   ['December 24, 2026', [
     'Metro now looks for a detour around reported closures, road cautions and crossings flagged by the 1-hour predictor. Pick two points and tap Find route. Check the route again in Google Maps because it can change.',
     'Across 367 county crossings on the Metro map, FLOODplain flagged 220 of 286 closure reports (77%) in the preceding hour. Raw NOAA FLASH CREST flagged about 115 (40%) at the same 16,291 crossing-hour flags in the 2025–26 replay. Only 1.35% of our flags preceded a report. City estimates and detours were outside this comparison.',
