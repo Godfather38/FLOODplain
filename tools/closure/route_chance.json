@@ -1,0 +1,106 @@
+{
+ "share": 0.4,
+ "picked_on": "2021-2024 held-out seasons, groups of the 6, 8 and 10 nearest points",
+ "checks": {
+  "build 2021-2024": {
+   "the app's routes": {
+    "reported": 13,
+    "expected_separate": 22.3,
+    "expected_new": 14.8,
+    "brier_separate": 0.00020400338427450137,
+    "brier_new": 0.00020275711513940766,
+    "log_likelihood_gain": 2.7,
+    "gain_95": [
+     -0.7,
+     5.5
+    ]
+   },
+   "6 nearest points": {
+    "reported": 495,
+    "expected_separate": 652.2,
+    "expected_new": 440.1,
+    "brier_separate": 0.0002979168472559528,
+    "brier_new": 0.000296132601660556,
+    "log_likelihood_gain": 47.8,
+    "gain_95": [
+     3.7,
+     93.0
+    ]
+   },
+   "8 nearest points": {
+    "reported": 610,
+    "expected_separate": 860.2,
+    "expected_new": 550.4,
+    "brier_separate": 0.0003633413256193676,
+    "brier_new": 0.0003603079781584986,
+    "log_likelihood_gain": 66.5,
+    "gain_95": [
+     7.0,
+     129.2
+    ]
+   },
+   "10 nearest points": {
+    "reported": 722,
+    "expected_separate": 1063.7,
+    "expected_new": 658.6,
+    "brier_separate": 0.0004295517155401402,
+    "brier_new": 0.00042518462599060294,
+    "log_likelihood_gain": 83.4,
+    "gain_95": [
+     7.2,
+     161.8
+    ]
+   }
+  },
+  "locked 2025-2026": {
+   "the app's routes": {
+    "reported": 5,
+    "expected_separate": 16.2,
+    "expected_new": 10.1,
+    "brier_separate": 0.00016627404531243474,
+    "brier_new": 0.00016017400671211805,
+    "log_likelihood_gain": 3.9,
+    "gain_95": [
+     1.9,
+     6.9
+    ]
+   },
+   "6 nearest points": {
+    "reported": 339,
+    "expected_separate": 557.3,
+    "expected_new": 373.2,
+    "brier_separate": 0.0004139741139239297,
+    "brier_new": 0.00041566157263608596,
+    "log_likelihood_gain": 36.9,
+    "gain_95": [
+     14.2,
+     62.4
+    ]
+   },
+   "8 nearest points": {
+    "reported": 427,
+    "expected_separate": 722.2,
+    "expected_new": 458.3,
+    "brier_separate": 0.0005148448571706444,
+    "brier_new": 0.0005176310832064278,
+    "log_likelihood_gain": 55.0,
+    "gain_95": [
+     26.0,
+     86.2
+    ]
+   },
+   "10 nearest points": {
+    "reported": 503,
+    "expected_separate": 893.0,
+    "expected_new": 549.2,
+    "brier_separate": 0.0006047693475067148,
+    "brier_new": 0.000606297931842856,
+    "log_likelihood_gain": 80.4,
+    "gain_95": [
+     43.8,
+     120.1
+    ]
+   }
+  }
+ }
+}
