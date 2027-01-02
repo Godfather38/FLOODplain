@@ -3,10 +3,11 @@ import { sample } from './mrms.js?v=dev';
 import { SITES, N } from './storm-sites.js?v=dev';
 import { FROM, EVENTS } from './storm-events.js?v=dev';
 import { H, valid, top, midnight, fillHistory, storeAt } from './storm-history.js?v=dev';
-import { predictStorm, STORM } from './storm-model.js?v=dev';
+import { predictStorm, STORM, UPSTREAM_MS, validUpstream } from './storm-model.js?v=dev';
 const DAY=24*H, KEY='floodplain.storm.v1.history';
 const index=new Map(SITES.map(([id],i)=>[id,i]));
 const shared='https://raw.githubusercontent.com/Godfather38/FLOODplain/closure-weather/history.json';
+const upstreamUrl='https://raw.githubusercontent.com/Godfather38/FLOODplain/closure-upstream/upstream.json';
 const endpoint='https://services2.arcgis.com/UTBp78iglGpbqp1B/arcgis/rest/services/Road_Closures_viewPAG/FeatureServer/1/query';
 const dayOf=t=>Math.floor((t-7*H)/DAY);
 const dist=(c,i)=>Math.hypot((c.lat-SITES[i][1])*111,(c.lon-SITES[i][2])*94);
@@ -29,6 +30,7 @@ function write(s){
 }
 export async function weather(now,fetcher) {
   const end=top(now)-H;
+  const upstream=json(upstreamUrl,fetcher).catch(()=>null); // the other half of the 1-hour predictor; fine without it
   let seed=saved();
   const newest=()=>valid(seed,now)?seed.frames.at(-1).at:0;
   if(newest()<end||seed?.day!==midnight(now)){
@@ -42,7 +44,8 @@ export async function weather(now,fetcher) {
   if(end-newest()>12*H)throw Error('Weather archive is behind');
   const out=await fillHistory(seed,end,now,(url)=>fetcher(url,{signal:AbortSignal.timeout(30000)}),write);
   write(out);
-  return out;
+  const u=await upstream;
+  return validUpstream(u,SITES.length)?{...out,upstream:u}:out;
 }
 export async function readChanges(fetcher) {
   const changes=[];
@@ -124,7 +127,8 @@ export function stormInputs(c,i,radar,x,now) {
   const rain=finite(x.rain_1h_near), crest=finite(x.flash_crest_near);
   const prev=cell(radar.rain[1],c), cprev=cell(radar.crest[1],c);
   const hour=top(now)/1000;
-  return {hour,height,relief,valley,monsoon:x.monsoon,caution:x.caution_now,
+  const u=history.upstream, age=now-u?.time;
+  return {hour,...(age>=0&&age<=UPSTREAM_MS?{upstream:[u.open[i],u.caution[i]]}:{}),height,relief,valley,monsoon:x.monsoon,caution:x.caution_now,
     fresh_caution:x.caution_now&&own?.state===1?Math.exp((own.last-now)/(4*H)):0,
     prior_closed:own?.closed??0,prior_caution:own?.caution??0,
     recent_county,recent_local,closed_near,caution_near,

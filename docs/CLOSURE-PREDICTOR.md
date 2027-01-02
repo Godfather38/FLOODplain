@@ -1,3 +1,45 @@
+# 1-hour predictor: upstream half · January 1, 2027
+
+The **1-hour predictor** is the percent chance of a county Closed report in the next hour. It is not the 1–5 **scorecard**, and nothing here changes the scorecard, texts or alerts.
+
+The percent is now an even blend of two halves: [the 47-coefficient model](../public/storm-model.js) the phone works out, described below and unchanged, and an upstream half worked out by [live.py](../tools/closure/upstream/live.py) about every ten minutes. If the upstream half is missing or over 30 minutes old, the 47-coefficient model stands alone.
+
+## Why
+
+Over 2021–26 the 47-coefficient model mostly missed the first report of a storm, and closures after rain had stopped at the crossing. It sees rain at the crossing, not on the land that drains to it.
+
+## What the upstream half reads
+
+- Radar rain over each crossing's own drainage area (30 m terrain, flow routed downhill), and when that water arrives at 1 and 2.5 m/s.
+- The last hour of rain in 15-minute steps, carried forward an hour by the storm's own movement.
+- National Weather Service flash flood warnings in force, and FLASH's hydrophobic and rain-rarity products.
+- County reports of the last 24 hours nearby, and how often each place closed per day of heavy rain.
+
+It is a set of boosted trees trained on 2021–24 county records: closures, plus cautions as a second label. The approach follows [Morales and others, NHESS 2026](https://nhess.copernicus.org/articles/26/3943/2026/), who forecast hourly flood emergency calls with boosted trees and beat the official warnings where calls are frequent. Tree settings are from [Pillosu and others, 2026](https://egusphere.copernicus.org/preprints/2026/egusphere-2026-1591/). They were not tuned here.
+
+## Result
+
+Scored with the NOAA benchmark: 286 Metro closures at 367 barricades, 2025–26. The blend was picked on 2021–24 with each season held out, frozen, then run once.
+
+| Alarm level set on 2021–24 to the volume of Weather Service warnings | Caught | False-alarm days |
+|---|---:|---:|
+| With the upstream half | 208 | 2,775 |
+| 47 coefficients alone | 206 | 3,125 |
+| Weather Service flash flood warnings | 131 | 3,322 |
+| Best FLASH product (SAC-SMA) | 99 | 1,723 |
+
+At the same number of flagged barricade-days: 220 against the warnings' 131 (95% range of the gain over storm weeks, 28 to 160), and 208 against 193 for the 47 coefficients alone (2 to 31). Giving the 47 coefficients the same six extra minutes of county reports does not close that gap.
+
+**Limits**
+
+- These storms were used to judge earlier versions, and the 47-coefficient model's misses on them were looked at before this was designed. The clean test is the 2027 monsoon.
+- It is no better at the first report of a storm: 27 of 69, against 30 for the 47 coefficients and 28 for the warnings.
+- On the app's own routes it caught 6 of 10, the same as before. Ten closures are too few to tell versions apart.
+- The gain needs fresh numbers. In the same replay, an hour-old upstream half did no better than the 47 coefficients alone.
+- The replay scored county barricades. Percents at mapped crossings and city pins are still experimental.
+
+The Metro detour cutoff is unchanged. At that cutoff the blend flagged 12,789 Metro barricade-hours in 2025–26 instead of 16,272, and caught 222 closures instead of 217.
+
 # 1-hour predictor · December 24, 2026
 
 The route and crossing percentages now use [the frozen 47-coefficient model](../public/storm-model.js). It estimates a county Closed report in the next hour. The independent 1–5 scorecard, routing, notifications and SFINCS calculations are unchanged. A county closure overrides the percentage. An unavailable estimate gives no assurance of road conditions.
