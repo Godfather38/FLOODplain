@@ -1,0 +1,1634 @@
+{
+ "schemaVersion": 1,
+ "kind": "live_sfincs_case",
+ "hrrrCycle": "2027-01-02T19:00:00Z",
+ "start": "2026-12-31T22:00:00Z",
+ "end": "2027-01-03T13:00:00Z",
+ "preparedAt": "2027-01-02T21:00:21Z",
+ "rainSources": [
+  {
+   "start": "2026-12-31T22:00:00Z",
+   "cycle": "2026-12-31T22:00:00Z",
+   "forecastHour": 1
+  },
+  {
+   "start": "2026-12-31T23:00:00Z",
+   "cycle": "2026-12-31T23:00:00Z",
+   "forecastHour": 1
+  },
+  {
+   "start": "2027-01-01T00:00:00Z",
+   "cycle": "2027-01-01T00:00:00Z",
+   "forecastHour": 1
+  },
+  {
+   "start": "2027-01-01T01:00:00Z",
+   "cycle": "2027-01-01T01:00:00Z",
+   "forecastHour": 1
+  },
+  {
+   "start": "2027-01-01T02:00:00Z",
+   "cycle": "2027-01-01T02:00:00Z",
+   "forecastHour": 1
+  },
+  {
+   "start": "2027-01-01T03:00:00Z",
+   "cycle": "2027-01-01T03:00:00Z",
+   "forecastHour": 1
+  },
+  {
+   "start": "2027-01-01T04:00:00Z",
+   "cycle": "2027-01-01T04:00:00Z",
+   "forecastHour": 1
+  },
+  {
+   "start": "2027-01-01T05:00:00Z",
+   "cycle": "2027-01-01T05:00:00Z",
+   "forecastHour": 1
+  },
+  {
+   "start": "2027-01-01T06:00:00Z",
+   "cycle": "2027-01-01T06:00:00Z",
+   "forecastHour": 1
+  },
+  {
+   "start": "2027-01-01T07:00:00Z",
+   "cycle": "2027-01-01T07:00:00Z",
+   "forecastHour": 1
+  },
+  {
+   "start": "2027-01-01T08:00:00Z",
+   "cycle": "2027-01-01T08:00:00Z",
+   "forecastHour": 1
+  },
+  {
+   "start": "2027-01-01T09:00:00Z",
+   "cycle": "2027-01-01T09:00:00Z",
+   "forecastHour": 1
+  },
+  {
+   "start": "2027-01-01T10:00:00Z",
+   "cycle": "2027-01-01T10:00:00Z",
+   "forecastHour": 1
+  },
+  {
+   "start": "2027-01-01T11:00:00Z",
+   "cycle": "2027-01-01T11:00:00Z",
+   "forecastHour": 1
+  },
+  {
+   "start": "2027-01-01T12:00:00Z",
+   "cycle": "2027-01-01T12:00:00Z",
+   "forecastHour": 1
+  },
+  {
+   "start": "2027-01-01T13:00:00Z",
+   "cycle": "2027-01-01T13:00:00Z",
+   "forecastHour": 1
+  },
+  {
+   "start": "2027-01-01T14:00:00Z",
+   "cycle": "2027-01-01T14:00:00Z",
+   "forecastHour": 1
+  },
+  {
+   "start": "2027-01-01T15:00:00Z",
+   "cycle": "2027-01-01T15:00:00Z",
+   "forecastHour": 1
+  },
+  {
+   "start": "2027-01-01T16:00:00Z",
+   "cycle": "2027-01-01T16:00:00Z",
+   "forecastHour": 1
+  },
+  {
+   "start": "2027-01-01T17:00:00Z",
+   "cycle": "2027-01-01T17:00:00Z",
+   "forecastHour": 1
+  },
+  {
+   "start": "2027-01-01T18:00:00Z",
+   "cycle": "2027-01-01T18:00:00Z",
+   "forecastHour": 1
+  },
+  {
+   "start": "2027-01-01T19:00:00Z",
+   "cycle": "2027-01-01T19:00:00Z",
+   "forecastHour": 1
+  },
+  {
+   "start": "2027-01-01T20:00:00Z",
+   "cycle": "2027-01-01T20:00:00Z",
+   "forecastHour": 1
+  },
+  {
+   "start": "2027-01-01T21:00:00Z",
+   "cycle": "2027-01-01T21:00:00Z",
+   "forecastHour": 1
+  },
+  {
+   "start": "2027-01-01T22:00:00Z",
+   "cycle": "2027-01-01T22:00:00Z",
+   "forecastHour": 1
+  },
+  {
+   "start": "2027-01-01T23:00:00Z",
+   "cycle": "2027-01-01T23:00:00Z",
+   "forecastHour": 1
+  },
+  {
+   "start": "2027-01-02T00:00:00Z",
+   "cycle": "2027-01-02T00:00:00Z",
+   "forecastHour": 1
+  },
+  {
+   "start": "2027-01-02T01:00:00Z",
+   "cycle": "2027-01-02T01:00:00Z",
+   "forecastHour": 1
+  },
+  {
+   "start": "2027-01-02T02:00:00Z",
+   "cycle": "2027-01-02T02:00:00Z",
+   "forecastHour": 1
+  },
+  {
+   "start": "2027-01-02T03:00:00Z",
+   "cycle": "2027-01-02T03:00:00Z",
+   "forecastHour": 1
+  },
+  {
+   "start": "2027-01-02T04:00:00Z",
+   "cycle": "2027-01-02T04:00:00Z",
+   "forecastHour": 1
+  },
+  {
+   "start": "2027-01-02T05:00:00Z",
+   "cycle": "2027-01-02T05:00:00Z",
+   "forecastHour": 1
+  },
+  {
+   "start": "2027-01-02T06:00:00Z",
+   "cycle": "2027-01-02T06:00:00Z",
+   "forecastHour": 1
+  },
+  {
+   "start": "2027-01-02T07:00:00Z",
+   "cycle": "2027-01-02T07:00:00Z",
+   "forecastHour": 1
+  },
+  {
+   "start": "2027-01-02T08:00:00Z",
+   "cycle": "2027-01-02T08:00:00Z",
+   "forecastHour": 1
+  },
+  {
+   "start": "2027-01-02T09:00:00Z",
+   "cycle": "2027-01-02T09:00:00Z",
+   "forecastHour": 1
+  },
+  {
+   "start": "2027-01-02T10:00:00Z",
+   "cycle": "2027-01-02T10:00:00Z",
+   "forecastHour": 1
+  },
+  {
+   "start": "2027-01-02T11:00:00Z",
+   "cycle": "2027-01-02T11:00:00Z",
+   "forecastHour": 1
+  },
+  {
+   "start": "2027-01-02T12:00:00Z",
+   "cycle": "2027-01-02T12:00:00Z",
+   "forecastHour": 1
+  },
+  {
+   "start": "2027-01-02T13:00:00Z",
+   "cycle": "2027-01-02T13:00:00Z",
+   "forecastHour": 1
+  },
+  {
+   "start": "2027-01-02T14:00:00Z",
+   "cycle": "2027-01-02T14:00:00Z",
+   "forecastHour": 1
+  },
+  {
+   "start": "2027-01-02T15:00:00Z",
+   "cycle": "2027-01-02T15:00:00Z",
+   "forecastHour": 1
+  },
+  {
+   "start": "2027-01-02T16:00:00Z",
+   "cycle": "2027-01-02T16:00:00Z",
+   "forecastHour": 1
+  },
+  {
+   "start": "2027-01-02T17:00:00Z",
+   "cycle": "2027-01-02T17:00:00Z",
+   "forecastHour": 1
+  },
+  {
+   "start": "2027-01-02T18:00:00Z",
+   "cycle": "2027-01-02T18:00:00Z",
+   "forecastHour": 1
+  },
+  {
+   "start": "2027-01-02T19:00:00Z",
+   "cycle": "2027-01-02T19:00:00Z",
+   "forecastHour": 1
+  },
+  {
+   "start": "2027-01-02T20:00:00Z",
+   "cycle": "2027-01-02T19:00:00Z",
+   "forecastHour": 2
+  },
+  {
+   "start": "2027-01-02T21:00:00Z",
+   "cycle": "2027-01-02T19:00:00Z",
+   "forecastHour": 3
+  },
+  {
+   "start": "2027-01-02T22:00:00Z",
+   "cycle": "2027-01-02T19:00:00Z",
+   "forecastHour": 4
+  },
+  {
+   "start": "2027-01-02T23:00:00Z",
+   "cycle": "2027-01-02T19:00:00Z",
+   "forecastHour": 5
+  },
+  {
+   "start": "2027-01-03T00:00:00Z",
+   "cycle": "2027-01-02T19:00:00Z",
+   "forecastHour": 6
+  },
+  {
+   "start": "2027-01-03T01:00:00Z",
+   "cycle": "2027-01-02T19:00:00Z",
+   "forecastHour": 7
+  },
+  {
+   "start": "2027-01-03T02:00:00Z",
+   "cycle": "2027-01-02T19:00:00Z",
+   "forecastHour": 8
+  },
+  {
+   "start": "2027-01-03T03:00:00Z",
+   "cycle": "2027-01-02T19:00:00Z",
+   "forecastHour": 9
+  },
+  {
+   "start": "2027-01-03T04:00:00Z",
+   "cycle": "2027-01-02T19:00:00Z",
+   "forecastHour": 10
+  },
+  {
+   "start": "2027-01-03T05:00:00Z",
+   "cycle": "2027-01-02T19:00:00Z",
+   "forecastHour": 11
+  },
+  {
+   "start": "2027-01-03T06:00:00Z",
+   "cycle": "2027-01-02T19:00:00Z",
+   "forecastHour": 12
+  },
+  {
+   "start": "2027-01-03T07:00:00Z",
+   "cycle": "2027-01-02T19:00:00Z",
+   "forecastHour": 13
+  },
+  {
+   "start": "2027-01-03T08:00:00Z",
+   "cycle": "2027-01-02T19:00:00Z",
+   "forecastHour": 14
+  },
+  {
+   "start": "2027-01-03T09:00:00Z",
+   "cycle": "2027-01-02T19:00:00Z",
+   "forecastHour": 15
+  },
+  {
+   "start": "2027-01-03T10:00:00Z",
+   "cycle": "2027-01-02T19:00:00Z",
+   "forecastHour": 16
+  },
+  {
+   "start": "2027-01-03T11:00:00Z",
+   "cycle": "2027-01-02T19:00:00Z",
+   "forecastHour": 17
+  },
+  {
+   "start": "2027-01-03T12:00:00Z",
+   "cycle": "2027-01-02T19:00:00Z",
+   "forecastHour": 18
+  }
+ ],
+ "flowNotes": [
+  "Santa Cruz River: verified NOAA NODD hourly files used because NWPS is unavailable or incomplete",
+  "NWM reach 15902361: verified NOAA NODD hourly files used because NWPS is unavailable or incomplete"
+ ],
+ "flowSources": [
+  {
+   "provider": "NOAA NODD",
+   "reachId": "15902351",
+   "hrrrCycle": "2027-01-02T19:00:00Z",
+   "start": "2026-12-31T22:00:00Z",
+   "end": "2027-01-03T13:00:00Z",
+   "method": "Hourly analysis at each past time, then same-cycle short-range forecast; no gap filling",
+   "files": [
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20261231/analysis_assim/nwm.t22z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2026-12-31T19:00:00Z",
+     "validTime": "2026-12-31T22:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"f17261a0c36d0ff86fc68771330a540c\"",
+     "contentLength": 14386679
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20261231/analysis_assim/nwm.t23z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2026-12-31T20:00:00Z",
+     "validTime": "2026-12-31T23:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"27aecd700aadee497df6d8e4fc1f648d\"",
+     "contentLength": 14378256
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270101/analysis_assim/nwm.t00z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2026-12-31T21:00:00Z",
+     "validTime": "2027-01-01T00:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"0f560cf7a0aa942728cd45d02ccda283\"",
+     "contentLength": 14374737
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270101/analysis_assim/nwm.t01z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2026-12-31T22:00:00Z",
+     "validTime": "2027-01-01T01:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"39142113e4e0a583c82d71f9e629c845\"",
+     "contentLength": 14368762
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270101/analysis_assim/nwm.t02z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2026-12-31T23:00:00Z",
+     "validTime": "2027-01-01T02:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"0c5867d3ad1330051ff187391fc086f2\"",
+     "contentLength": 14370159
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270101/analysis_assim/nwm.t03z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-01T00:00:00Z",
+     "validTime": "2027-01-01T03:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"0a745d19b1bb9926859ec022359706ea\"",
+     "contentLength": 14366972
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270101/analysis_assim/nwm.t04z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-01T01:00:00Z",
+     "validTime": "2027-01-01T04:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"80d0acca82cc1143ad423ac481dcab77\"",
+     "contentLength": 14367266
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270101/analysis_assim/nwm.t05z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-01T02:00:00Z",
+     "validTime": "2027-01-01T05:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"8ff5877875c6ab35f3c5edfcae5fd688\"",
+     "contentLength": 14368473
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270101/analysis_assim/nwm.t06z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-01T03:00:00Z",
+     "validTime": "2027-01-01T06:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"97241d79d74dd098a2e9ba78978e47c3\"",
+     "contentLength": 14367305
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270101/analysis_assim/nwm.t07z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-01T04:00:00Z",
+     "validTime": "2027-01-01T07:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"417108a3cd9039040bb9ee80508ff225\"",
+     "contentLength": 14369034
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270101/analysis_assim/nwm.t08z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-01T05:00:00Z",
+     "validTime": "2027-01-01T08:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"5732773d215f6788e00f726358db1b30\"",
+     "contentLength": 14367108
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270101/analysis_assim/nwm.t09z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-01T06:00:00Z",
+     "validTime": "2027-01-01T09:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"bf190322a1c9a460a725573438294931\"",
+     "contentLength": 14368551
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270101/analysis_assim/nwm.t10z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-01T07:00:00Z",
+     "validTime": "2027-01-01T10:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"6fe9645ff28f8f6591bb8c8ee6d56639\"",
+     "contentLength": 14368673
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270101/analysis_assim/nwm.t11z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-01T08:00:00Z",
+     "validTime": "2027-01-01T11:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"26e448d33bf609fb28f1ad4e48ccfff1\"",
+     "contentLength": 14367684
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270101/analysis_assim/nwm.t12z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-01T09:00:00Z",
+     "validTime": "2027-01-01T12:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"3ccabd411bd2b3a4f375b30bbee118fc\"",
+     "contentLength": 14372157
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270101/analysis_assim/nwm.t13z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-01T10:00:00Z",
+     "validTime": "2027-01-01T13:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"07256743fe09a84d9d09ee47aecadf5f\"",
+     "contentLength": 14385223
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270101/analysis_assim/nwm.t14z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-01T11:00:00Z",
+     "validTime": "2027-01-01T14:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"15c9dd71b9c05dec14955e8a6d52cd0f\"",
+     "contentLength": 14401067
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270101/analysis_assim/nwm.t15z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-01T12:00:00Z",
+     "validTime": "2027-01-01T15:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"a073e018d29129d7fb32fc7c30aa1255\"",
+     "contentLength": 14410091
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270101/analysis_assim/nwm.t16z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-01T13:00:00Z",
+     "validTime": "2027-01-01T16:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"c54c3670a72d566d3efeaa9c57b49877\"",
+     "contentLength": 14406581
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270101/analysis_assim/nwm.t17z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-01T14:00:00Z",
+     "validTime": "2027-01-01T17:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"94a1c8ad58349b070a3f2978ebb3d67e\"",
+     "contentLength": 14396934
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270101/analysis_assim/nwm.t18z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-01T15:00:00Z",
+     "validTime": "2027-01-01T18:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"162d8128e55397dcc869b2b2c7d1af22\"",
+     "contentLength": 14372328
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270101/analysis_assim/nwm.t19z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-01T16:00:00Z",
+     "validTime": "2027-01-01T19:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"603259db4e8be3478751c7dcf5c1eb5b\"",
+     "contentLength": 14360874
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270101/analysis_assim/nwm.t20z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-01T17:00:00Z",
+     "validTime": "2027-01-01T20:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"660e1946750f015e9c12c7b54315d009\"",
+     "contentLength": 14353294
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270101/analysis_assim/nwm.t21z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-01T18:00:00Z",
+     "validTime": "2027-01-01T21:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"3a3d6519e732b161cd450be7d15fafb3\"",
+     "contentLength": 14355795
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270101/analysis_assim/nwm.t22z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-01T19:00:00Z",
+     "validTime": "2027-01-01T22:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"a85465d35488696a4b601d12f92bbf9c\"",
+     "contentLength": 14353664
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270101/analysis_assim/nwm.t23z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-01T20:00:00Z",
+     "validTime": "2027-01-01T23:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"0e505e6416d4eb4045134762fd7534b0\"",
+     "contentLength": 14358130
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/analysis_assim/nwm.t00z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-01T21:00:00Z",
+     "validTime": "2027-01-02T00:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"2a113eb97889360021f3f78d364f6548\"",
+     "contentLength": 14352211
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/analysis_assim/nwm.t01z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-01T22:00:00Z",
+     "validTime": "2027-01-02T01:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"7baa66b11fe2bdce3e4cdd218f4a1bad\"",
+     "contentLength": 14354975
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/analysis_assim/nwm.t02z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-01T23:00:00Z",
+     "validTime": "2027-01-02T02:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"c43601aa611e8623af4c6c21531989ac\"",
+     "contentLength": 14348161
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/analysis_assim/nwm.t03z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-02T00:00:00Z",
+     "validTime": "2027-01-02T03:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"10be66768d9697c2b518b17d21ffd176\"",
+     "contentLength": 14341387
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/analysis_assim/nwm.t04z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-02T01:00:00Z",
+     "validTime": "2027-01-02T04:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"e75e6f191f3985bf8f761115d695d12c\"",
+     "contentLength": 14340551
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/analysis_assim/nwm.t05z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-02T02:00:00Z",
+     "validTime": "2027-01-02T05:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"ce692df378f4b4f08f20cc8ea612313f\"",
+     "contentLength": 14343153
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/analysis_assim/nwm.t06z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-02T03:00:00Z",
+     "validTime": "2027-01-02T06:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"693626f3955b6ea97e7beb8efaa06ca1\"",
+     "contentLength": 14349607
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/analysis_assim/nwm.t07z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-02T04:00:00Z",
+     "validTime": "2027-01-02T07:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"8f2547ab2f0766a11e7873c5f2828752\"",
+     "contentLength": 14354154
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/analysis_assim/nwm.t08z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-02T05:00:00Z",
+     "validTime": "2027-01-02T08:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"263ed537c34325623c16aeb0ab135659\"",
+     "contentLength": 14359913
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/analysis_assim/nwm.t09z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-02T06:00:00Z",
+     "validTime": "2027-01-02T09:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"c4990a08d88268c70b4d673aaea3df7e\"",
+     "contentLength": 14360004
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/analysis_assim/nwm.t10z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-02T07:00:00Z",
+     "validTime": "2027-01-02T10:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"74a07497533cd82aa95f5861bc5a1944\"",
+     "contentLength": 14363326
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/analysis_assim/nwm.t11z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-02T08:00:00Z",
+     "validTime": "2027-01-02T11:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"79ec8c0e13ecd578994f85d077a8566a\"",
+     "contentLength": 14366082
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/analysis_assim/nwm.t12z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-02T09:00:00Z",
+     "validTime": "2027-01-02T12:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"27699a72ba3e8b1824bfcd58d665a581\"",
+     "contentLength": 14367222
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/analysis_assim/nwm.t13z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-02T10:00:00Z",
+     "validTime": "2027-01-02T13:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"16a71339c79e5bd9e4840a9a41b690b9\"",
+     "contentLength": 14365947
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/analysis_assim/nwm.t14z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-02T11:00:00Z",
+     "validTime": "2027-01-02T14:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"296f62802ba9b1d6cc692d5672fe9188\"",
+     "contentLength": 14362774
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/analysis_assim/nwm.t15z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-02T12:00:00Z",
+     "validTime": "2027-01-02T15:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"a8246a8169a2adc796fb44a79731549c\"",
+     "contentLength": 14345788
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/analysis_assim/nwm.t16z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-02T13:00:00Z",
+     "validTime": "2027-01-02T16:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"5fb1637b8ccce2a4e4e9c3fd5e367a0a\"",
+     "contentLength": 14327093
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/analysis_assim/nwm.t17z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-02T14:00:00Z",
+     "validTime": "2027-01-02T17:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"c7feb131db4dd5a8ae320ae3892fe75a\"",
+     "contentLength": 14307459
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/analysis_assim/nwm.t18z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-02T15:00:00Z",
+     "validTime": "2027-01-02T18:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"6d6f96864672eae146b4812ecc2b80ff\"",
+     "contentLength": 14287244
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/analysis_assim/nwm.t19z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-02T16:00:00Z",
+     "validTime": "2027-01-02T19:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"084813cc3bacee5cbc304fcbe747179c\"",
+     "contentLength": 14272011
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/short_range/nwm.t19z.short_range.channel_rt.f001.conus.nc",
+     "configuration": "short_range",
+     "referenceTime": "2027-01-02T19:00:00Z",
+     "validTime": "2027-01-02T20:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"067439d4ed758b4516f8649b18e3ad85\"",
+     "contentLength": 14255049
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/short_range/nwm.t19z.short_range.channel_rt.f002.conus.nc",
+     "configuration": "short_range",
+     "referenceTime": "2027-01-02T19:00:00Z",
+     "validTime": "2027-01-02T21:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1441792,
+     "etag": "\"8a6b7a783f6613fb37e60c161c0526c1\"",
+     "contentLength": 14249094
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/short_range/nwm.t19z.short_range.channel_rt.f003.conus.nc",
+     "configuration": "short_range",
+     "referenceTime": "2027-01-02T19:00:00Z",
+     "validTime": "2027-01-02T22:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1441792,
+     "etag": "\"ff9532239b282db9087d78ee012790f1\"",
+     "contentLength": 14246856
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/short_range/nwm.t19z.short_range.channel_rt.f004.conus.nc",
+     "configuration": "short_range",
+     "referenceTime": "2027-01-02T19:00:00Z",
+     "validTime": "2027-01-02T23:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1441792,
+     "etag": "\"1b4de681af34fbdbdba690933fc3ca73\"",
+     "contentLength": 14245299
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/short_range/nwm.t19z.short_range.channel_rt.f005.conus.nc",
+     "configuration": "short_range",
+     "referenceTime": "2027-01-02T19:00:00Z",
+     "validTime": "2027-01-03T00:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1441792,
+     "etag": "\"dce63b4fcd082a89f3236e18ac8bd49d\"",
+     "contentLength": 14246121
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/short_range/nwm.t19z.short_range.channel_rt.f006.conus.nc",
+     "configuration": "short_range",
+     "referenceTime": "2027-01-02T19:00:00Z",
+     "validTime": "2027-01-03T01:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1441792,
+     "etag": "\"16d34e22adbf107c450dde6b7ad173f1\"",
+     "contentLength": 14247476
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/short_range/nwm.t19z.short_range.channel_rt.f007.conus.nc",
+     "configuration": "short_range",
+     "referenceTime": "2027-01-02T19:00:00Z",
+     "validTime": "2027-01-03T02:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1441792,
+     "etag": "\"5ba6cc2f22dd9b1683aa0252d98c12fc\"",
+     "contentLength": 14250616
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/short_range/nwm.t19z.short_range.channel_rt.f008.conus.nc",
+     "configuration": "short_range",
+     "referenceTime": "2027-01-02T19:00:00Z",
+     "validTime": "2027-01-03T03:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1441792,
+     "etag": "\"c374fdcdae143c2bec36394a11332b61\"",
+     "contentLength": 14256984
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/short_range/nwm.t19z.short_range.channel_rt.f009.conus.nc",
+     "configuration": "short_range",
+     "referenceTime": "2027-01-02T19:00:00Z",
+     "validTime": "2027-01-03T04:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"0b508204ad7c2c0be7d9ab7c5d753213\"",
+     "contentLength": 14260206
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/short_range/nwm.t19z.short_range.channel_rt.f010.conus.nc",
+     "configuration": "short_range",
+     "referenceTime": "2027-01-02T19:00:00Z",
+     "validTime": "2027-01-03T05:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"43363697003c68a912a54d21d9e4ed99\"",
+     "contentLength": 14263095
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/short_range/nwm.t19z.short_range.channel_rt.f011.conus.nc",
+     "configuration": "short_range",
+     "referenceTime": "2027-01-02T19:00:00Z",
+     "validTime": "2027-01-03T06:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"56efcf33fac244b1901cdb6fb1428ea9\"",
+     "contentLength": 14266893
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/short_range/nwm.t19z.short_range.channel_rt.f012.conus.nc",
+     "configuration": "short_range",
+     "referenceTime": "2027-01-02T19:00:00Z",
+     "validTime": "2027-01-03T07:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"4e1ef868b511152c568170ca25449d41\"",
+     "contentLength": 14280388
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/short_range/nwm.t19z.short_range.channel_rt.f013.conus.nc",
+     "configuration": "short_range",
+     "referenceTime": "2027-01-02T19:00:00Z",
+     "validTime": "2027-01-03T08:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"123e7fa6ae16912161e78d55a17f26b5\"",
+     "contentLength": 14298784
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/short_range/nwm.t19z.short_range.channel_rt.f014.conus.nc",
+     "configuration": "short_range",
+     "referenceTime": "2027-01-02T19:00:00Z",
+     "validTime": "2027-01-03T09:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"08cfbeebacc912e626f475528ce05cf3\"",
+     "contentLength": 14318065
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/short_range/nwm.t19z.short_range.channel_rt.f015.conus.nc",
+     "configuration": "short_range",
+     "referenceTime": "2027-01-02T19:00:00Z",
+     "validTime": "2027-01-03T10:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"f42c640b28135fb55f8ab9191dcdc6db\"",
+     "contentLength": 14344276
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/short_range/nwm.t19z.short_range.channel_rt.f016.conus.nc",
+     "configuration": "short_range",
+     "referenceTime": "2027-01-02T19:00:00Z",
+     "validTime": "2027-01-03T11:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"3efacb6e051924b9f7bd7b93ff7e003b\"",
+     "contentLength": 14346817
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/short_range/nwm.t19z.short_range.channel_rt.f017.conus.nc",
+     "configuration": "short_range",
+     "referenceTime": "2027-01-02T19:00:00Z",
+     "validTime": "2027-01-03T12:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"e95b6c69e10806baf6d89af556985b6d\"",
+     "contentLength": 14363095
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/short_range/nwm.t19z.short_range.channel_rt.f018.conus.nc",
+     "configuration": "short_range",
+     "referenceTime": "2027-01-02T19:00:00Z",
+     "validTime": "2027-01-03T13:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"725b86693b9276da06d36a8d1cc6569c\"",
+     "contentLength": 14374398
+    }
+   ],
+   "nwpsIssue": "NWM reach 15902351 short_range reference 2027-01-02T18:00:00Z differs from requested HRRR cycle 2027-01-02T19:00:00Z. Source: https://api.water.noaa.gov/nwps/v1/reaches/15902351/streamflow?series=short_range"
+  },
+  {
+   "provider": "NOAA NODD",
+   "reachId": "15902361",
+   "hrrrCycle": "2027-01-02T19:00:00Z",
+   "start": "2026-12-31T22:00:00Z",
+   "end": "2027-01-03T13:00:00Z",
+   "method": "Hourly analysis at each past time, then same-cycle short-range forecast; no gap filling",
+   "files": [
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20261231/analysis_assim/nwm.t22z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2026-12-31T19:00:00Z",
+     "validTime": "2026-12-31T22:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"f17261a0c36d0ff86fc68771330a540c\"",
+     "contentLength": 14386679
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20261231/analysis_assim/nwm.t23z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2026-12-31T20:00:00Z",
+     "validTime": "2026-12-31T23:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"27aecd700aadee497df6d8e4fc1f648d\"",
+     "contentLength": 14378256
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270101/analysis_assim/nwm.t00z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2026-12-31T21:00:00Z",
+     "validTime": "2027-01-01T00:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"0f560cf7a0aa942728cd45d02ccda283\"",
+     "contentLength": 14374737
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270101/analysis_assim/nwm.t01z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2026-12-31T22:00:00Z",
+     "validTime": "2027-01-01T01:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"39142113e4e0a583c82d71f9e629c845\"",
+     "contentLength": 14368762
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270101/analysis_assim/nwm.t02z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2026-12-31T23:00:00Z",
+     "validTime": "2027-01-01T02:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"0c5867d3ad1330051ff187391fc086f2\"",
+     "contentLength": 14370159
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270101/analysis_assim/nwm.t03z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-01T00:00:00Z",
+     "validTime": "2027-01-01T03:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"0a745d19b1bb9926859ec022359706ea\"",
+     "contentLength": 14366972
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270101/analysis_assim/nwm.t04z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-01T01:00:00Z",
+     "validTime": "2027-01-01T04:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"80d0acca82cc1143ad423ac481dcab77\"",
+     "contentLength": 14367266
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270101/analysis_assim/nwm.t05z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-01T02:00:00Z",
+     "validTime": "2027-01-01T05:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"8ff5877875c6ab35f3c5edfcae5fd688\"",
+     "contentLength": 14368473
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270101/analysis_assim/nwm.t06z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-01T03:00:00Z",
+     "validTime": "2027-01-01T06:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"97241d79d74dd098a2e9ba78978e47c3\"",
+     "contentLength": 14367305
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270101/analysis_assim/nwm.t07z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-01T04:00:00Z",
+     "validTime": "2027-01-01T07:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"417108a3cd9039040bb9ee80508ff225\"",
+     "contentLength": 14369034
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270101/analysis_assim/nwm.t08z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-01T05:00:00Z",
+     "validTime": "2027-01-01T08:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"5732773d215f6788e00f726358db1b30\"",
+     "contentLength": 14367108
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270101/analysis_assim/nwm.t09z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-01T06:00:00Z",
+     "validTime": "2027-01-01T09:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"bf190322a1c9a460a725573438294931\"",
+     "contentLength": 14368551
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270101/analysis_assim/nwm.t10z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-01T07:00:00Z",
+     "validTime": "2027-01-01T10:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"6fe9645ff28f8f6591bb8c8ee6d56639\"",
+     "contentLength": 14368673
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270101/analysis_assim/nwm.t11z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-01T08:00:00Z",
+     "validTime": "2027-01-01T11:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"26e448d33bf609fb28f1ad4e48ccfff1\"",
+     "contentLength": 14367684
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270101/analysis_assim/nwm.t12z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-01T09:00:00Z",
+     "validTime": "2027-01-01T12:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"3ccabd411bd2b3a4f375b30bbee118fc\"",
+     "contentLength": 14372157
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270101/analysis_assim/nwm.t13z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-01T10:00:00Z",
+     "validTime": "2027-01-01T13:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"07256743fe09a84d9d09ee47aecadf5f\"",
+     "contentLength": 14385223
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270101/analysis_assim/nwm.t14z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-01T11:00:00Z",
+     "validTime": "2027-01-01T14:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"15c9dd71b9c05dec14955e8a6d52cd0f\"",
+     "contentLength": 14401067
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270101/analysis_assim/nwm.t15z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-01T12:00:00Z",
+     "validTime": "2027-01-01T15:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"a073e018d29129d7fb32fc7c30aa1255\"",
+     "contentLength": 14410091
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270101/analysis_assim/nwm.t16z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-01T13:00:00Z",
+     "validTime": "2027-01-01T16:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"c54c3670a72d566d3efeaa9c57b49877\"",
+     "contentLength": 14406581
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270101/analysis_assim/nwm.t17z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-01T14:00:00Z",
+     "validTime": "2027-01-01T17:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"94a1c8ad58349b070a3f2978ebb3d67e\"",
+     "contentLength": 14396934
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270101/analysis_assim/nwm.t18z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-01T15:00:00Z",
+     "validTime": "2027-01-01T18:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"162d8128e55397dcc869b2b2c7d1af22\"",
+     "contentLength": 14372328
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270101/analysis_assim/nwm.t19z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-01T16:00:00Z",
+     "validTime": "2027-01-01T19:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"603259db4e8be3478751c7dcf5c1eb5b\"",
+     "contentLength": 14360874
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270101/analysis_assim/nwm.t20z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-01T17:00:00Z",
+     "validTime": "2027-01-01T20:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"660e1946750f015e9c12c7b54315d009\"",
+     "contentLength": 14353294
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270101/analysis_assim/nwm.t21z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-01T18:00:00Z",
+     "validTime": "2027-01-01T21:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"3a3d6519e732b161cd450be7d15fafb3\"",
+     "contentLength": 14355795
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270101/analysis_assim/nwm.t22z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-01T19:00:00Z",
+     "validTime": "2027-01-01T22:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"a85465d35488696a4b601d12f92bbf9c\"",
+     "contentLength": 14353664
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270101/analysis_assim/nwm.t23z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-01T20:00:00Z",
+     "validTime": "2027-01-01T23:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"0e505e6416d4eb4045134762fd7534b0\"",
+     "contentLength": 14358130
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/analysis_assim/nwm.t00z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-01T21:00:00Z",
+     "validTime": "2027-01-02T00:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"2a113eb97889360021f3f78d364f6548\"",
+     "contentLength": 14352211
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/analysis_assim/nwm.t01z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-01T22:00:00Z",
+     "validTime": "2027-01-02T01:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"7baa66b11fe2bdce3e4cdd218f4a1bad\"",
+     "contentLength": 14354975
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/analysis_assim/nwm.t02z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-01T23:00:00Z",
+     "validTime": "2027-01-02T02:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"c43601aa611e8623af4c6c21531989ac\"",
+     "contentLength": 14348161
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/analysis_assim/nwm.t03z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-02T00:00:00Z",
+     "validTime": "2027-01-02T03:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"10be66768d9697c2b518b17d21ffd176\"",
+     "contentLength": 14341387
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/analysis_assim/nwm.t04z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-02T01:00:00Z",
+     "validTime": "2027-01-02T04:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"e75e6f191f3985bf8f761115d695d12c\"",
+     "contentLength": 14340551
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/analysis_assim/nwm.t05z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-02T02:00:00Z",
+     "validTime": "2027-01-02T05:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"ce692df378f4b4f08f20cc8ea612313f\"",
+     "contentLength": 14343153
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/analysis_assim/nwm.t06z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-02T03:00:00Z",
+     "validTime": "2027-01-02T06:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"693626f3955b6ea97e7beb8efaa06ca1\"",
+     "contentLength": 14349607
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/analysis_assim/nwm.t07z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-02T04:00:00Z",
+     "validTime": "2027-01-02T07:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"8f2547ab2f0766a11e7873c5f2828752\"",
+     "contentLength": 14354154
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/analysis_assim/nwm.t08z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-02T05:00:00Z",
+     "validTime": "2027-01-02T08:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"263ed537c34325623c16aeb0ab135659\"",
+     "contentLength": 14359913
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/analysis_assim/nwm.t09z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-02T06:00:00Z",
+     "validTime": "2027-01-02T09:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"c4990a08d88268c70b4d673aaea3df7e\"",
+     "contentLength": 14360004
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/analysis_assim/nwm.t10z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-02T07:00:00Z",
+     "validTime": "2027-01-02T10:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"74a07497533cd82aa95f5861bc5a1944\"",
+     "contentLength": 14363326
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/analysis_assim/nwm.t11z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-02T08:00:00Z",
+     "validTime": "2027-01-02T11:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"79ec8c0e13ecd578994f85d077a8566a\"",
+     "contentLength": 14366082
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/analysis_assim/nwm.t12z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-02T09:00:00Z",
+     "validTime": "2027-01-02T12:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"27699a72ba3e8b1824bfcd58d665a581\"",
+     "contentLength": 14367222
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/analysis_assim/nwm.t13z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-02T10:00:00Z",
+     "validTime": "2027-01-02T13:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"16a71339c79e5bd9e4840a9a41b690b9\"",
+     "contentLength": 14365947
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/analysis_assim/nwm.t14z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-02T11:00:00Z",
+     "validTime": "2027-01-02T14:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"296f62802ba9b1d6cc692d5672fe9188\"",
+     "contentLength": 14362774
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/analysis_assim/nwm.t15z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-02T12:00:00Z",
+     "validTime": "2027-01-02T15:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"a8246a8169a2adc796fb44a79731549c\"",
+     "contentLength": 14345788
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/analysis_assim/nwm.t16z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-02T13:00:00Z",
+     "validTime": "2027-01-02T16:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"5fb1637b8ccce2a4e4e9c3fd5e367a0a\"",
+     "contentLength": 14327093
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/analysis_assim/nwm.t17z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-02T14:00:00Z",
+     "validTime": "2027-01-02T17:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"c7feb131db4dd5a8ae320ae3892fe75a\"",
+     "contentLength": 14307459
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/analysis_assim/nwm.t18z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-02T15:00:00Z",
+     "validTime": "2027-01-02T18:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"6d6f96864672eae146b4812ecc2b80ff\"",
+     "contentLength": 14287244
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/analysis_assim/nwm.t19z.analysis_assim.channel_rt.tm00.conus.nc",
+     "configuration": "analysis_and_assimilation",
+     "referenceTime": "2027-01-02T16:00:00Z",
+     "validTime": "2027-01-02T19:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"084813cc3bacee5cbc304fcbe747179c\"",
+     "contentLength": 14272011
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/short_range/nwm.t19z.short_range.channel_rt.f001.conus.nc",
+     "configuration": "short_range",
+     "referenceTime": "2027-01-02T19:00:00Z",
+     "validTime": "2027-01-02T20:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"067439d4ed758b4516f8649b18e3ad85\"",
+     "contentLength": 14255049
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/short_range/nwm.t19z.short_range.channel_rt.f002.conus.nc",
+     "configuration": "short_range",
+     "referenceTime": "2027-01-02T19:00:00Z",
+     "validTime": "2027-01-02T21:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1441792,
+     "etag": "\"8a6b7a783f6613fb37e60c161c0526c1\"",
+     "contentLength": 14249094
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/short_range/nwm.t19z.short_range.channel_rt.f003.conus.nc",
+     "configuration": "short_range",
+     "referenceTime": "2027-01-02T19:00:00Z",
+     "validTime": "2027-01-02T22:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1441792,
+     "etag": "\"ff9532239b282db9087d78ee012790f1\"",
+     "contentLength": 14246856
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/short_range/nwm.t19z.short_range.channel_rt.f004.conus.nc",
+     "configuration": "short_range",
+     "referenceTime": "2027-01-02T19:00:00Z",
+     "validTime": "2027-01-02T23:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1441792,
+     "etag": "\"1b4de681af34fbdbdba690933fc3ca73\"",
+     "contentLength": 14245299
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/short_range/nwm.t19z.short_range.channel_rt.f005.conus.nc",
+     "configuration": "short_range",
+     "referenceTime": "2027-01-02T19:00:00Z",
+     "validTime": "2027-01-03T00:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1441792,
+     "etag": "\"dce63b4fcd082a89f3236e18ac8bd49d\"",
+     "contentLength": 14246121
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/short_range/nwm.t19z.short_range.channel_rt.f006.conus.nc",
+     "configuration": "short_range",
+     "referenceTime": "2027-01-02T19:00:00Z",
+     "validTime": "2027-01-03T01:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1441792,
+     "etag": "\"16d34e22adbf107c450dde6b7ad173f1\"",
+     "contentLength": 14247476
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/short_range/nwm.t19z.short_range.channel_rt.f007.conus.nc",
+     "configuration": "short_range",
+     "referenceTime": "2027-01-02T19:00:00Z",
+     "validTime": "2027-01-03T02:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1441792,
+     "etag": "\"5ba6cc2f22dd9b1683aa0252d98c12fc\"",
+     "contentLength": 14250616
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/short_range/nwm.t19z.short_range.channel_rt.f008.conus.nc",
+     "configuration": "short_range",
+     "referenceTime": "2027-01-02T19:00:00Z",
+     "validTime": "2027-01-03T03:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1441792,
+     "etag": "\"c374fdcdae143c2bec36394a11332b61\"",
+     "contentLength": 14256984
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/short_range/nwm.t19z.short_range.channel_rt.f009.conus.nc",
+     "configuration": "short_range",
+     "referenceTime": "2027-01-02T19:00:00Z",
+     "validTime": "2027-01-03T04:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"0b508204ad7c2c0be7d9ab7c5d753213\"",
+     "contentLength": 14260206
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/short_range/nwm.t19z.short_range.channel_rt.f010.conus.nc",
+     "configuration": "short_range",
+     "referenceTime": "2027-01-02T19:00:00Z",
+     "validTime": "2027-01-03T05:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"43363697003c68a912a54d21d9e4ed99\"",
+     "contentLength": 14263095
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/short_range/nwm.t19z.short_range.channel_rt.f011.conus.nc",
+     "configuration": "short_range",
+     "referenceTime": "2027-01-02T19:00:00Z",
+     "validTime": "2027-01-03T06:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"56efcf33fac244b1901cdb6fb1428ea9\"",
+     "contentLength": 14266893
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/short_range/nwm.t19z.short_range.channel_rt.f012.conus.nc",
+     "configuration": "short_range",
+     "referenceTime": "2027-01-02T19:00:00Z",
+     "validTime": "2027-01-03T07:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"4e1ef868b511152c568170ca25449d41\"",
+     "contentLength": 14280388
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/short_range/nwm.t19z.short_range.channel_rt.f013.conus.nc",
+     "configuration": "short_range",
+     "referenceTime": "2027-01-02T19:00:00Z",
+     "validTime": "2027-01-03T08:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"123e7fa6ae16912161e78d55a17f26b5\"",
+     "contentLength": 14298784
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/short_range/nwm.t19z.short_range.channel_rt.f014.conus.nc",
+     "configuration": "short_range",
+     "referenceTime": "2027-01-02T19:00:00Z",
+     "validTime": "2027-01-03T09:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"08cfbeebacc912e626f475528ce05cf3\"",
+     "contentLength": 14318065
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/short_range/nwm.t19z.short_range.channel_rt.f015.conus.nc",
+     "configuration": "short_range",
+     "referenceTime": "2027-01-02T19:00:00Z",
+     "validTime": "2027-01-03T10:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"f42c640b28135fb55f8ab9191dcdc6db\"",
+     "contentLength": 14344276
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/short_range/nwm.t19z.short_range.channel_rt.f016.conus.nc",
+     "configuration": "short_range",
+     "referenceTime": "2027-01-02T19:00:00Z",
+     "validTime": "2027-01-03T11:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"3efacb6e051924b9f7bd7b93ff7e003b\"",
+     "contentLength": 14346817
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/short_range/nwm.t19z.short_range.channel_rt.f017.conus.nc",
+     "configuration": "short_range",
+     "referenceTime": "2027-01-02T19:00:00Z",
+     "validTime": "2027-01-03T12:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"e95b6c69e10806baf6d89af556985b6d\"",
+     "contentLength": 14363095
+    },
+    {
+     "url": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/short_range/nwm.t19z.short_range.channel_rt.f018.conus.nc",
+     "configuration": "short_range",
+     "referenceTime": "2027-01-02T19:00:00Z",
+     "validTime": "2027-01-03T13:00:00Z",
+     "units": "m3/s",
+     "bytesRead": 1376256,
+     "etag": "\"725b86693b9276da06d36a8d1cc6569c\"",
+     "contentLength": 14374398
+    }
+   ],
+   "nwpsIssue": "NWM reach 15902361 short_range reference 2027-01-02T18:00:00Z differs from requested HRRR cycle 2027-01-02T19:00:00Z. Source: https://api.water.noaa.gov/nwps/v1/reaches/15902361/streamflow?series=short_range"
+  }
+ ],
+ "method": "Cold start 45 h before the HRRR cycle; HRRR first-hour rain of each past cycle, then the cycle's 18 h forecast; NWM analysis then short-range flow at the two model inlets."
+}
